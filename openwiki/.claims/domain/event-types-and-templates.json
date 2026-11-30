@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9e4080ae0217311a1de92e207faa632480d2423769aa81cae491f9b11144a13b",
+  "claims": [
+    {
+      "id": "claim_dd17d6022843448db5e5516dea763987",
+      "statement": "An event-type identity has a stable id, key, familyKey, and immutable templateMode (real or drill) plus a requiresDetail flag; real and drill variants are separate identities, and changes to wording, name, or availability create a later immutable event-type version that historical events keep pinned.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event-type.ts",
+          "version": "repo-file-v1:sha256:ce7c19d427c5defc9573edd685c7b0c555ca687a4a7eac57992a9e38b5016503"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-types.ts",
+          "version": "repo-file-v1:sha256:ab8fedb2239f92bb90060ba176680b499e5821243c6f7e476268797ce73c3b0e"
+        }
+      ]
+    },
+    {
+      "id": "claim_3771c897123f4388b781a69bcb046957",
+      "statement": "A message template catalog for one event-type version must contain all three notification purposes (activation, all-clear, reactivation) with push, email, and SMS wording each, all in one template mode; the lifecycle-only tokens {{updatedBy}} and {{updatedAt}} are refused in activation wording, and the contract rejects unknown or malformed {{...}} tokens.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event-type.ts",
+          "version": "repo-file-v1:sha256:ce7c19d427c5defc9573edd685c7b0c555ca687a4a7eac57992a9e38b5016503"
+        }
+      ]
+    },
+    {
+      "id": "claim_29b05b67f4a24f7aa83d09f8a9fa143d",
+      "statement": "Each channel template carries a classification marker that must match its mode (INCIDENT for real, DRILL for drill), and the renderer derives the marker from the event kind: incident renders as real/INCIDENT while drill and test render as drill/DRILL.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event-type.ts",
+          "version": "repo-file-v1:sha256:ce7c19d427c5defc9573edd685c7b0c555ca687a4a7eac57992a9e38b5016503"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts",
+          "version": "repo-file-v1:sha256:bbdbb3519f103c1646db35a865d3c0afc8b218821ee736489a574781af5bdcfb"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2870ee30d2d4e13825dc1b5875607e4",
+      "statement": "The renderer prepends the classification marker, '[INCIDENT] ' or '[DRILL] ', and a state lead to every visible field: 'ALL CLEAR: ' for all-clear, 'REACTIVATED: ' for reactivation, nothing for activation, and for test events a 'TEST - NOT A REAL INCIDENT' lead; the frame has no suffix and administrator wording occupies only the interior.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/default-templates.test.ts",
+          "version": "repo-file-v1:sha256:b1d378eb1aa494347c6bc9a4cffb9857a941aa15266538a2489a0c97d33451d4"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts",
+          "version": "repo-file-v1:sha256:bbdbb3519f103c1646db35a865d3c0afc8b218821ee736489a574781af5bdcfb"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a1d52b074294fe4b41e39b488a82ff5",
+      "statement": "Configured values and editable wording that contain the reserved [INCIDENT] or [DRILL] markers, including TR39 confusable look-alikes matched by a mark-insensitive skeleton, are refused; when an interpolated value would reproduce a marker, the renderer substitutes safe fallback values and re-checks, failing only if the recovered text is still unsafe.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts",
+          "version": "repo-file-v1:sha256:bbdbb3519f103c1646db35a865d3c0afc8b218821ee736489a574781af5bdcfb"
+        }
+      ]
+    },
+    {
+      "id": "claim_0dbb251efc8347a19dbb4f42f4f6fd1f",
+      "statement": "Rendered output is validated against RenderedMessageSchema: every visible channel field must begin with the renderer's marker for its mode and must not contain the opposite marker, and the event kind, template mode, and classification marker must agree.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event-type.ts",
+          "version": "repo-file-v1:sha256:ce7c19d427c5defc9573edd685c7b0c555ca687a4a7eac57992a9e38b5016503"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts",
+          "version": "repo-file-v1:sha256:bbdbb3519f103c1646db35a865d3c0afc8b218821ee736489a574781af5bdcfb"
+        }
+      ]
+    },
+    {
+      "id": "claim_991fc41002804956ad135f96dd7999e8",
+      "statement": "When a rendered field exceeds its channel limit (push title 120, push body 500, email subject 200, email body 10000), only the editable interior is cut at a grapheme boundary and '...' is appended; the renderer-owned marker prefix is never removed.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts",
+          "version": "repo-file-v1:sha256:bbdbb3519f103c1646db35a865d3c0afc8b218821ee736489a574781af5bdcfb"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfc9888c33984f829df6e896635adb60",
+      "statement": "SMS length is modeled without sending: GSM-7 text counts septets (extension characters count two) with 160 per single part and 153 per concatenated part, while any non-GSM character switches the message to UCS-2 with 70 code units per single part and 67 per part after; the SMS body is truncated so the complete marker frame stays within one part, and provider ceilings of 1530 septets and 630 UCS-2 code units are enforced.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts",
+          "version": "repo-file-v1:sha256:bbdbb3519f103c1646db35a865d3c0afc8b218821ee736489a574781af5bdcfb"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c23817f1bb04aacbb9b7a74b06d5674",
+      "statement": "Legacy wording that opens with a classification phrase such as 'REAL INCIDENT' or 'TRAINING ONLY', or with the purpose word such as 'ACTIVATION:' or 'ACTIVATION at', has that lead stripped before the renderer frame is applied so the frame's lead is not repeated.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts",
+          "version": "repo-file-v1:sha256:bbdbb3519f103c1646db35a865d3c0afc8b218821ee736489a574781af5bdcfb"
+        }
+      ]
+    },
+    {
+      "id": "claim_7563a37068eb40d09f3658d97eb9726b",
+      "statement": "Lifecycle variables updatedBy and updatedAt are supplied only for all-clear and reactivation notifications; a template that names them for a notification without a lifecycle action fails rendering with INVALID_VARIABLE rather than producing a blank.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event-type.ts",
+          "version": "repo-file-v1:sha256:ce7c19d427c5defc9573edd685c7b0c555ca687a4a7eac57992a9e38b5016503"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts",
+          "version": "repo-file-v1:sha256:bbdbb3519f103c1646db35a865d3c0afc8b218821ee736489a574781af5bdcfb"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b2271d598f24aa4ac452bd31cbd3d93",
+      "statement": "Default wording is generated per mode from one wording table per purpose, so real and drill defaults differ only in their marker; the default SMS wording stays in GSM-7 characters and fits one SMS part for ordinary names, and the default-templates test checks the rendered output of activation, all-clear, and reactivation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/default-templates.test.ts",
+          "version": "repo-file-v1:sha256:b1d378eb1aa494347c6bc9a4cffb9857a941aa15266538a2489a0c97d33451d4"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/default-templates.ts",
+          "version": "repo-file-v1:sha256:3f30fc2a3fb8fdbb35b2714bced9ff40ecd67d8cb21d795594521a81a0ca2c24"
+        }
+      ]
+    },
+    {
+      "id": "claim_48bd809bdb344e55986df6837d0d8aee",
+      "statement": "Every create or update of an unpublished draft appends a revision to a draft ledger of completed idempotency records; each draftRevision is a SHA-256 digest chained to the previous revision, and publishing or updating requires the caller's expectedDraftRevision to match the current ledger head or fails with a conflict.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-types.ts",
+          "version": "repo-file-v1:sha256:ab8fedb2239f92bb90060ba176680b499e5821243c6f7e476268797ce73c3b0e"
+        }
+      ]
+    },
+    {
+      "id": "claim_082d6df9b3964d4f8778cedd314fd9ef",
+      "statement": "Publishing a draft is allowed only for the actor who last saved that draft, is refused if the draft has been discarded, and requires the draft's base version to still be the latest version; on success it inserts a new immutable version numbered one above the latest, superseding the base, with publication authorization referencing the exact draft id and revision, and an identical repeat publish returns the existing version.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-types.ts",
+          "version": "repo-file-v1:sha256:ab8fedb2239f92bb90060ba176680b499e5821243c6f7e476268797ce73c3b0e"
+        }
+      ]
+    },
+    {
+      "id": "claim_d23d10671a594944bd7b366f846e9d97",
+      "statement": "publish-event-type-version is catalog-admitted for human and agent principals but withheld from every agent key grant, so in practice publication is a human action while agents may only create and update drafts through granted keys.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/agent-key-grants.test.ts",
+          "version": "repo-file-v1:sha256:fb8426f81eba794126f5bbb55b7aa87f72f7a8b74eaed99ab3ea9bf4b5f541a0"
+        },
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts",
+          "version": "repo-file-v1:sha256:5bd7794f43caf1d06cb7cc3a1616a56a571313defa3a0340f9cd0a783ffc091a"
+        }
+      ]
+    },
+    {
+      "id": "claim_4117a10dc30442189dd442f389a5fc80",
+      "statement": "Draft review (list-event-type-drafts and discard-event-type-draft) is human-only on web and mobile, not agent-grantable, and the agent event-type store refuses listDrafts and discardDraft with FORBIDDEN, so no agent transport can read or withdraw proposals.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts",
+          "version": "repo-file-v1:sha256:5bd7794f43caf1d06cb7cc3a1616a56a571313defa3a0340f9cd0a783ffc091a"
+        },
+        {
+          "resource": "repo://packages/contracts/src/event-type-review.test.ts",
+          "version": "repo-file-v1:sha256:c95bb76d319d07362c989e8a8c8cdd0354b0d885fb32e7a6c66365350bf7cb4c"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/event-types.ts",
+          "version": "repo-file-v1:sha256:bdd1d671e8501e3ed4c6eba5f6006ebff946b60fd2c95c3780197bb86069b792"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c8e3631df284831a1ea4941094ac4b8",
+      "statement": "Discarding a draft appends a discard record naming the exact withdrawn revision without deleting or rewriting the draft row or its ledger; afterwards any update, publish, or repeat discard of that draft fails with CONFLICT, while the draft remains readable and drops out of the review list, and a published draft cannot be discarded.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/db/schema/event-types.ts",
+          "version": "repo-file-v1:sha256:755e74f4a1443179013f4d7f07284b1a09a4e030259f92c1a2d3ace72aed3073"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-types.ts",
+          "version": "repo-file-v1:sha256:ab8fedb2239f92bb90060ba176680b499e5821243c6f7e476268797ce73c3b0e"
+        }
+      ]
+    },
+    {
+      "id": "claim_88727c93c89d4c0593ac7e52aa6d9635",
+      "statement": "The agent event-type adapter commits each draft or publish mutation only together with its success security-audit record, so an audit failure rolls back the configuration change and its idempotency record.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/agents/event-types.test.ts",
+          "version": "repo-file-v1:sha256:e3655e23b5dedc3a73dcbd5b731a1539cedeeebdcb1e093a9b72dc576839e4a7"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/event-types.ts",
+          "version": "repo-file-v1:sha256:bdd1d671e8501e3ed4c6eba5f6006ebff946b60fd2c95c3780197bb86069b792"
+        }
+      ]
+    },
+    {
+      "id": "claim_54ea321807504e36bbf52c7e7a02d5c9",
+      "statement": "The Responses admin page's 'Approve and publish as new version' action, used when the reviewer is not the last saver, first saves the reviewed content under the reviewer through update-draft and then publishes, so the reviewer becomes the last saver.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/event-types/manage/event-type-admin.tsx",
+          "version": "repo-file-v1:sha256:0db412c23313df294e87e36cecf04db85bbd92d4bd54b4d11a7e53794cda7c9f"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f5011c5422a4ae0be9bde4c287c80ac",
+      "statement": "The publish-message-templates operator script publishes the default catalog as a superseding version of each response type whose current wording differs, carrying forward name, description, and enabled state, recording the required enabled administrator as author and approver, and reporting types already carrying the default wording as unchanged so reruns are idempotent.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/scripts/operations/publish-message-templates.ts",
+          "version": "repo-file-v1:sha256:0884da0fade8e56bcf3fbe3bfc3f1ecd0711df9b280359d6b2a05ad3aa74b727"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1bc5fad6093c6ea0bfa6c957360484235fa0438cde8a450e03acfe8ef1f11f1a",
+  "claims": [
+    {
+      "id": "claim_25bc976c020147248c110d1aead9886c",
+      "statement": "The Drizzle migration journal contains 67 entries numbered 0000 through 0066, with exactly one SQL file per journal entry, and the migration-chain test enforces contiguous idx values, one SQL file per entry, and no extra SQL files.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migration-chain.test.ts#L60-L92",
+          "version": "repo-lines-v1:sha256:6d4d57bc11b29fdbc216bc842426ae9257f581d43f5da53abc27686ce334395f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTJlNWM0MWJiYzFhODYzMDM4NGE2Y2Q1ZGNkYmYzYzI2OTJmOTczZjY2OGRmNGJlOGQ3YzIzZDg1YzU1MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMWVkN2ZiN2U3Y2Q0NTA2MzE1MDlkOWM5YzY0YjM4MDk1OTAxNTFkYzM1YTY3NDA5MmM5MTc3NmRiNWU4MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjMDE4YjYxMzBiZTllYWQ2ZDk1YmI4YWNmZWI3ODUzYmVmNjc4ZGIwNzk3ZTAwMzA0M2FmNWI2NzY0MThmZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNWEwNzFmMzM5M2Q2N2E4MmE3Nzg1YWFjZjczOGRjYzg3N2RhNzgyODU4YjE3MjdiZWNiMjZhODA3ZDdiMmMifQ"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/meta/_journal.json",
+          "version": "repo-file-v1:sha256:3cffe4835676b9354649140c5f12a8414196d011afe1e7a62068c79533974a31"
+        }
+      ]
+    },
+    {
+      "id": "claim_818af945615146d387ec6ba5a963333c",
+      "statement": "Each journal entry's timestamp must strictly exceed the previous one, because Drizzle applies a migration only when its journal timestamp is greater than the highest timestamp already recorded; a non-increasing entry would be silently skipped on up-to-date databases, and migration-chain.test.ts fails the build when this happens.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migration-chain.test.ts#L60-L92",
+          "version": "repo-lines-v1:sha256:6d4d57bc11b29fdbc216bc842426ae9257f581d43f5da53abc27686ce334395f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTJlNWM0MWJiYzFhODYzMDM4NGE2Y2Q1ZGNkYmYzYzI2OTJmOTczZjY2OGRmNGJlOGQ3YzIzZDg1YzU1MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMWVkN2ZiN2U3Y2Q0NTA2MzE1MDlkOWM5YzY0YjM4MDk1OTAxNTFkYzM1YTY3NDA5MmM5MTc3NmRiNWU4MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjMDE4YjYxMzBiZTllYWQ2ZDk1YmI4YWNmZWI3ODUzYmVmNjc4ZGIwNzk3ZTAwMzA0M2FmNWI2NzY0MThmZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNWEwNzFmMzM5M2Q2N2E4MmE3Nzg1YWFjZjczOGRjYzg3N2RhNzgyODU4YjE3MjdiZWNiMjZhODA3ZDdiMmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a4443c3a3d84496a3d000c48274beb2",
+      "statement": "The snapshot chain is checked without a database: the newest journal entry must have a snapshot, no snapshot may be numbered past the journal, every snapshot must link to its predecessor through prevId, and parents must be distinct, so drizzle-kit always diffs against the correct baseline. Intermediate snapshots may be absent for hand-written migrations such as 0002 and 0015–0022.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migration-chain.test.ts#L95-L183",
+          "version": "repo-lines-v1:sha256:fc29fd0085dbfe75df9697da4beb0b64187ba3108c9e9bac4bc5ff11003ec45d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNjMzY2RlMDM2NzljNzgzNjc3OTllNWIwNTNjYjdhNDU0MWRlZmVkNGE1Y2M5N2NlZWYyZTcxMzM3NzlkYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4OGZjNzhmYzM2MGRmYTkyNDgzNmEwZTBhZTExOGY4OGFlNmZlN2UxY2YyM2RlMmMwZDBkOGUwZTc4MjE3ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/meta/_journal.json",
+          "version": "repo-file-v1:sha256:3cffe4835676b9354649140c5f12a8414196d011afe1e7a62068c79533974a31"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6774a6faddb4796947bd4f923b91f6e",
+      "statement": "scripts/check-applied-migrations.ts compares the merge base of two refs with the head and fails when a migration .sql file present at the base is modified or deleted, or when an existing journal entry is removed or altered; only adding migrations and new journal entries passes, unless a commit carries a Migration-History-Override trailer.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/check-applied-migrations.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:b8687ef6c4518bfa82c7cfb47981e665b71584abbd92ac438491e2919d643760:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZWQ2MzIyYTY1ZDQwMzlhY2QyMjdlOWI5NWQ1YzMxNGRjYjAxYWQwMDdkZTQ4Mzg1M2M1ZGFmNTU1YmNjOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZGM3Y2VlZjg1NDMzMWY4ZjAzMGNkODYxNGIzNDJhZjA1NDNhMmJkMTI1MjQ4YjEyYzM4MzRkMTcxNmY2ZWQifQ"
+        },
+        {
+          "resource": "repo://scripts/check-applied-migrations.ts#L60-L180",
+          "version": "repo-lines-v1:sha256:6c128a74d800e3c272ee94c4fb7efa5b79b01c53bef86aa6cd87add146dbe7a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjYzAyOWE2MWE0MGYxZDUyMmJhN2IzMzhmYTVjY2YzZTA0NTdjYjYzMDRiNWY4NGNkM2NhYTNiYWNlMzZlYjc3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwOTY1MDQ4M2VkMjFhNmE5Mjc5ZWVhNTQwZDY1N2YzZWNiMjU3YmVjOWE5YmMxNmFkOWZjNzA0OGIwZDRmN2UyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjODM4NmI4ODQxYjU2MDA2ZWQ1Mzc5MWIyY2M2NDQxMjJiYjcxMjM3NWY5NzQzYTI0NGI5NGM4ODc2ZTBhMGU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3664b6eb77f344489a13a3505d1f86fb",
+      "statement": "Drizzle stores a SHA-256 of each applied migration file but never re-checks it, so editing an applied migration silently makes the repository diverge from what ran; the repository therefore forbids editing applied migrations and requires a new migration for any schema change, with no down migrations.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L47-L52",
+          "version": "repo-lines-v1:sha256:77026ff5f325026ccc8d35879fcc69daf5f279d51286264fb9bd99c7e9eb433a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTEyZGFiMmU3MDFjZjYzNDlmYjQ0NDFhZDdiMzc1NThjNTY2NDQwZjFmMDQyYmM5ZDJhZDU0MTEyODZhNzQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk2OGViMWI1NjAzMDEzYTIyNDM5Y2M2NDMwY2U2YmI1NjdkNzhlMTEwM2M5ZGQ0NDIwNWM5MGE2Zjg4ODhjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWZhYmYzNDkwZDEyNWRmNzljZTRiOTRiOWEwMTliNzdlY2EwMDVkNGEyOWIyNDdhYjczZjYzZDg1ZTVjZGVhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFiOGViNTdkYzFhMmE1YzY0MzRjNzk4OGNkM2UwMDI3Mzk4ODE1MDA1M2JjNjZjZThhOTQ0YTEyMWZiYjc0YiJ9"
+        },
+        {
+          "resource": "repo://scripts/check-applied-migrations.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:a8cc992a064a57cfc7e7f3edc3a5e8206edd0079d8c3aa29db17420cfc4e9eac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZjZmYjU2ZTdjZjIxOTlkZTZiMmE4MjI4ZjZkZDljYTM4YTVkMDIwYWIwNDk0ZmU4NTc2ZDZkMmU4MDAyMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cfdb972d06a46b788505eef891a72c7",
+      "statement": "Corrections to event journal history are superseding rows: a journal_entries row names the entry it supersedes through supersedes_entry_id and supersedes_entry_sequence, the superseded entry must belong to the same event with a lower sequence, and a supersession requires a supersession_kind (correction or redaction) and a non-empty reason; system entries cannot supersede.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/db/schema/events.ts#L954-L1040",
+          "version": "repo-lines-v1:sha256:d882f3f11a42c352f47af0f2b5baf72d59bdcf3a3909a44be05c437cc3c820bf:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNjI1YmI4M2Y1OTRhMmJiMTAwZDUyYzg3MjlhZTMzOWI1ZDY4ZWJkM2UzOGNjYjBkNWMwZGFlMzU3ZTY3NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNjlkZDQzNTcyODY1OWMzMTgxNDU5N2Q1YWIwOTBlZGJjYzljNWQ3NDIxYzhjMDRiYzcyZmZlNzc5MDMyYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNjlkZDQzNTcyODY1OWMzMTgxNDU5N2Q1YWIwOTBlZGJjYzljNWQ3NDIxYzhjMDRiYzcyZmZlNzc5MDMyYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4311993f7ce433d979d2e6143b3b5fd",
+      "statement": "Migration 0000 installs database triggers that refuse UPDATE on journal, transition, notification, delivery-evidence, endpoint-status, SMS opt-out, and security-audit tables with an immutable-truth error, and a separate trigger function refuses DELETE on retained records, so append-only rules are enforced in PostgreSQL rather than only by application code.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L1797-L1815",
+          "version": "repo-lines-v1:sha256:fb780c76f8340f011135519252707d824853df4d7c6569debe7a28dc64f23c78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiOGU4MTdjZDBlZmI3MjQ4MzM2MGU2Njg4NzIwMDY4MTY0YzQ4ODNiZTY4ZjU0NGMwYTU0OTlmNzQyMDk2YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NTBiZjU0NjMwMzAzNTdmMzg2ZjM0ZTczNmQxZWRhNzdhMWI5OTQ1YmJhMWYyMjUwMDFiM2Y0MjQ2YzI3NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlNGQ5ZDhlYmExNzViODA2YmQ2NzJjODg0ZTU5MzFiMWY5MmVlYjYwNTZiOGJhMTNhYjVhNjlmNDQyY2U4MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MjdmZmYxNzcwMzAxZmVkYzUxZmQwOWRhZDc0Yzc2ODNhZGUxNTAyNWZmYTU3ODBlNjM0OTYwNDgzMmNhNmYifQ"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L2040-L2090",
+          "version": "repo-lines-v1:sha256:bb6d4849e086d954b3eda15c0db0b5016e84ec8f6127e3ea8811a695dc824be5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzgyZTQ4MGQ0NDNlMzM5ODk3NzljNjJjOTQ4Njg0OTliYTU2MmRhYTI5NzdiNWQ4ZWJkMmE0N2JmOGM0MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkODFlOTk5OWQ0NWQ5OTAwM2U2ZDBlNTZmYjVhMjU4YzA1NTZjYjhjMGU1YzczNzc1ZTg0YTM4MWM2M2QyOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlZjkzYWIyOTk0NDQ2ZWI0NGRkYjNlNTYwNDdiNmIwNTUxMGMyNjBjYzg1OTE0ZTgxNWI3ZTg1OGU0ZjEyMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad44a07101e84d849c9e9f00b872213e",
+      "statement": "Event identity and the real/drill classification are guarded by a trigger on events that allows only lifecycle columns (status, roster snapshot reference, activation, all-clear, reactivation, close, and activation authorization) to change.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L1820-L1845",
+          "version": "repo-lines-v1:sha256:d0c2f924f87fec544680590bcdcbcd9d9cf04728261d142fe97c04f531086b38:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OGJjNTU0YzZmYmM4ZTk4YmZkNWFiMGVlYmQ2OTYwOGU4Y2UyNzEzMjIwM2IwZTFkZjE5NDY0ZDU1ZjJhMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NmJhYTAzOTcyYzQ5OTVkYWRmZDA2ZTA4OGQ5MjJkMzQ4NTgxMGNiZWYxNThlODhhYWJhNDYyMjc1YTc4NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMzI1MTdmZWRkZTI1YTI2ZDIxYzkzYjBhNGExMWU2MDg1MDFiOTcyMzA4ZDBiM2QwMzZlM2ZhNWViNjU3MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlNGM4ZGRkZjI1OGI3NDA4NGRlNmZmOWFhODQ0M2E1Nzg1NGQ1MjFlZGVlZGRkYThjNTFiMGE2NzYzMWNkNDUifQ"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L2085-L2110",
+          "version": "repo-lines-v1:sha256:6e11fc236cfee3b61c0f390029a4d41d57909bb05ce19eacba66773b14de8ae0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDA0MWYwZjJkZjgyODg4NGVmYjJlYjAxNTdjYTBlNTRlZmI3NjU5MDMyMDM3ZGJlYWU4YTFlNzgxZTgzNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNTI3ODliNWI2NGE0YTFmZTliNTRkYjEzNGU4ZjI2YjUwYzU3MThmYTNkYzg3NmMwOTkzMjQwNDk5ZjU5MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2YWUyM2Q4NmYzNjJiMDA5N2QxYjExMGQxNzI0MmE4NTg4YzM2NzYzZDA5NzYyZDdmMmVmM2FjYWZlMWNlOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNjA1NjRmYzdkMDFlYmIyOTQxZjJiMThlN2IxZWQwZjZkYzMzYmViZGQ3MzY1ZDE2Y2Y0YzU0MDBmZmY5ZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f83b8eb6adde4d98ade0cb4ff670f6a2",
+      "statement": "The security audit log is hash-chained: security_audit_entries carries a unique sequence, a previous_hash that is null only for sequence 1, and a 64-character hex entry_hash, and security_audit_chain_anchors stores external anchors so that deleting the chain tail is detectable, with inserts owned by a database trigger.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/db/schema/audit.ts#L1-L100",
+          "version": "repo-lines-v1:sha256:eced655d4d29c87246c7daa8fda215b6b6840c63b4b5f432110d135f21624a82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMmViZGUxYzQxZGMzNmYzZDY3Y2JmZGJmNjk5NzI2MTk0ODQzODZiOWIzZDBmNzA1Mjc3MzNlZDVlYTgxZDFlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4MmUwMmFiM2VmYzMzOTgxYmJhODljYzIwYjhjZDg0MTM1OTg3MGE0NjYwYTViYTYzNmYzYTNiYTYzMTJhZjJhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMWNmOTJlMDQwMWM5NmFiYTQyNjdmNWIyZDVjNTgwY2MzZTI0NGFlMzI1YzRhOWFkY2IwYzZiMDYzOGM2NDk0In0"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0003_many_ezekiel_stane.sql#L1-L10",
+          "version": "repo-lines-v1:sha256:5a7f0ea952ce566afc88801a1d405903e2e43fbe636abe4729c51ca5bc7cbc3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmODk0NDE5MzcyNjE3NTQ5NmVkNDhhOTg5NThiMTc0YmNhMjJiZjM1ODFlNTAwMjgzYTYzZDE0OWIyZDM3ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjVjM2RlYzIxODUwNjRhNTYyYTZkYTViNzg4ZGViYTMwMWRhNmRiYjQxNmI3Y2ViNWQzZWJmZDRiOTQ3ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmNDA4ZDc2YmVjYzJiYjFiMmM3YjUwZGY0YjMxOWEyNmFlM2VhYzJmMTVmZGNkZjQ0NWEzMzU0NGZjNmE0YTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_032c25fd0d904b9eb4942df96ce5b9cc",
+      "statement": "Migration 0065 revokes UPDATE from the application role on channel_attempts and endpoint_status_records, so delivery attempt and endpoint lifecycle facts are appended without any application UPDATE privilege, in addition to the immutability triggers.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0065_append_only_delivery_facts.sql#L1-L9",
+          "version": "repo-lines-v1:sha256:62fc961277935fd74c019370c8a52aec97d4065b827a79e921841230e5b18a8c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVmODk3Njg3MDZhYjFkNDg2ODk3N2IzN2ExZDMxODIxNWE2YTE0NTJjZjBiMTUxODEwODcyMTZkY2Y5ODE1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYwNjFhOThjNjIxN2RhOWM2YzE1ZGU2NjgzM2JiYzViOGVmMzBjYmI2MGVhY2E0OWJiOTY2MGNhNjY4ZWVlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_86aa8fa4ebc341369331829eb9737503",
+      "statement": "Persisted database enums in schema/enums.ts are generated from the @psd-eoc/contracts Zod schemas through contractPgEnum, so the database vocabulary for event kinds, statuses, roles, capabilities, and related values follows the contracts catalog, and schema-enums.test.ts checks them against it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/db/schema-enums.test.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:9ba3f503aca83c293a45c12c3085371b9a00b54d904a62bf18b25ffa763444f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YWRjNmU5Y2ExNjhjYTVkMmFhMGVjM2IwMjdiNTk3ZGY1NGI1ZDEzN2Y5Zjc4ODU0MzkwMGI4NTZiNmUyODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MDA2MmYwZWY5MTY1MWM4NTRjNmM4Njk5MzVhNGI0ZjhhOWNhZGU2MTBhMTVlZjY3NjkzZGMxYjIxNGRkZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyMzI0OTcyZmMyY2QyY2IxMGRlOTk1NDE2YzY4OTJiZjljMDM0MzBlOWI2OWM4Yjk5YjliYjk4YWIzMDdiOTYifQ"
+        },
+        {
+          "resource": "repo://packages/server/db/schema/enums.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:c0eff313e32a2354a17149ff2d58683af766c57ecc98532ccaff187abbabbe96:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMTYzZjc3ODZjNDJjYTg4OTI3MGY3NTNhNzgwNjI2NDI2YzAzZjk3M2EwNWFkZWFlZGQ0ZmE0ZDI3MGYwZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMTZmMzg4ZjcwOWFiODE3OTA5MjcwMGM3ZmIwNGU3ZjY5N2U0ZGY4Mjc4MmI0NmViMGRiZDZmMmNmNDYxYTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc9e54df1c184078862f8921d39feeba",
+      "statement": "Partner-related append-only tables reuse the partner-admission guard trigger; partner_alert_settings is attached as BEFORE UPDATE OR DELETE so that each saved decision is a new version rather than an edit.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0062_partner_alert_settings.sql#L1-L37",
+          "version": "repo-lines-v1:sha256:b616e3868b0b667189e4dbc6a5a152ba61459780c37a1e87f7bae569bb3570d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Mjk3ODJmMmQ0YzAwYzViYzViYTExNDg4NTY5OWYzMDhkNDAwZWYxMWZhOTdjYjE3MzRlYjhkNjhjNjBhOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZmNjNDJhM2RmNTgxZGJjYWQ3MzdjMTk1ODdhNWRjY2QxMjJkNDA0M2Y4ZTA4N2NjOGUxMmRlNzU1ODk1MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9f7a7aee879417a9546393b215a131a",
+      "statement": "drizzle/migrate.ts applies committed migrations only, using the driver selected by the client; deployment bootstrap (scripts/operations/bootstrap.ts, under an advisory lock) and db/bootstrap-*.ts apply district configuration, so seeding is not performed by the migration runner.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrate.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:26a1410af2f82a49d61dbf69b6f8718b4bddbc0453df068f3ea5d7e32f8533c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NjgwZjFiODdhYjkzNDlkMzAwYjA2OTliNWI2ZjRmNjQ2YjIwMmJlZGMyNWQwZDBkODE4MDVjN2FhMzUxYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

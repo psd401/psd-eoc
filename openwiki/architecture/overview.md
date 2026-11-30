@@ -11,6 +11,67 @@ openwiki:
     - Cross-package domain changes land in packages/contracts first.
     - Web, REST, and MCP all mutate through the one server capability engine.
     - The four human-only actions are never reachable by automation.
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:00.380Z
+sources:
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-e8e61d605125cac4d909755e
+    resource: repo://docs/ARCHITECTURE.md
+  - id: openwiki-source-a44d362c55971b591e98557a
+    resource: repo://docs/INTEGRATIONS.md
+  - id: openwiki-source-39c5b1eb7f5ccde28f75001e
+    resource: repo://infra/lambda/delivery-router/index.mjs
+  - id: openwiki-source-f6d8d2317352d47afc2de551
+    resource: repo://infra/src/stack/psd-eoc-stack.ts
+  - id: openwiki-source-f3797d6b13bab046eabc34da
+    resource: repo://packages/contracts/src/capability-catalog.ts
+  - id: openwiki-source-9eefd17ac029a9f2130e1d7c
+    resource: repo://packages/contracts/src/capability.ts
+  - id: openwiki-source-920db8ff90df839575b7c11b
+    resource: repo://packages/contracts/src/event-type.ts
+  - id: openwiki-source-5cc19039a2a3fd12c19a62a0
+    resource: repo://packages/contracts/src/human-only.ts
+  - id: openwiki-source-72efaf773522f7b91f911aa6
+    resource: repo://packages/contracts/src/index.ts
+  - id: openwiki-source-5d10950882f028ad5aca1c5a
+    resource: repo://packages/mcp/src/agent-client.ts
+  - id: openwiki-source-f848d21d1259ea8a4475ce70
+    resource: repo://packages/mcp/src/http.ts
+  - id: openwiki-source-48e64adac78ef55da9a77613
+    resource: repo://packages/mcp/src/manifest.ts
+  - id: openwiki-source-6b323d928b46223588024834
+    resource: repo://packages/mcp/src/stdio.ts
+  - id: openwiki-source-37b91aea9de43fbef05006c8
+    resource: repo://packages/mobile/package.json
+  - id: openwiki-source-82d4db8d40dd1ac75a91ce88
+    resource: repo://packages/mobile/src/components/start/call-911-affordance.tsx
+  - id: openwiki-source-349e0e07ed9a0c5aa7638475
+    resource: repo://packages/server/app/api/internal/delivery-state/route.ts
+  - id: openwiki-source-c768155baa8f12575aa5ade0
+    resource: repo://packages/server/db/schema/delivery.ts
+  - id: openwiki-source-1e9afe631184b7d98e77f80d
+    resource: repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql
+  - id: openwiki-source-bee60c9b4c287bef66146f20
+    resource: repo://packages/server/lib/agents/gateway.ts
+  - id: openwiki-source-64c9ae3b0f9a1d457317cf1b
+    resource: repo://packages/server/lib/agents/human-only.test.ts
+  - id: openwiki-source-e9ba3ba5d386919c0f0cf2bc
+    resource: repo://packages/server/lib/capabilities/engine.ts
+  - id: openwiki-source-de1bde246bafeeed5ea06e1e
+    resource: repo://packages/server/lib/capabilities/events.test.ts
+  - id: openwiki-source-d85794b7dd28b47496319ae9
+    resource: repo://packages/server/lib/capabilities/events.ts
+  - id: openwiki-source-3fb9bd306824f157d27d6737
+    resource: repo://packages/server/lib/notify/dispatcher.ts
+  - id: openwiki-source-be80b8bb0c3f3a4106e1484a
+    resource: repo://packages/server/package.json
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+  - id: openwiki-source-f779bc63032065a704cb1bdf
+    resource: repo://workers/README.md
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
 ---
 
 # PSD EOC architecture overview
@@ -31,39 +92,125 @@ Bun workspaces (`package.json`: `packages/*`, `workers`, `infra`, `infra/gcp`, `
 | `infra` | AWS CDK stack, Lambdas (`infra/lambda/*`), monitoring, GCP Terraform (`infra/gcp`), AWS Terraform roots for the partner responder pool (`infra/terraform/stateful`) and the CI state bootstrap (`infra/terraform/state-bootstrap`), plus the Terraform CI workflow (`.github/workflows/terraform.yml`) | Tenant identity in source | [infrastructure](../operations/infrastructure.md) |
 | `scripts` | Test gate, doc/config verifiers, operator tooling (`scripts/ops`) | Unattended live-provider writes | [verification](../testing/verification-and-testing.md) |
 
-## Runtime flow in one picture
+## Runtime topology
+
+Every mutation enters through the one server capability engine. The web pages, the mobile app's REST calls, and the agent REST API (which the MCP adapter wraps) all reach the engine. The engine writes the event and its notification intent to PostgreSQL, and the outbox row it writes in the same transaction is what hands the notification to the delivery pipeline. Channel workers never call the engine's capabilities; they record delivery evidence only through a narrow internal route.
 
 ```mermaid
 flowchart LR
-  Web[Next.js web pages] --> Engine
-  Mobile[Expo mobile app] -->|REST /api| Engine
-  Agent[Agent REST + MCP] -->|scoped API key| Engine
-  Engine[Capability engine: authorize, idempotency, audit] --> DB[(Aurora PostgreSQL)]
-  Engine -->|same transaction| Outbox[(outbox)]
-  Outbox --> Dispatcher[Outbox dispatcher] --> DQ[[Delivery SQS queue]]
-  DQ --> Router[delivery-router Lambda] --> CQ[[email / sms / push queues]]
-  CQ --> Workers[Channel workers] -->|delivery-state writeback| Engine
-  Workers --> Providers[(SES, AWS EUM SMS, Expo / APNs / FCM)]
+  Web["Next.js web pages"] --> Engine
+  Mobile["Expo mobile app"] -->|"REST /api"| Engine
+  Agent["Agent REST and MCP"] -->|"scoped API key"| Engine
+  Engine["Capability engine: authorize, idempotency, audit"] --> DB[("Aurora PostgreSQL")]
+  Engine -->|"same transaction"| Outbox[("outbox table")]
+  Outbox -->|"post-commit poll"| Dispatcher["Outbox dispatcher"]
+  Dispatcher --> DQ[["Delivery SQS queue"]]
+  DQ --> Router["delivery-router Lambda"]
+  Router --> CQ[["Email, push and SMS queues"]]
+  CQ --> Workers["Channel workers"]
+  Workers -->|"delivery-state writeback"| Route["Internal delivery-state route"]
+  Route --> DB
+  Workers --> Providers[("SES, AWS EUM SMS, Expo push")]
 ```
 
-Caption: every mutation enters through the one capability engine; workers can only append delivery evidence back through a narrow internal route.
+Caption: one capability engine owns every mutation; the outbox carries an authorized notification from the database to the queues, and workers append delivery evidence only through the internal delivery-state route.
 
 Details: [notification pipeline](../domain/notification-pipeline.md), [event lifecycle](../domain/event-lifecycle-and-activation.md).
 
+### Activation flow across systems
+
+A real incident needs a human confirmation. The sequence below shows that path; a synthetic drill follows the same handoff but needs no human confirmation.
+
+```mermaid
+sequenceDiagram
+  participant Human as Authenticated human
+  participant App as Web or mobile app
+  participant Engine as Capability engine
+  participant DB as Aurora PostgreSQL
+  participant Disp as Outbox dispatcher
+  participant DQ as Delivery queue
+  participant Router as delivery-router
+  participant CQ as Channel queues
+  participant Worker as Channel worker
+  participant Prov as Provider
+  participant Route as Internal delivery-state route
+  Human->>App: confirm activation
+  App->>Engine: start-event with confirmation id
+  Engine->>Engine: authorize and consume confirmation once
+  Engine->>DB: one transaction writes event, transition, journal, intent and outbox
+  Engine->>Disp: poll outbox after commit
+  Disp->>DQ: one batch send carrying every channel batch
+  DQ->>Router: deliver batch
+  Router->>CQ: forward each batch to its channel queue
+  CQ->>Worker: deliver attempt work
+  Worker->>Prov: send rendered copy with attempt id
+  Worker->>Route: write attempt and evidence
+  Route->>DB: persist delivery state
+```
+
+Caption: a real activation is accepted and committed before any queue send; the post-commit poll is best-effort and a missed row stays pending in the outbox.
+
+How the handoff behaves in source:
+
+1. The event capability's transaction writes the event, its transition, journal entry, notification intent, and outbox row together. The test named `persists activation acceptance as one atomic event, transition, journal, intent, and outbox bundle` asserts this bundle ([events test](../../packages/server/lib/capabilities/events.test.ts)).
+2. When an event capability produces a notification intent, the event runtime calls `pollOutbox` after the commit. That hook never rolls back or throws; a failure leaves the row pending. It is the only server caller of `pollOutbox`, so a row the hook misses waits for a later event capability to poll it ([events runtime](../../packages/server/lib/capabilities/events.ts), [dispatcher](../../packages/server/lib/notify/dispatcher.ts)).
+3. `dispatchOutbox` claims the row, sends the batches to SQS outside any database transaction, and then finalizes under a lease fence. A failed handoff is recorded as retryable or terminal, and an ambiguous handoff is recorded as `unknown` rather than assumed sent ([dispatcher](../../packages/server/lib/notify/dispatcher.ts)).
+4. The delivery-router Lambda reads only the `channel` field, forwards each message body unchanged to its channel queue, and reports failures per message. A batch it cannot route is not retried and goes to the dead-letter path after the configured receives ([router](../../infra/lambda/delivery-router/index.mjs)).
+5. Channel workers process attempts with at-least-once semantics, and they write evidence only through the internal route ([channel workers](../../workers/README.md)).
+
 ## Rules that shape every change
 
-Source of truth is `AGENTS.md` (the product owner's session instruction outranks it, except for the four human-only items).
+Source of truth is `AGENTS.md` (the product owner's session instruction outranks it, except for the four human-only items). Each rule below states where the source enforces it.
 
-- **Four human-only actions** (`start-real-incident`, `send-real-notification`, `all-clear`, `close-real-event`) in `packages/contracts/src/human-only.ts`; server enforcement stays intact. Mocks and synthetic targets are fine.
-- **Staff data only**: no student, guardian, schedule or reunification data.
-- **Real vs. drill never blurs** in contracts, storage, UI, templates, channel payloads.
-- **Append-only**: event journals, security audit, delivery attempts/evidence; corrections supersede. Applied migrations are never edited; no down migrations.
-- **Deny by default**, server-side, scoped by role (`staff`/`admin`) and facility.
-- **Provider acceptance ≠ delivery ≠ human receipt**; ambiguity stays `unknown`.
-- **Contracts first, one capability layer, no side-door mutation path.**
-- **Deployment follows psd-dev-standards 08**: the CDK stack deploys only by a human's local `cdk deploy`, and no workflow deploys it. Terraform applies only from CI behind the GitHub `production` environment approval; that pipeline is built and has run against production several times (2026-10-24 partly; 2026-11-01 failing at pool creation, then creating the partner user pool, per the readiness register) ([infrastructure](../operations/infrastructure.md#deploy-model-and-ordering), [Terraform state bootstrap and CI](../operations/terraform-ci-pipeline.md)).
-- **iOS and Android stay in sync**; verify both (`bun packages/mobile/e2e/run.ts ios|android`).
-- Bun only (`bun install/run/test`), never npm/npx/node.
+### Automation never does
+
+No agent, script, scheduled job, webhook, link preview, or test may start a real incident, send a real notification to a real person, issue a real all-clear, or close a real event. These four actions require an authenticated human acting in the app, because a false emergency alert to district staff cannot be taken back. The enforcement is layered:
+
+- **Registry.** `packages/contracts/src/human-only.ts` defines exactly the four IDs `start-real-incident`, `send-real-notification`, `all-clear`, and `close-real-event`.
+- **Derivation.** `deriveHumanOnlyActionIds` maps a staff-roster lifecycle to those IDs: `start-event` on the staff roster requires `send-real-notification`, plus `start-real-incident` for an incident; `all-clear-event` on the staff roster requires `all-clear` and `send-real-notification`; `close-event` on a staff-roster incident requires `close-real-event`. A synthetic roster derives no protected ID, which is why automated drills and mock fixtures stay safe ([capability catalog](../../packages/contracts/src/capability-catalog.ts)).
+- **Engine.** `resolveHumanActionRequirement` refuses a non-human actor for any staff-roster lifecycle. `authorizeExecution` refuses a non-human actor whenever the derived requirement is non-empty with `HUMAN_ONLY_REQUIRED`, and then requires a current human confirmation that is consumed exactly once ([engine](../../packages/server/lib/capabilities/engine.ts)).
+- **Agent gateway.** An attempt to call a protected action through agent REST is routed to its capability and refused by the engine. The attempt is audited as a `human-only-rejection`, not silently dropped ([gateway](../../packages/server/lib/agents/gateway.ts)).
+- **MCP.** The MCP tool manifest refuses to expose any protected action as a tool, and the MCP client refuses those IDs locally before it builds a request ([manifest](../../packages/mcp/src/manifest.ts), [agent client](../../packages/mcp/src/agent-client.ts)).
+- **Workers.** A channel worker may record delivery attempts and hand rendered copy to one provider; it never starts, reactivates, all-clears, or closes an event ([workers README](../../workers/README.md)).
+
+### Real versus drill never blurs
+
+- The database constraint `notification_intents_classification` pairs an incident with the `real` template mode and a staff or partner roster, a drill with the `drill` mode and a staff or synthetic roster, and a test with the `drill` mode and a synthetic roster ([delivery schema](../../packages/server/db/schema/delivery.ts)).
+- A rendered message carries `[INCIDENT]` for real traffic and `[DRILL]` for drill traffic, and the contracts reject the opposite marker ([event-type contracts](../../packages/contracts/src/event-type.ts)).
+- A database trigger, `psd_eoc_guard_event_mutation`, refuses any change to an event's identity and real/drill classification after creation ([migration 0000](../../packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql)).
+- Channel workers send the exact rendered message and never re-render it or infer classification from editable text ([workers README](../../workers/README.md)).
+
+### Append-only and retained records
+
+- The initial migration attaches a `BEFORE DELETE` guard, `psd_eoc_reject_delete`, to every public table, so a DELETE on a retained table fails ([migration 0000](../../packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql)).
+- Event lifecycle fields are the only ones a trigger lets change after creation: status, the pinned roster snapshot, and the activation, all-clear, reactivation, and close timestamps and authorization. Corrections are superseding entries rather than edits.
+- Applied migrations are never edited and no down migration is written. `AGENTS.md` states this policy.
+- The records-retention policy in `docs/ARCHITECTURE.md` is `record-retention: all`, with automated disposition, deletion, purge, retention timers, lifecycle rules, and down migrations all prohibited. Until a separately approved disposition design exists, every event, journal entry, audit fact, delivery fact, and export is retained.
+
+### Deny by default, scoped by role and facility
+
+Every capability is authorized on the server, scoped by role and facility. The engine checks the principal kind and the request source against the capability's invocation policy before any handler runs, and a partner session may execute only the partner allowlist, refused with the same generic `CAPABILITY_INVOCATION_DENIED` any other principal receives ([engine](../../packages/server/lib/capabilities/engine.ts)). A facility outside the caller's scope is refused with `CAPABILITY_SCOPE_DENIED`. Client visibility is never an authorization control.
+
+### Staff data only, no real data in the repository
+
+- The product carries staff data only: no student, guardian, schedule, or reunification data ([AGENTS.md](../../AGENTS.md)).
+- No secrets or real contact data are committed; test fixtures use invented districts, schools, and people. District identity, AWS account IDs, and similar values are configuration, not source literals.
+
+### Provider truth is not overstated
+
+Provider acceptance, delivery, and human receipt are separate facts. `provider-accepted` is not `delivered`, and ambiguous outcomes stay `unknown` rather than being resent ([workers README](../../workers/README.md)).
+
+### Contracts first, one capability layer, both mobile stores
+
+- Cross-package domain types and capability signatures are defined in `packages/contracts` first. Web, mobile, REST, and MCP mutations go through the server capability engine, and no side-door mutation path may exist ([AGENTS.md](../../AGENTS.md), [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md)).
+- Behavior, copy, and flow changes for iOS and Android ship together and are verified on both with `bun packages/mobile/e2e/run.ts ios` and `android`.
+- Bun is the only package runner; npm, npx, and node are not used.
+
+### Deployment authority
+
+Deployment follows psd-dev-standards 08. The CDK stack deploys only by a human's local `cdk deploy`, and no workflow deploys it. Terraform applies only from CI behind the GitHub `production` environment approval; that pipeline is built and has run against production several times (2026-10-24 partly; 2026-11-01 failing at pool creation, then creating the partner user pool, per the readiness register) ([infrastructure](../operations/infrastructure.md#deploy-model-and-ordering), [Terraform state bootstrap and CI](../operations/terraform-ci-pipeline.md)).
+
+Inside the stack, the database cluster and the delivery path are defined as follows. The stack creates an Aurora `DatabaseCluster`, one SQS queue pair per channel (delivery, SMS, SMS receipt, push, plus the email pair), each with a dead-letter queue and SQS-managed encryption, and the `DeliveryRouter` Lambda with reserved concurrency of 5, a batch size of 10, and `reportBatchItemFailures` enabled ([stack](../../infra/src/stack/psd-eoc-stack.ts)). The App Runner service that serves the application is defined in the same stack.
 
 ## Change navigation
 

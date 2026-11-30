@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6a569896f39d16788d69d625b3ab62667f8338ab9b1599da41a57a9041d2055d",
+  "claims": [
+    {
+      "id": "claim_9a4e9e049dca4d95bf0d2bb84669c1a9",
+      "statement": "The defaults before any administrator save are responseFamilyKeys ['lockdown','modified-lockdown'] and excludedThreatKeys [], so partners are alerted for Lockdown and Modified Lockdown only.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-alert-settings.test.ts#L26-L32",
+          "version": "repo-lines-v1:sha256:f16c9603091d74a2f6d70a12d14377e8ca5a4f43888456ddf685179632f6f9e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ1OTM3OWEyYWVlZjk5NTFjNjg3ZTUyZmZlM2NkMWNkMDE2OTkzNWNmODdlMDExZGNkZTcxMTBiMWQxZDE4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWVlMzAxZjdmMTU3NzhiYjJjZWQxN2E0ZmNlOGNjMTgxMmQzOTU5YjZhMjhiMzg5MzI3ODI0ZjJhM2NhMjc1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgzNjgxNDEyNzc4MWI5YWQyMGY4MjcwZWNiYzQ0ZTBhZDM5NTc5OTBhZmY0ZTE0NzY4YzBiMTE3MzQ5ZTQ3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRiZDE5NDU5YjFkMWEzMDlmZmI4NzVmNTViZGMyMDA3NTc2NTM3MjczYmU2ZjgxY2ViMjgzOTc5OGZjODIyYyJ9"
+        },
+        {
+          "resource": "repo://packages/contracts/src/partner-alert-settings.ts#L20-L60",
+          "version": "repo-lines-v1:sha256:d05e8cb5b0d0a92b1c6782c0a8aeaabe3f889a2b64b58b489209fba9be8c222e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZWMzM2IwYzEwYzMxYjBhMGE1NDgxNTNlM2ZkMjZkOGM5YjdlY2ZlOTgxODA2ZWVkMTk0ZTUxNWYzOWZlZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMzVlMzQ2Zjg3Mzg4ZjgwOTEwNDVlYTZkMDFmMjc3MmJkYTE2MWI1Y2ZkNTMwYmZlYTQwZjEzZWM5NzcyYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmZGI4NDU2M2E0ZjZhMWRmMDI5OTY4ZWIxNDViYmZkZTc0NjA2YzlhNjVkMzc0YWE1NDEyZjU1NmE0NWFlODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNmJkYTIwYTkzYTQwODlmY2YwZTVhMzQ1YjZiNGYwZGQ3ZWZlZjM5YjZmNDg3NjY1ZTY4NTI0ZWZlZDI4NDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb54036d116e47f892ac721251aea956",
+      "statement": "Partner alert settings are keyed by stable keys: response families by event-type family key and threats by threat key, each listed at most once, and display names are never stored in the settings.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-alert-settings.test.ts#L34-L56",
+          "version": "repo-lines-v1:sha256:59c80e26420dba08c67040ae911836d827fcc573e633192ea0713e062e014218:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMmExOWU5ZmI1OWNhYTA0MDk1OWY0NjZlZDU1ODU5NWM3MDQyYWZlY2IwOTkwZTUzZWZjNDI2YWRmNzAyMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YTczZWM0NmJhOTM1MzRmYzQ2NzAyNGI1NDM1ZTEwNWEzZTlhMzBkMTY1NGNkYjBjNjhmMWY1NDNlYWFiYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlYmIwMzY1YmViMzU4YjlmNTEzMzdjNjRhMWMxYzAwYTFlMGFlODVkNjNhMTFkYTM2M2FjN2UxZmUyODFkYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1MmJhZWUyNTMzZmQ1YWVjN2MxZTY4NGU5OTM2YmZlZGU1ZTdjMTM5N2Q2MzFiZGM0MTE3MmM5NmQyZDhjZDAifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/partner-alert-settings.ts#L36-L120",
+          "version": "repo-lines-v1:sha256:fbb64dd06b68278cf2a4262c4fb0fdac201d1800103ac2ce82ddb8ac31f3ccf8:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MDQxMTEyZDJlNzg2ODg5ZmI1NTJjYjUzZjE4NmRmYjhiNzM5ZmQwMjcyODIyMDE2MGI0MWQ1MjYzN2M1MzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4M2M3MmViMTE4ZThiNmUyNGNmYjZjNTgzZGJkZGMzZGU3MjUzODMyNjQxY2UzMWFjMTY3YWMwMzM2NGFlMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3MjRjMzI3ZmE4YTMxNWI1ZjBjMTU4MTQ4MGU0MDIzMzU0NDNiZjU2OTNhNjc0YzZjODA3OGFhNTVkN2Y3YjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ce7c82d139d4bd9b7395c7eac0b5170",
+      "statement": "An empty responseFamilyKeys list is a valid saved setting that turns partner alerts off entirely.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-alert-settings.test.ts#L58-L66",
+          "version": "repo-lines-v1:sha256:9f2bdfcde4b98e2bbc81c0ea70252bfe75183b348c98961c35ab61227a194a57:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYzMjhhZTJmN2E3ZWZiMzA0MWExMzEyNjgwOTE1MDQ0OTg1YWRmMTU0YzQ3MTI2ZjRlNzI4Y2FhOTI2ZTAwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE3ZTZkMmYyNjE5ODVkM2QwOGEyNWU3NGZmNTMxZWJhZTA5YWY5NGUwZmU0NzE5Yjk4ZjgyMjc5ZTAyNjZlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZkYTFlMzdlNTYzMGFjYjIyYjZjZmU3Yzk0ZGM3Y2MxMDFkOTlmYzA2MjE3YjI4MmI1YzRiOTNkYzFkZGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc4ZGQ3YTdkMDk4MDUyNzAwZjM3OTRiNjczYzY0NmZmYTUxYmZlNWY2NGRjM2E1M2FhYmZkOTgzYTMxNTdhYSJ9"
+        },
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/capabilities.database.test.ts#L291-L302",
+          "version": "repo-lines-v1:sha256:c211a2a163bcd724e14d52b32d9900459859ecff162c976d396a0fca9775ce83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzhjZjUyYjczZWZiMDc2MzBmZjNjYjlhYjZkMmEzYWE3YzBhMGViOGQyYjkxNGZhOTdkMGZmZWZmZTlkNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMGM4NTA5YjlkOTY2ZDUxOGFkNmY3NTJiZTZjYmY0NmZjOTljZjE4ZTEzNjBhMmZiOGY3Y2ZkNDdlOWNkYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NjVjY2E2NDI3NWRjZmNlZDllYjJkZGU3MmYyMzQyOWZhMGUwYjlkYTc1N2JjMGVhNGUzYzE4Yjc5NjllOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8737db323a714b24aaeeb17d477e172e",
+      "statement": "A live incident's response and threat alert partners only when the response family is listed in the effective settings and the event's threat is not in excludedThreatKeys; an excluded threat blocks partner alerts whatever the response, and a saved key absent from the catalog matches nothing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-alert-settings.ts#L222-L244",
+          "version": "repo-lines-v1:sha256:b30541782797b736d065c662ea701a068c54ddddb06a793ce780eddc2a846ca5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMGEzNDhjNTc1NWMxODc5MTdlNWNlZjI0ZTBlMTQ2NzU1MGU0NzYxNzJiOWU5OTVhMzg3MTIzMTkwYWJiY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04e047b7978242c29164bcedd0143293",
+      "statement": "Drills, tests, and synthetic training never alert partners: previewReachesPartners is true only for an incident, real-template, staff-population event, and the alert settings cannot override this.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L800-L820",
+          "version": "repo-lines-v1:sha256:04ea973aa639b7b0b35c242c79c62ddc0d863bdb1866ba82be3c6eb839861420:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNjE5NzE2YmUxYmRjZWZhYmViYmYzYzc0YzhjMjg3ZTQ3MTEwOWNjM2FmMjI3Y2Y0ZWZjNTI5NjdjNWI0NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYWM4MjdkZjhlYTEyZGVmZTQ4ZTMxZGNmNDRkN2Q0MGRkYjY3NzExZmQzMDkxNDFhNzBhZTJmMzZlMDMxZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ODI5Y2JmZWZiMThmZjRjMTAzOGQyYzdkZGZjOTQ5MmY4ZDQxZjU1OTEwMDhhM2JhNjJmZDk1N2VmYzkzY2YifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/audience.ts#L56-L58",
+          "version": "repo-lines-v1:sha256:c479e80b91acffa8f8680645444a162324f9116c8ed72682a00eaf891edcc9f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkxNzAwY2E3M2M4MWI2NWFlYmY0YzhkZDY4NTYyZGQ2MDAwY2FiZmM4ODE1NzUyYWRkMjBiZDE3N2Y0ZjYzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZkNGQxNDgzODhiOWUyMzI2ZWE1OGViNjI0NDdlY2NmMmI2ZDNmZWQ0MmU4MmQ3ZWMxYmVlMDhhZDNhMThlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTM0NGYxMWJlZGM4M2Y2ODdjYWVlMDg1ZWI4ZWFlNGM4YjJjOTE5NmNjZjEyNzMzNWUyOTVkMDkwOTMwMDlhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2NlOGJhYTAzZjdjZWI3YWZmMjg2MDAxYmU2ZjQ2MTcyOTI3MWRkNTBmYzhlZjEzZWEwNDA5OTY5MGE5MmRmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa4d345265784324b762c61fefd3b756",
+      "statement": "Each save of partner alert settings inserts one new row in partner_alert_settings with version = current version + 1 and supersedes_version_id naming the previous current version; the current version is the highest version number and the defaults apply only when no row exists.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/alert-settings.ts#L150-L204",
+          "version": "repo-lines-v1:sha256:53b1fbdd9ea4ae6a07b696e5454ec1e5cc68e57efed05c925d4732a92f5f700f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YzExYmM3MzRhYTYwZmRiMTdiOGU0ZWY2YmNiMDMwMzRkYzY4ZWE0NTUyNmU2ZDRmOGJhZTQ0Y2YwMDlmZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYzI5ZWIyYTNiNDYwYzc4ODFhNzY2ZWMwYWYxMjFkZjlkYTRhYTAxMGFiYjlhNDE5ZjAxNWMzODExMmI1ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/alert-settings.ts#L36-L95",
+          "version": "repo-lines-v1:sha256:4e093173af33283e65edbb307ce681efd4a4b18a80bd772ad578fef8128fe00a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NjFlM2FjNzEwMWY4YzJkNzI0MWExOTQwMzgyNzI2YWI4ZWQ3MWI3ZWU2NDllYmNiZDkwZDMxMzA5MmU2NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NTQzMDM5MTEzZjQyOWMzY2ZjNTQyY2Q3Njk2ODc3MmFmMDVhNjE0Y2E1MjY1MzZiOGVlNjU5ZWQ2MTRiNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZWI3MjU4N2Q3NTNhODkxN2Y0MzA1ODM1YzMyNTlhZjFkNWFmYjFmOGViN2FkOTE4YmM2YTI1YTlmYWJlYTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bad92c7b7ca34be5b19cc98f4327b2fa",
+      "statement": "A save is refused with a CONFLICT when its baseVersionId is not the current version, checked under a transaction-scoped advisory lock, so two administrators cannot silently overwrite each other's versions.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/capabilities.database.test.ts#L304-L322",
+          "version": "repo-lines-v1:sha256:1a2b1f86c1155ad58f4a7f93f74d43e7e620c904e961d85eb8d160c8501c3e3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNjdmYzE0YjgyMGYyZmFiMzBlYmQwYWUzNmQzM2Q4YWJkNTQ2YmMzNDBhYTlmY2NlNTZjZDk2ZmU4ZDYwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0N2VmNGM0ZWM5NWM1ZWU1OGE2NzU4YThjYjI0ZGZiYWEwMTAyZTRiNTdmZTMwM2RmN2I2MzA4NjhkNDE3MmYifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/alert-settings.ts#L160-L180",
+          "version": "repo-lines-v1:sha256:9b1692a8b18c5d3569966176f97846f0887b225add378fe4d29f7f90e70f842e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDQyMGQ1ZDM2ZTE5MWRkYjY4OGM3ZGFlN2E1ZDA2MWFjMTQ3NWQ0YmQyY2Y2ODVjZTA1NDM1NDM0N2JkYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NDZjOWQzNDhhMzU2OGYzMmFiNTAwNjI4OWQ1OTQxMTE4MWFhOThiYWQzYmZhYzVkMTAxOTMxYjE0ZDgxMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4NTY0ODU2NDJkNWU4NGM5ZGQzZjI4Nzc4MWRhNmRhYzg3Y2Y0NjkyN2MzNjczOGNhMTIxMjYyMjU4ZjhmNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhMWIzOGQ2MzVhNGVjOTU5M2EyMzE4NTcwN2IwYjdjNjI3NGI3YjI4ODNjZjkwOTNjNzM3OGY5NDQ2YmRjNWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54de128770014917abefe9b19414e6fd",
+      "statement": "Partner alert setting versions are append-only at the database layer: unique version and supersedes indexes, a check that only version 1 replaces nothing and no row replaces itself, a BEFORE UPDATE OR DELETE trigger reusing the partner-admission guard, and application-role grants of SELECT plus column-level INSERT only.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0059_partner_identity_and_admissions.sql#L137-L150",
+          "version": "repo-lines-v1:sha256:5d788e896d36af174aa268f08adf4d284b9735f15dfce6ec96a3bad78023afc1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NDcwNGFiZjg2YzYzMTYzZjdmNzc5MmQ4NDNjMGNkODdiNzEwODUyNGQxZjA3MjA4YzVmZDIxZjkyNzhmN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZTNjMGE4ZDcyMGRkOTYxYzVjZGJhZjU5ZGI2YzIzN2Y3MTA5Y2E0ZjBjODVmMTBjNGY2ZjcwMzcwZWVmYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0YWFmOTFmZTIwODViNWM3YmNhMTU5ZjI5ZGZjZDIzMTM5MzRmOTRjYmI1NmI4MWM4NGYzYTVkNmJlZTk2NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNjRlMjA2ZjQ4MDU3NjFiN2NiMmNkODJjZWIyYjIwMTFlMTA1MmNmOWEyNzYxYmQ2NGVlMWMxNmU2Njk0ZmUifQ"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0062_partner_alert_settings.sql#L1-L37",
+          "version": "repo-lines-v1:sha256:b616e3868b0b667189e4dbc6a5a152ba61459780c37a1e87f7bae569bb3570d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Mjk3ODJmMmQ0YzAwYzViYzViYTExNDg4NTY5OWYzMDhkNDAwZWYxMWZhOTdjYjE3MzRlYjhkNjhjNjBhOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZmNjNDJhM2RmNTgxZGJjYWQ3MzdjMTk1ODdhNWRjY2QxMjJkNDA0M2Y4ZTA4N2NjOGUxMmRlNzU1ODk1MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e59f2ba7776645a480db8c8f970869cf",
+      "statement": "Settings lists are bounded at 100 response keys and 200 threat keys in both the contract schema and the database check constraints, and null list entries are refused.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-alert-settings.ts#L24-L40",
+          "version": "repo-lines-v1:sha256:1b2d3423e9d2479c4525dce2678cb35b9a3d4b90b72150c6e772d1db058eeeed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NDM1NzUzODIxNWNhOWM3ZmJlMmNiYTUxYjM2ZjFhZWRmZjIyYmE2MDU3NmFkMTFkODI0YWI0OGFiNWYyYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMGM5OGYzNDcwNzc1YzU2ZmNjOTQ4MzQyMWJlYmNlYjhhODkwN2I0ZTA5NTdhMGM3ZjcxYTdhMjNlZGU3ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxNjIyZDk3MDc2YTJlYWFkZWRkNzYwODhhY2M1MDQ4NWNhNzI4YmE5MzdiMzNmNzViZTdiODE5OGRjNDU4OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkNDdkYWI1ODczYzExN2E3OWQyMzU1YWVkNjg5M2I5ZjhiZDdiODVhODJkMTMwYWQyM2JlN2NiYzJjN2EzMTIifQ"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0062_partner_alert_settings.sql#L12-L20",
+          "version": "repo-lines-v1:sha256:959b25eafbfd3dd7502323b679f7ecac7885e8700c5b888b3cb54e535d2c4495:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VmZjFiMmY2MTNkOGI0NDBkYzAzY2YyNjBkNDFhNmQ4ODJmNjEyMTU5ODdhOTA1ODQyN2IyYTEwYmRiYjE5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQxMmRmMGVlY2NjMTZkODg3ZTIzODc2YzA5NDllMTBkZTY0NDBmYTgyOTZjZDhmMjA0YzRkOWY1NWVmZWQwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUzMTQ3ZGI1MTBmNzU4OTU2YzYxYmE1YjU2ZGFlMzE1MWZkNzRjYjM5MWUzYzU4MjVjMjEyZTY0MzZhODY0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODM3NjM1ZjRkNWNhOGI1ZDBmYWE3ODllODY5OTczYTEwYzY0NmY2NGRlNzc5YWU5ZDBiOTJhMTQ4Nzg1OTA1OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3748075ed4c04937918f657685fab3f2",
+      "statement": "A save is validated against the deployment: every response family must have a real event type, and every excluded threat key must exist in the threats catalog (retired included), otherwise the save is refused as VALIDATION_ERROR.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/capabilities.database.test.ts#L323-L343",
+          "version": "repo-lines-v1:sha256:dbbc4f9f774692e94c0e4d65673e5a248206c4844970aa2aaa79982a28dc3f91:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYzZmNGY4NzZlM2U2ODc5ZGIwODIwNGU1ZDA3MTdlOGJlODBjN2NmOWIyMGM1MzM0NmViNjIxYzc2NmRhMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NDk5NDJiZjM3M2E0ZmQ2ODBkNGJmOWQxNTM0MDJmODEzNGNmMzNlZDlkNDRiOGNlYzY5YTcwNDgwNTNlYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjNzlmODdlZDA2NjczZTBiZDY0ZTdhOGQ1OTVhN2QyODc3MDRjMjNjNDg2Yjg2MjMyNjcxNzM4NjZhMGUxYmUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/alert-settings.ts#L180-L204",
+          "version": "repo-lines-v1:sha256:503d5645d26f36be72d5b943b514bfdd0ae14d061fcc96295081aff28d24be81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NDZjOWQzNDhhMzU2OGYzMmFiNTAwNjI4OWQ1OTQxMTE4MWFhOThiYWQzYmZhYzVkMTAxOTMxYjE0ZDgxMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkNGQ3MTQ5MTQyNTlmMTE3NTRlZWNlYjkxZGE4YjkzZTEyMjU4MjNmOGNkM2Y1NzIyNmMwNjc2MTRmNjJmMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b9ca02177fa49aa95cdd3d761d2a68f",
+      "statement": "The set-partner-alert-settings capability accepts only a human actor, maps VALIDATION_ERROR to HTTP 400 and CONFLICT to 409, and sets the audit target to the new version's id as a configuration target.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/capabilities.ts#L40-L80",
+          "version": "repo-lines-v1:sha256:6491d67a2d5b60fba11c1027a23909894edb219ad376ea35e71fa0ccab634ba8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMDVkZDFlM2Y4OWY1YWM4MGY3YTI2YWVmNWNiYmRkZjNkNzUyNWQzMDVjODFhY2UxZjA5Y2I4ZDJhMTE0NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlODZlMjIwOGM0OTBkMzQ1OWNhN2I1MTg2OTcwMzA5ZjU2ZWM4YjIzMTM0OWUyMzYzMWYzMThmZTczNzQxNDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6287711625fb486393ddfa37adf214bd",
+      "statement": "A retried save is idempotent: the capability's resultReference is the saved version id and loadReplay returns that stored version, so a replay writes no second version.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/capabilities.database.test.ts#L344-L358",
+          "version": "repo-lines-v1:sha256:64e2865caddff7b65d86d9d66cdfc80f3d763775145aa2a671d226f486163752:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMjYyMGQ3MWIwODc3YjA2Mjk2ZjA2ZWI4MTczZjMzOGM4YmM2YzIyMzgxMjUwODIzMWFlOWU0ODU2NzI3MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2OTk1NDFiNzdjNjQwMmVlZTQxZTliNjE5ZDAzMTc5NjliNzlhMGM0Y2I1ZmRjN2EwZDVhNDQwZTkzYmIyMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NzA5ZWM3NGZlMTdkZDRkMDYzODI2NTc4ZDQ5ZGY1MTIzODJjOTk4ZmM5MDc2YWYwOGYyOWE2ZTMyMmEwOTkifQ"
+        },
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/capabilities.ts#L80-L105",
+          "version": "repo-lines-v1:sha256:22cf0dab74770465ee6add8b15c0e561706d2a5d9465aad7232989fbf3c57114:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ODNjYTU1MjI4MDY3YzhkNGNjMTU3OTc2OGYyY2ZmYzM0YzA3OTliNmFmNzFhOGY1OWJmMzhhMmJiZDZlNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzYjM3NTgwNGViNjNhZjlmZDNjZjNkZDRkNjA4OTc2YTFiN2ZkYzA5MzFhN2U0MzM5MDVjMTEyOTVhZGE2NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MzQ3YWZjZGI2Y2U0MzUzODJmM2M2YWEzZGM3ZDA3MTRhODcxMmI4ZDQ0NDk4M2RhZmZjZmEyYjVkODlkMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_387274a6382e46719881e44b4fa1974e",
+      "statement": "Both partner alert settings capabilities are restricted to human principals on the web source and are not in the partner allowlist, so partner sessions cannot read or change them.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-alert-settings.test.ts#L113-L125",
+          "version": "repo-lines-v1:sha256:23cdf5fbe4a50a95480f60b02f3cccb0818c092b384fef25b186fdb18ee90f83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NjIyOWM1N2UyZTQ4NjQxYjk2YjBjYmI5YzRmYzc5Mzc2MmRjNWJkYjRjNzEzNmY5MDQ0YWJhOTU0OTdlN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYzE2ZWE5MjBlZDFkZTFjYjBlNmZlYWE2N2Y4N2RiMjU1ZDUyMTViOWQ0Yzg3ZDNkNDlhNDIxOTY1OWMxMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzOThjYjgzZmI3YzljZTM3NDFkYzQ3NjFkM2E3ZTFmOGJjMDIwMmVjNzYxNmE4MWM3NGY4Njc1Y2Q1ODk0NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZTFhYWRlZWFmZmU4YmJiODdlY2YzZjI0ZTM2MDZjMGNmMTkzM2NlYzk0NmFmMTYyMjAyMWMyYmY1MTRhMDIifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/partner-capabilities.test.ts#L37-L60",
+          "version": "repo-lines-v1:sha256:68cf7b8a4523656df4c678c3077511d160f309859b36b1527dff335bdbdb96fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZGM3NmQxMmU1MzA0ZDMwNzllZGI1Zjg5MDAwN2VhMDVmMjI2ZTRkOTNiNjk1Njg0NjBjYWZhZjgwMDc0NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MThjYTJmYTk4NmFhY2FiY2E5YTRkODU4Yjk2NjU4NzYyZTljNmVhMTQ5OWVkODhjZTVhYmVmMTg2YTIwYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5NTNmYmQyYmQ2ODYzNzJmYzk4YWRmNTBkMmRkNWVmYjcwZmQ1M2E4Njc5MWUxZDEwNzA0MzBhNmQ5NzBiY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19f5fa8405d2489f8b3ad804998a551f",
+      "statement": "The settings in effect at preview planning are the current version's settings, or the defaults when no version exists, and resolvePartnerAudience consults them only for live incidents at non-isolated facilities.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/alert-settings.ts#L66-L80",
+          "version": "repo-lines-v1:sha256:550b3640415679f5ca4787c34209b4ab2a32743f7f39ee0450ec0750720db1fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZTA2NGEyY2M4N2U5OGJkOTNkOWQyNGNhMjU5NjJmZGU0YTE0OGNkZTBhOGRjZWY1NmE4MzAyYjRiOWQ4YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4NGU1M2Q2Mjk5NGIyOGUxOGU3NTQ2ZTRhZDg5NGY5YmIxOTgyMjMxNWM1NWQyZDU3YTJiN2FkNzM3NjY1YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZDc5Y2RhOWI5NWE2MGYwYmE0YTdhZTU3NTc3M2MwZTg1NTFjZWNkOWNjODk4ZmE0ZTIyYzQxODczMWYwNWMifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/audience.ts#L50-L85",
+          "version": "repo-lines-v1:sha256:45f72da95198ed938f351356aecc5592ce1ec8f0678eabd79be7517b2ece18a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Mzk4NGMzZjljNTczMmZmNzkxZWRiMGU5YTdhZWZmZDQxOGIxNWU4NWMzOTQ1YzYwOGQ4ZGZkNGI5NzFkMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NWU3OWFjZDIwMTFkYTMxYjk0ZGEyYmFhZmI3ZWQzNGE2M2I2YzhlNGNiMWFlYTYxYzI4OTU1Njk4YWIwZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjZThhNTQyMmU0YTgwNTVhMWYyMzEzNmUzYzAyNDkwMjE4M2EzNjZjM2RiNGVhOTIxZTk5OTdlODhiYzAyYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e822222ce8a64f08a13eac06055f1fbb",
+      "statement": "At activation preview planning, resolvePartnerAudience pins the non-ended, unexpired admitted partners in admission order, capped at PARTNER_AUDIENCE_MAX_RECIPIENTS, into activation_preview_partners; an event's later all-clear and reactivation reach only that pinned set.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/audience.ts#L145-L164",
+          "version": "repo-lines-v1:sha256:7bf8f49c26b64794243b941d171083e4de02505ac64738fe0e05f5bdb62a7f6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZDg2YzcwMGE4OGM4Y2U0ZDkyOWEwMjIxMzFmMDgyNzJjZTNiM2RmMzU2MWFlODExNGNhMTgzZTgwYTFjYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MjU4M2U1ZmM2N2QzNzg4NTEzZjljNWU5MzIwOTllMzhhMGM0YzBmMTUyOGZkNWIzN2MyZTRlZjBmYzkxNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/audience.ts#L86-L135",
+          "version": "repo-lines-v1:sha256:bfef0ae182380d4120513009f1fe61231098ece8ca3a6b2b08cfb213b3119aa5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZjA2NTk0NTBkZWJiZDQwZWE0NTNhYjE0Zjc4MWE0ZDQ5Y2FlYzU4MWE1MzQ1NjZhM2VmM2QzODJiMGZiOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZjhhMGE5ODBhMGVjNDFhYWEyNzNkNDYyMTMyM2M0NDk5YWExMDE4YzJjMmNiYWYxMzA4MWE1MzJhMDM0NzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZDM5MjE2NmY2NjBkYzUwOTlkNTFlMWFiMmFkMzFkYjQwNGM4ODVmODBkOGM0NDZhMmMyZDkyNmUxYTBkOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZWYyMmNiMTEwMGJmYjVhMTY4ODM1M2NkNTJlNmI4ZThlYWRlNWFjMWY3ZGQwOTc3NWNmYzAyOTIxOTRjNTkifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/delivery.ts#L145-L155",
+          "version": "repo-lines-v1:sha256:f8f9b72180f30aad70c964ab3e71a696d398d6aadc3b09e0b1ba8be6af325016:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OGVhNWRhYjA5MGE1YzA2ZjNjM2Y2ODY3NTU4OWE2M2M3MzJhODAyNGZkNjk1MmM2MmNkODAxZTc5MWZhNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNTU3ZWQ2OWJhYTdkNTBlZDk4YzViNmQyMDkxM2FlZjdhOTk3ZjQ1ZDAxN2FjZGZmNzI3NzI0MWJkNWQxMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzOWE4Y2JlMzg5YTk4MTgyOGVjZGYyOTljNDBiYzRmZmQ4ZDRjZmI1YzRmY2U4ZTMwOTYyMzE5ZjZkZDNhYmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eaac8514b9ad4bd781895d6ebb3668c0",
+      "statement": "The Partner alerts admin page is administrator-only: a non-administrator receives a refusal view with no settings, and the page's form posts the current version id as baseVersionId.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/page.tsx#L26-L62",
+          "version": "repo-lines-v1:sha256:7922bb8ea73f92e207de4e4cd5fe8d9c7d50c7b0ff5d6ce88f727203a2e94d92:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNWQ2NDZmN2JkZDdlNjliYWEwMGI5ODI0NzE5MDA4NjhmMzY2NzIxMWI5MDUyMDRiOTYwM2MyMjQ5ZTg2OTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwYjdiZGU0NWE4ZGIzZDcyOWQ2ODMzOTk3OTVkYzg0NzI4Y2M5ZTlhYmM3MjQxYWI4ZGY5YTU2MGMyZTA1ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/partner-alerts-view.tsx#L68-L80",
+          "version": "repo-lines-v1:sha256:8471d9c0f3763696a0bde0df7fdc692d3851605c883259366ce41b5c85b72a6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTA2M2M0ZGVhNjhhMzgxNjYxMTBiYWQyZDMzOGI0ZDcyZTAyZDM3YmUwODE1YTc4NDUxZTk5MzMyZDZkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NTY0OTI1NGRhNDIyZGUyOWU2NzljYmQ2NjY3YTY1ZWIyMjgwYTIzN2EyZGNjZjEyZWM1NGFmMGQwYTBhYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiMjQwMDExNDMxNDk3YzU0MmFlM2Y0NGY5NzIyOGEyM2M5YzUyMmY3ZjRmY2U5OGExMzQ0NWQwZjRlMDEzN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNjVkYmUxNTdiMWY1MmRjMWJkYzE3ODA1MmQ2OGExNGFjNjM4Y2VlNzViODNiMWYwZmU3OTY5OGM5NGNjMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5123c66e28fa48a581650a5d509d0a57",
+      "statement": "The Partner alerts page offers saved-but-unpublished response families and retired-but-excluded threats so that saving the page never silently drops an existing setting, while a default family with no real version is not offered.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/partner-alerts-view.tsx#L35-L55",
+          "version": "repo-lines-v1:sha256:98a4cbb76c757afdf3dcacbd38338093b4a02b29251f3e633f5949548dc361ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNWY0NjJmNTYwNzM2MjI4YWFiOTJkOWUxNmU1MzNmNjM2YTA4ZGExYTlmNTIxOWU3NGZkMzgwZDYyOWZhZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkOTM3ZjM2Y2JkODJhY2Y3YmZlNGY1Yzc3MzI4NTNjNDY4ODlhOTFhMWM3Mzk2NmJkYWY1YzBjYTliNTc3ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YmMxYjU3ZmQ2YzNlZjExMTE1NjcxZjg5NTAyNGMwYTcwODRhYzI5ZTAxZThiMjRkZGNhNTlkZTgzNzc4ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxZmNjNTM2ZWYxMjNmNTdmYTdmMjk1NTNkMWJlY2Y3Mjk3N2Q5ZjhlYmIyOGViZWFlYjk0NDA1ZDFhZWNkYmQifQ"
+        },
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/partner-alerts-view.tsx#L60-L70",
+          "version": "repo-lines-v1:sha256:8221b31e871e70f97efed4077b5cd6b87fbd580a4c2cddbc8e77764de1fc4b31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NzlhYWIzYTA5ZGM5NDcyOThmM2Q0Yzc2ZThmMDgzNWYwZmQxYTZkNmJiZjQ5MWMzZDFhZmEyM2NlMmVjZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyNDIwZDhkZmI3OTE3NTUyY2UwYWRlZGMwMTkyNTgwYjdlMThmZWNmODFjMTU3M2I1YzgyNjAwOTBkZWIxMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ZGI2NDcxYjczMGVhYzdkYzM3NzY1ZjIyZTU0OTAxYjFiMGU1ZDM0NjQ4NDU2NzhiNDI0MThiMTNkYWZiY2IifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/alert-settings.ts#L100-L125",
+          "version": "repo-lines-v1:sha256:e32c19d56a562395df81bc5421cb3d6407d9d26de8fd3ad38a3255972396d8f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZGVmNTg0MmRlY2MyMzI1MWU3OGIyZjhiY2EwMzBkZWNhZGY4ZjVhOGUwYWViMjE0OWNiYzc4NjdjMDhkYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNGIwY2MwNGJlYzllYmY5YzM3NTFjMTdiM2VhM2JjMjYyYzZlMTg4OWQ5NGI3NzBlNmY1NWE3NzA5ZGM1NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwNDA0N2U3YWNhZjFhMGQyYjJjZjc4YmFhZWE2YWEwOTU1M2NhODA2NzViYmE2YTBkNmJiMDQ1ODFmZGRlNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9ac89603c8845b2b48c23b3dbb4d3d9",
+      "statement": "The Partner alerts page displays the notice 'Partner alert delivery is not turned on yet', but the partner delivery path reads the pinned partner audience for dispatch batches and no separate enabling gate was found in the source, so that notice may not reflect current behavior.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/partner-alerts/partner-alerts-view.tsx#L158-L168",
+          "version": "repo-lines-v1:sha256:fe4ed71c2d231b7d2f3a9a7a5dcf5cbe69937e113f14125143d295e05374acca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMjk0NTA5ZjJmNDUxYmJjOGI3ZDFkMTliNjIzZWM5OGRiN2EyNTQ4MWQzODI1MmZmYTIxNTdiY2Y1OTkzM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ODYwZTcwYWVmZDA1OTlhNzk1NzhhNWE1Y2QzYjQxMTIwYTliNmZiNzMxZDRkYmUyNDY2ODM3OTc2MmI5YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxMWEwNzI1YTJlN2UzMjUxMDhlOGFjYTRhYmRiM2Q2ZjViNzQ4ZjA1ZTM5ZTI0NzY4Y2Q4NTI4OTRkZWNiZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxOGIxNjk5MWVkZWUxOGY0YzcxMzI0YzlmMjFmNWUzNzZlNTAyNGNlMzgyNDg4MWJkMDBiNGRlYmRhMzVmMDUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/delivery.ts#L145-L155",
+          "version": "repo-lines-v1:sha256:f8f9b72180f30aad70c964ab3e71a696d398d6aadc3b09e0b1ba8be6af325016:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OGVhNWRhYjA5MGE1YzA2ZjNjM2Y2ODY3NTU4OWE2M2M3MzJhODAyNGZkNjk1MmM2MmNkODAxZTc5MWZhNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNTU3ZWQ2OWJhYTdkNTBlZDk4YzViNmQyMDkxM2FlZjdhOTk3ZjQ1ZDAxN2FjZGZmNzI3NzI0MWJkNWQxMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzOWE4Y2JlMzg5YTk4MTgyOGVjZGYyOTljNDBiYzRmZmQ4ZDRjZmI1YzRmY2U4ZTMwOTYyMzE5ZjZkZDNhYmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d076a53258d34a5cb08eb593758b3140",
+      "statement": "The Partner alerts navigation entry requires the district-admin authorization tier and the get-partner-alert-settings capability.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/nav/primary-nav-model.ts#L74-L84",
+          "version": "repo-lines-v1:sha256:8aa381de04cd662b2885463c0ff6a249a24733feb0d478042756b3b7f0f27448:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MTIxY2E2YThmZmJjYTY5OWNjMDE1MGFkNDM2NmMxMTY1ZGQwYWVjMTdhNGQ3MmY3ZmQ5NmFhZGM1M2QwMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMTFmMjM5YWM2NWM5ZmVjZDRmNzk3NWQ0ZWUwYzY3N2I1OGE4ZWE2Nzg1MmVhMjVkMjc5MjM5MjUxOGQyZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MGIxOTExOGMwMmJhMTRlMzE5OTg1YmRlYTQ3NGExN2UzNmFlMDQzMWYzM2U5YzAxZGU0OTY5NjJhMjk3YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNmM0M2VmODU3NDU0MzI4Nzg5NDg5ZTcyODNkZDZkNjlkYmY3OWQ5YjhkNzNhYjI0MmY3MzIxNDljZjEyMTgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

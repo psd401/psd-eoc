@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b5e3509cdcb95f27a40e4d5cf0fd9700d27de4353e101546e5041eac2db0c4fd",
+  "claims": [
+    {
+      "id": "claim_f2c22dc6b3234f5e86b26c0d17f8e309",
+      "statement": "bun run check runs format:check, lint, verify:config, verify:docs, verify:terraform, typecheck (which runs verify:workspaces and each workspace's typecheck), build (the Next.js production build of packages/server), and test:full (scripts/test.ts followed by test:mobile), in that order, and stops at the first failing stage.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f89e8ea18d716215bfbab0e002ec9883cc9d3484365750cff6c510acee67109d"
+        }
+      ]
+    },
+    {
+      "id": "claim_16cc0655ef0e42f1948f37921b04888f",
+      "statement": "bun run test:unit runs scripts/test.ts in unit-only mode followed by test:mobile; it is a database-free diagnostic subset that does not run the format, lint, documentation, Terraform, typecheck, or build stages, so it cannot substitute for bun run check.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f89e8ea18d716215bfbab0e002ec9883cc9d3484365750cff6c510acee67109d"
+        },
+        {
+          "resource": "repo://scripts/test.ts",
+          "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
+        }
+      ]
+    },
+    {
+      "id": "claim_74d4cf98103940d4bd3cca35890f40ca",
+      "statement": "bun run test:web starts the server's Next.js dev server on 127.0.0.1:3000 with the synthetic database environment for manual use; it is not a test and does not exit on its own or assert anything.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/server/package.json",
+          "version": "repo-file-v1:sha256:2185a7254c627767819b6ed49a4410c59e105f75511b8551e46fc82b4ee683ad"
+        },
+        {
+          "resource": "repo://scripts/test-database.ts",
+          "version": "repo-file-v1:sha256:69bc58c7d6c829a2f5c5c8b1e987a1e43b47f80f807a8f691527d88b5ae2f219"
+        }
+      ]
+    },
+    {
+      "id": "claim_2476f8e059ae4b95b9ed1848f26c588c",
+      "statement": "The test runner discovers *.test.ts(x) and *.spec.ts(x) files under packages, workers, infra, and scripts, skipping node_modules, .git, .next, ios, android, and cdk.out, so a colocated test in any of those roots is always executed.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/test.ts",
+          "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
+        }
+      ]
+    },
+    {
+      "id": "claim_d06f152bd41b4f0aa6a795b76d80d5b5",
+      "statement": "The test runner splits discovered files into up to 6 parallel bun test shard processes by default (configurable with --shards between 1 and 16), assigning the largest files first to the currently lightest shard by file size.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/test.ts",
+          "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
+        }
+      ]
+    },
+    {
+      "id": "claim_5505e191d48b46f5a8ba859c4840d3fd",
+      "statement": "In full mode each test shard gets its own database on the synthetic PostgreSQL server, created before the run and dropped afterward, and the runner sweeps any leftover psd_eoc_%_test databases other than psd_eoc_test, so each run starts from a fresh migrated and seeded state rather than shared residue.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/test.ts",
+          "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
+        }
+      ]
+    },
+    {
+      "id": "claim_71bf839bb3024899a251126e0eab46a2",
+      "statement": "Before shards start, the test runner creates every cluster-wide role declared by CREATE ROLE statements in the migration files, serializing that step because pg_roles is shared across databases and parallel shard migrations would otherwise race to create the same roles.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/test.ts",
+          "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
+        }
+      ]
+    },
+    {
+      "id": "claim_f600294b43b44d5ca2a17bb406e2f074",
+      "statement": "Unit-only mode excludes every test file whose source reads process.env.TEST_DATABASE_URL and does not require a database, while full mode refuses to start unless TEST_DATABASE_URL passes the synthetic-database guard and pdftotext is installed.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/testing/database.ts",
+          "version": "repo-file-v1:sha256:6d6bdc7d9e5fd156378b8b2cf9d2ce2270fa858dee891e06b746744928e5de40"
+        },
+        {
+          "resource": "repo://scripts/test.ts",
+          "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e982e777e2943f3be26593d4775a579",
+      "statement": "The test runner counts skipped tests in each shard's output and exits non-zero when any test is skipped, in both full and unit-only modes, so runtime skips cannot pass the gate; a unit-only run without Poppler therefore fails because pdf.test.ts skips its rendering tests when pdftotext is absent.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.test.ts",
+          "version": "repo-file-v1:sha256:ab27c70e1a7b43ec7ed2ac820002aa65ad2c7aaf51e66af113d7c9d9d8d69909"
+        },
+        {
+          "resource": "repo://scripts/test.ts",
+          "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
+        }
+      ]
+    },
+    {
+      "id": "claim_22c2a876b77244158f0347df800e47ea",
+      "statement": "requireSyntheticTestDatabaseUrl accepts only postgres: or postgresql: URLs with a loopback host (127.0.0.1, [::1], or localhost), a database name ending in _test or -test, and no query or fragment; a non-loopback host is accepted only when PSD_EOC_ALLOW_REMOTE_TEST_DATABASE is set to true.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/testing/database.ts",
+          "version": "repo-file-v1:sha256:6d6bdc7d9e5fd156378b8b2cf9d2ce2270fa858dee891e06b746744928e5de40"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f90b7234b8b4c818a5f8ede4f52f03d",
+      "statement": "test:db:start launches the compose.test.yml PostgreSQL 16 service under a worktree-derived Compose project name, writes the generated TEST_DATABASE_URL and DATABASE_URL to two git-ignored .env.local files identified by a marker line, prints the URL to export, and refuses to run when unmanaged local configuration or conflicting ambient DATABASE_* or TEST_DATABASE_URL values exist.",
+      "evidence": [
+        {
+          "resource": "repo://compose.test.yml",
+          "version": "repo-file-v1:sha256:7896543293fa6ff9bc9a8d3c35f65a833c1ff467a49b104117cb0b191e157695"
+        },
+        {
+          "resource": "repo://scripts/test-database.ts",
+          "version": "repo-file-v1:sha256:69bc58c7d6c829a2f5c5c8b1e987a1e43b47f80f807a8f691527d88b5ae2f219"
+        }
+      ]
+    },
+    {
+      "id": "claim_c15bd7958a93416887f8acb150e4e83a",
+      "statement": "The test:db:migrate and test:db:seed commands run db:migrate (bun drizzle/migrate.ts) and db:seed (bun db/seed.ts) in packages/server with an environment rebuilt from the generated synthetic values and with ambient database variables removed, and test:db:stop tears down the Compose project with volumes and removes only the generated local environment files.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/package.json",
+          "version": "repo-file-v1:sha256:2185a7254c627767819b6ed49a4410c59e105f75511b8551e46fc82b4ee683ad"
+        },
+        {
+          "resource": "repo://scripts/test-database.ts",
+          "version": "repo-file-v1:sha256:69bc58c7d6c829a2f5c5c8b1e987a1e43b47f80f807a8f691527d88b5ae2f219"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d17c613e7204146947ef40f3d95ad8f",
+      "statement": "packages/server/lib/testing/database.ts createDisposableDatabase creates a uniquely named <prefix>_<uuid>_test database on the validated synthetic server for a single suite and drops it on cleanup.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/testing/database.ts",
+          "version": "repo-file-v1:sha256:6d6bdc7d9e5fd156378b8b2cf9d2ce2270fa858dee891e06b746744928e5de40"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb38f3ced2b44073bf3a6c665c163895",
+      "statement": "scripts/test-preload.ts, preloaded by bunfig.toml, sets synthetic deployment values (origin and hosted domain under the reserved .invalid TLD, a synthetic organization name, display time zone, and bundle identifier) using ??= so explicit environment values override them.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/test-preload.ts",
+          "version": "repo-file-v1:sha256:8d9f4bab9372e01517e8c20277130d0c493479aba04c621462f6910c651a6999"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac80b81863484af6b1aeabcdd6472eae",
+      "statement": "The mobile native test gate runs native-config:check and then the Jest native configuration through scripts/test-mobile-native.ts, which fails the run when any native test is pending, and test:full and test:unit both include it.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f89e8ea18d716215bfbab0e002ec9883cc9d3484365750cff6c510acee67109d"
+        },
+        {
+          "resource": "repo://packages/mobile/package.json",
+          "version": "repo-file-v1:sha256:834cf468c3afb1a4ee9c0613483ea0560f5df4a11025921ec3a6a65788019b61"
+        },
+        {
+          "resource": "repo://scripts/test-mobile-native.ts",
+          "version": "repo-file-v1:sha256:f285cd04ebfad3a5e642f9c60aed50dda0cd9366260dd1dcacc7c3b0c7e1ea35"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6b29f2dc88b43a4a2f8855c9b9c57f1",
+      "statement": "The Maestro mobile journey runner refuses to run without the synthetic-only environment, marks the run as a drill with a synthetic roster, a provider-free notification path, and push registration disabled, and runs the flows on the iOS simulator or Android emulator with JUNIT output.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/e2e/run.ts",
+          "version": "repo-file-v1:sha256:ef42963bea8051c7929f23cc35f45b34b30846aa623913dedd61a115d87aaaff"
+        }
+      ]
+    },
+    {
+      "id": "claim_208de697fdec4ec09d0585f7320ae0c2",
+      "statement": "The Playwright operator and partner browser flows run from packages/server/e2e/run.ts against a built server in development or production mode selected by PSD_EOC_E2E_SERVER_MODE, and the update-evidence variants rewrite retained evidence only when PSD_EOC_E2E_UPDATE_EVIDENCE is true.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f89e8ea18d716215bfbab0e002ec9883cc9d3484365750cff6c510acee67109d"
+        },
+        {
+          "resource": "repo://packages/server/e2e/run.ts",
+          "version": "repo-file-v1:sha256:b6cf90685727a174c6304698b07c6d722f609f8538e3cc15dfb013db3b99757b"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb56cdc892b342d7b7c0ec4ac4b8f30c",
+      "statement": "The CI changes job sets code, mobile, and workflows outputs from the pull request diff, so documentation, .github, CODEOWNERS, and license-only changes skip the browser and mobile jobs, while the gate job runs for every pull request and pushes run everything.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2d1735da0d04321a7df8fd8d9c8fc4f",
+      "statement": "The ci.yml gate job starts and seeds the synthetic database, confirms the documented test:web path serves the login page, runs bun run check, the issue-278 and issue-43 verifications, and a second-district infrastructure synthesis, and always stops the database afterward.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+        }
+      ]
+    },
+    {
+      "id": "claim_244790c395a04609af21092ae6530632",
+      "statement": "The CI migrations job runs scripts/check-applied-migrations.ts against the pull request base and head SHAs so that applied migrations and journal entries cannot be edited or deleted; it runs only on pull requests.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+        },
+        {
+          "resource": "repo://scripts/check-applied-migrations.ts",
+          "version": "repo-file-v1:sha256:847c4da421e86e433b5a9a615d554521371d9c05b1e02c0471d58ecbf883c696"
+        }
+      ]
+    },
+    {
+      "id": "claim_df52be7b31a24577b685a9689ee4a351",
+      "statement": "The psd-ci.yml organization workflow runs the static checks (format:check, lint, verify:config, verify:docs) and bun run test:unit, not the full bun run check gate, which is covered by the ci.yml gate job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:34e789f865705712b535575ae492626c901dd7fc7590a057ee49b2ba7dcee0d8"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0e6f25050024ae1bb9d27dc2d3d3acd",
+      "statement": "The mobile-e2e.yml workflow runs only through workflow_call from ci.yml (when a pull request carries the mobile-e2e or direct-push-cutover label) or manual workflow_dispatch, runs the iOS suite on macos-latest and the Android suite on ubuntu-latest, and pins Maestro 2.7.0 to a verified SHA-256 before use.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+        },
+        {
+          "resource": "repo://.github/workflows/mobile-e2e.yml",
+          "version": "repo-file-v1:sha256:dc57465e2ddcf3f03136d4aaf2292ceccfda12dad0c9b321bf58cc34b4522dc2"
+        }
+      ]
+    },
+    {
+      "id": "claim_09be4dc2c2774db4907978eb62db4244",
+      "statement": "verify:terraform runs init without a backend, fmt check, validate, and test for each AWS Terraform root, selects a local terraform binary only when its major and minor versions match the root's version constraint, and otherwise uses the matching hashicorp/terraform Docker image; the Terraform tests use mocked providers and no cloud credentials.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/verify-terraform.ts",
+          "version": "repo-file-v1:sha256:20f3f28ee7773a016d6940ad8f6b93f80240c8133e0d38c3128ace272f264df7"
+        }
+      ]
+    },
+    {
+      "id": "claim_125d835f3bec4910b13bcb107803a21e",
+      "statement": "Every third-party uses: reference in the GitHub workflow files is pinned to a full 40-character commit SHA with a version comment, while the local ./.github/workflows/mobile-e2e.yml reference in ci.yml is the only unpinned reference, and no repository script or test enforces this pinning.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+        },
+        {
+          "resource": "repo://.github/workflows/mobile-e2e.yml",
+          "version": "repo-file-v1:sha256:dc57465e2ddcf3f03136d4aaf2292ceccfda12dad0c9b321bf58cc34b4522dc2"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:34e789f865705712b535575ae492626c901dd7fc7590a057ee49b2ba7dcee0d8"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

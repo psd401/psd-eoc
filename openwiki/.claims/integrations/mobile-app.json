@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:58f2c651371521c0454cbc31d0e3ff8e2911b53141912a48a8772f0a5deecd32",
+  "claims": [
+    {
+      "id": "claim_fe275cf3e58440bdb316613ce327867d",
+      "statement": "The mobile app is one Expo managed app that ships the same version to the iOS and Android stores, and every behavior, copy, or flow change must land and be verified on both platforms via the dual-platform e2e runner.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/rules/mobile.md",
+          "version": "repo-file-v1:sha256:40c8d15de9862762bd9e68db0709a97ffe50db31e70b1f3a8a206806d77ecddd"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/mobile/app.json#L1-L6",
+          "version": "repo-lines-v1:sha256:187b7f03d87e722681027e27ecd05b167c479a515b0b35aa3886852fb3321023:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FkYjEzZDRhZDE3OTdjYzkwNWVkOTY1ZmVhZmNiMGUyOTg2NDI1MjE5MTAzOTUwNzllNWE5ZmI2MWVlNDE2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM3MmRiNWU4NWYzZTUxNmY2NjZlMWYzMDY2YmQwZGJiMWRkNmYxODUwOTMwOGFkMzEwYjdiNDUwNWM5ZGI3NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_decf53ddc8ff42fa9886de3eb632a415",
+      "statement": "The mobile client owns presentation, local session handling and calls to canonical server APIs; it does not fork business rules or perform real actions offline, and the server remains the only authority for capabilities.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/auth-controller.ts",
+          "version": "repo-file-v1:sha256:99f39f649ed885beb65f3e88dad6591a7b48c0cf84caf01a656e3c925964a9ba"
+        }
+      ]
+    },
+    {
+      "id": "claim_aab775051c0e4a388b48955febe8e818",
+      "statement": "The session vault and marker are stored in SecureStore under fixed keychain service names (net.psd401.eoc.auth-marker, net.psd401.eoc.auth-vault, net.psd401.eoc.installation); the vault is device-only and every read requires a local-authentication success.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/secure-session-store.ts#L8-L30",
+          "version": "repo-lines-v1:sha256:cc0b5cec65a60d3c73c6303a48a53a2104a04a25508d0c49b5abf3a0afc4d242:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZWYyZjZhYTIzMjE0ZjU5MjJkNmRlZjZmOWRlMDk0ZjllMWQwYjJjM2U4MzA3OWMzNDkxOThlNWI4MDI3ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4Zjk2ZjYwYjdmYjkzMTVkYTE1ZmJjZGU2NDJiOGZiNGY5NDcwOGVkNTkwYjliMDhlYTE0YjQ5NWFlMDBmNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MmExYTUxODE1ZTM4MmZkY2NkMmUwOTYwYWYxZTJkYmM3MmYyNzRhYmQ3ZjYxZmJiMTgwYWE2OGU1ZDYwYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_971e6f8c7c384c8b9ec474c9e9c51bc2",
+      "statement": "The iOS bundle identifier and the Android package are the literal net.psd401.eoc, and the keychain service names are deliberate literals whose renaming would sign out every installed device; they are not a pattern to copy.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/mobile/app.json#L1-L30",
+          "version": "repo-lines-v1:sha256:4e2566b74da527dd8a0b8aed8a2b3a34a9e715d85e4c379ed9a21dcb039ab98f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NDlkYmQ3YWI3MDE5NTExMjBmZmM2NWQ0NDljZGRjMDcwZmNhYzg5NjliNjAxMmEzOTU1ZmM0MjE0ZDljZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMGU4NDMyY2Q5OGQzMDIwMGNiZGYzMWE2YjZhMTkwNzQ5MDAwOWQ5YTZhZGRkZGU0ODBiNDRhYTA3NDQ1MTkifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/secure-session-store.ts#L8-L30",
+          "version": "repo-lines-v1:sha256:cc0b5cec65a60d3c73c6303a48a53a2104a04a25508d0c49b5abf3a0afc4d242:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZWYyZjZhYTIzMjE0ZjU5MjJkNmRlZjZmOWRlMDk0ZjllMWQwYjJjM2U4MzA3OWMzNDkxOThlNWI4MDI3ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4Zjk2ZjYwYjdmYjkzMTVkYTE1ZmJjZGU2NDJiOGZiNGY5NDcwOGVkNTkwYjliMDhlYTE0YjQ5NWFlMDBmNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MmExYTUxODE1ZTM4MmZkY2NkMmUwOTYwYWYxZTJkYmM3MmYyNzRhYmQ3ZjYxZmJiMTgwYWE2OGU1ZDYwYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07b12bbe624342fb9ce7b990c230c32e",
+      "statement": "Bootstrap reads only the enrollment marker, so a restored device starts locked with no bearer in memory; unlocking requires a device-authentication success followed by a refresh before the protected shell is opened.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/auth-controller.ts",
+          "version": "repo-file-v1:sha256:99f39f649ed885beb65f3e88dad6591a7b48c0cf84caf01a656e3c925964a9ba"
+        }
+      ]
+    },
+    {
+      "id": "claim_8fe91bb301c241959e93a44d709c18cd",
+      "statement": "A locally usable session ends at the earlier of its own expiry and its authorization grace deadline, and a partner session's cached authorization ends at its own one-day deadline rather than the admission's.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/auth-controller.test.ts#L713-L740",
+          "version": "repo-lines-v1:sha256:e9a85ccecabe66876ceb0382abb781757117adba975fd12dce7f6b63758bb7f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ODhhMzJhOWQxOWUyOTM3OWVjNTNmNmEyMWUwMjg0MTlkZGJmMjMzOGVjNWNhMmMwNWE4ZTA3YjY2ZjRjMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyZGNkMDFkNTU5MzAyMTU4MjYzYmE0MWEyZmE1NWYzN2VkNjdiZWVmNjAwNWRkM2I4ZDk5YTZmYmU5YmE5OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOWI5YTlhYjMyMjZhNzQ5NGFhNDc4ODg5ZWU3NzY2M2QxYTJkMTgwYjI1YzY3MmQzMGUzNzYyMDI3YzgxZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkN2Y2Y2U4MzViYTViZTE4NjM2NDQ0MDFjODAwYmNhOGY3MmFiMmYzMTllMTAzMGE4ZGVkZmEzNTE1Njg4ZTYifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/auth-controller.ts",
+          "version": "repo-file-v1:sha256:99f39f649ed885beb65f3e88dad6591a7b48c0cf84caf01a656e3c925964a9ba"
+        }
+      ]
+    },
+    {
+      "id": "claim_77ef0a9658e643debea46891e6a78912",
+      "statement": "Sign-out moves the app to a locked state, calls server session revocation with one idempotency key, and clears local SecureStore credentials only after that revocation succeeds; a failed revocation restores the prior unlocked state only when it is still safe, and otherwise leaves the app locked pending re-authentication.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/auth-controller.ts#L953-L1125",
+          "version": "repo-lines-v1:sha256:5ffbf2ad7f263f9f337430fe24c0764e67982f4d5e62cf41ebf63d75bcb4e7fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTczLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhODVkMGZjNzNmZTgxZDNlMGE1NmU1MGFiOGM3MWE2NzllYWM0YjUzNThiZTk0ZjY3YzJjOWI0MmNmMDVhYzVlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3MzE1MWE0M2ZjMTk0OWM1YTFmYzRlYjc2NjIwNTRhYTRjZTdiNjVmNDhkMWU4OTIxNWE2N2NkZDRmMGUxYTJhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MWUzNzI1ZGEwMDJiNDZlZDhiNGRlODgwMDNhZDk3MTBkY2FmMThkNTdjNDcwMWRjM2JlZmYwYjJjNWNiMTNmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4N2ExOGVhMGJjZGQ4OTQzODJkZDM4N2NkNmVlZWQ5MjNkZjcxYmVlNDNhYmJlODQyNTRkZTFkZTE0N2Y0Zjk2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_4144627b4a2d47338a14c5226773c15d",
+      "statement": "The server's session revocation appends push-token unregistration facts in the same transaction as the session revocation, so local sign-out can rely on server-side push cleanup.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.test.ts#L611-L645",
+          "version": "repo-lines-v1:sha256:f4a0270040661b7850366af291793e7d575b42903b13ce65b51b78ae6b47393b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNWE0ODdkZWVkNTU4NThkYjExYjRkNDQ4YWQxODg4YWY4MDY0YmRjYWU5YTY4MmRmNzdkYzMzZGM0NTNmYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOTdhMjU1ZDdmNzI4MDgwZGMwYjVkNDBmMDBjYTc1OWI3YWM4ZDc0ZTI2NTMxNjlhOWVlNGY2YmViYWVmMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiOGFjYTAzYzA0NGM2NmU2ZmMwNzQ5MTY2N2Y4NWNjMzlkMzU1NzNjNDQxNWZiYmI2MzA3MzZhNWM0MzY1MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMDAxNjE0NGNjYWY5NjI0MjA2ZTBkZGY4MWIyN2MxOTZlMTU0M2U1YTEzYzFlNzQ3YmEzZWFhZGJkNWIzODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f50c03576381465cacf8d8e800037a58",
+      "statement": "Push registration is off unless the build flag EXPO_PUBLIC_PSD_EOC_PUSH_REGISTRATION_ENABLED is exactly the string true and the EAS project ID and build identity agree; any other value yields a disabled configuration that never contacts Expo.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/push/native-port.ts#L196-L220",
+          "version": "repo-lines-v1:sha256:a89e552c771fe3c5e37445b684e70a352d990fc38e820d9c4f20e777e1803387:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwN2JhY2FmNTM4MDFjZjdjNDU5Y2E2NWNlZmM3OWRmOGYwMDNhYjAzYTA0NzdjOGViOTY5MmYzZjVjY2RhZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YWFmOGZiNDM1ZGVkYzE1NWVmMjg0YmI5MWI5OTBmMDg0ZWEwMjRjODg5MDA0OWJkYzRmOGM5ZGY5ZWQ3NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNzBmMDYyMTU0OWQ1ZjVmMTUzZDBmMGUyMzU2OGQyYmQ0Y2I4MTMxNmY1MWMxMmEyMDI5OWM0NDVjZjYwMDcifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/push/registration-controller.ts#L186-L210",
+          "version": "repo-lines-v1:sha256:4c49fe478e027bbd1bca99afaabac78da06593cb957690163aaca0466fc31aa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNjY5MDQzNDg5NTFkMWUzMWE5MTFkZDJlNjdkNWUxMmZkYTg0NzYxN2Y5Zjk2NDk5MDhiMmU2ZTA0ZmIxZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOGU3MmE1ZmE5NGFmZmMwMTA3OTQ2ZmI4ZWFjZGE4MmExNDA2NjJhZjdhYmU5ZmIyMjY3Y2VlY2RmNDI3ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5NTc3NmRlYjMzMTY0ZDI4YTdmNzQyNjIxY2UwMTc3NDg3YTlmM2Y4Mzk5YzE5ZDMyZjQ5ZWMyNTVjNWE1ZmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de316e6a501946398ff1308af7931773",
+      "statement": "The EAS build profiles force EXPO_PUBLIC_PSD_EOC_PUSH_REGISTRATION_ENABLED to false for development and preview builds and to true only for production builds.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/eas.json",
+          "version": "repo-file-v1:sha256:c74edf9a3f1852e32ed65316d5e8e2174c5d2423affefa97b82d54bea157b1f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ae5d7666b0345b19ec23174604428bf",
+      "statement": "When push is enabled on an EAS Android build without the protected GOOGLE_SERVICES_JSON file variable, app config evaluation fails; the iOS build is not required to carry the FCM credential.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/app.config.ts#L11-L40",
+          "version": "repo-lines-v1:sha256:b29dcf0843bed50938b8b16844e61866014217e18aacdad2396ce767dddbc950:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNzFlNTM0YzFlNzRlOGYyYzI3ODY0YzlmMzlmNWY0NGI4ZTM3YjRjZjdlM2MzMDZjZWJlNTRlMDg2ZmUyNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MzgwNzY3NDUyZGIxOGM3ODk5MGNiZDI1M2UwZmE1YTI3NDZmYjJmMGI5NjBmMGIwZTUzNWI5MzYxYWQ0NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8622b1b177a04142b7dc72e0b9d3dd80",
+      "statement": "On launch the app persists Expo's automatic server-registration state as isEnabled false before any opt-in check, so Expo's own auto-registration cannot contact a provider on disabled builds.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/push/expo-auto-registration.ts",
+          "version": "repo-file-v1:sha256:fe759133ca25e700811386da1f90d30512135c518f57c10375c35b253aeb67fd"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/push/registration-controller.ts#L290-L320",
+          "version": "repo-lines-v1:sha256:fe73f4bb9a6130bf515c10ca8b91aa416a9146e1c60c270879908e509a66a1d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MjkwYWU3YmM3OGMwZDk4MTBmYzFiZGZiNDgyZWQwMWIyYzVjODg5YmZjYjlmODFmN2VkMmJlZDRkZTRkYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiY2QyY2YwNzAxOTI3MTBjYjdiNWMyNzM0MGEzNTJlMjM2MDEzODM2OTI3YjBhMTk1YTEyYjkwODdiZjNjNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhOTI5M2ZkODA1NGI2ZTQ3MjQ4MzczZjM5ZjRkZDc3ODAwMTA1ZWI3NTgzNDg2ODcyNTQyODVjZDEyODJiNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMWQ3OThiYTAzZWIyNjg2NjZjZWE2NzkyNDg0Mzc2M2I3MDk3YzA0ZTQ2NWNjMWY3ZTA2MTIxOTc5MmNhNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26cfcb273f02475b9d365d260f8b9d6d",
+      "statement": "The Expo push token exchange is one POST to Expo's getExpoPushToken endpoint bounded by a 15-second timeout, and its errors never reflect the provider response body.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/push/expo-token.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:2b78ca6026a18d70a286187b9ef8471387270eb3d65617e3de7e8de93e45499e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEyYWZlNmFlYmFiZDQ4MjgyMTlkY2Y0MjA1ZTI3MWY1YzAxZmM0NzE2ZjdkMDAyZTZhZjkxMWNkNmU0NmI2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM3MzRiNDNlODQ2MGRjZDQ2MTdhMDk4MDIzMTdhM2JhMjAwMzIyMzhmNDJhZjU4NzdjZGM3OWI2NmI5ZjZjZSJ9"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/push/expo-token.ts#L60-L125",
+          "version": "repo-lines-v1:sha256:fa11d1127063366d518508304cea84e2f1be87bc03000db031e779c349281d9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZjk5ZTAyYmNmNDI0YTk4ODg2OWJkZTJlN2EwMzgyNzlkNjc3NWY1YWY5NDljZTE1MTk2OTViZmM5NTFmZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5OGFkOGYxMjk0NDI2YzE0MGNhNzZiMGIxN2U2ZTk1ODI4YmM0OTMzZTY4YTJkMjlhNzYwMTAwNzBmNTA3OTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YWU3NjEwYTYyNmUyZmFiODZiYWRkNTFmNzExNTI4ZWEyZDA5M2U4ODQ1N2EyN2QyMGM5NDdiZjUzYmMyMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MDUxZGQyOGQ1YjAxNTUyOTJjYjlhY2IwODJmMzMzYzY0NDVhYTVlMWM2ZmQ0NWVmNjRiZjdmMmRlMzBjMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd8c24835d9d446fb208fbfbffd89fe8",
+      "statement": "After a valid Expo token is obtained, the app registers the native and Expo token pair with the server through POST /api/devices/push-token, and unregisters through POST /api/devices/push-token/unregister, each with an idempotency key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/push/lifecycle.tsx#L101-L150",
+          "version": "repo-lines-v1:sha256:c1cf90c6a63dc1a4feac06fdb050f0ec81409dc4ae19c2b6f4e6402288570182:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhY2M1MDI3YTYyNzg2MjQyN2YzMDY4OWJiYzlkYTdmZGMwZTQwOTY1MmUxYzNhOTQ0MjliODY3NTgxZGM3ZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMmZkMDI1MjIxZTNjMGJhYzdjOWRhMmJlYWY2ZGJjNzQ3MzM3YzM2ZTRjM2YyZDlhMmJhYWQ4NGY2ZGRkNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNDc1MzJjNjEwZTAxZWEwZDdmOWZjMmZiNzJjMTU2ZWEzYWRmY2ZmOGIzZGI2NzcxNjlhNmI3MzYwMjg2ZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3df3c2f090849b1b6a96726cc309a5b",
+      "statement": "Push reconciliation runs only in the authenticated online phase; in offline-cached state the session is suspended while denied instructions and cleanup uncertainty remain visible, and other phases clear the push session.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/push/lifecycle.tsx#L101-L115",
+          "version": "repo-lines-v1:sha256:9fed4d63e8bfd2b3dd6b6a8422bfcfc92c9211c667eea7fca27cf023c8e24965:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OTJmODQ3YmIyMWNiMjkyZGQwOWY3ZmE2ZTdjYWM0YThjMTRkOTdkMzg5NjMzYjNkMTUyMGVhMTRiNWIxZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMmZkMDI1MjIxZTNjMGJhYzdjOWRhMmJlYWY2ZGJjNzQ3MzM3YzM2ZTRjM2YyZDlhMmJhYWQ4NGY2ZGRkNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMTM0OGY1YTcxYzY1ZGJhZTBiMGY1NTFmMDhhMDdlM2VhZTg0NWEwZTM0MjcxNDUzZGY3NGUwZTExMzk2NzgifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/push/registration-controller.ts",
+          "version": "repo-file-v1:sha256:36b19692c9aacda805916d6f8d8a16aea553590354e55ef400a1e04f82380a55"
+        }
+      ]
+    },
+    {
+      "id": "claim_19642449e8d94f6e8a27a8190b7e967c",
+      "statement": "Transient push registration failures retry automatically at 5 s, 15 s, 30 s, 1 min, 2 min and 5 min, after which the device stops retrying on its own and relies on an explicit Retry.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/push/registration-controller.ts#L165-L176",
+          "version": "repo-lines-v1:sha256:7af3424d79e699dc645f6e9696ce8aaeb3b90bb9c4158dd309c6b98261f8fb41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0N2I2MWE4MWYzMjBkYTE1NDIxNjYyMGY3NDY3Y2YyNmZiNjA2ZTg1ZGM0Mjg3MGQ4MDZkZWYwYzVkMjFhNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMWE1Y2M3Y2YzZjM3MDczZTNjNDRiODAxMzkyNjY1NjM3YTJmNThmZjEzNjhiYzI2Yjk2M2E1MDNkMjg5Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YjdkNzgzMmE4MTQwYTJhYjMwYTJjYTI0OTk2NzEyYTc0NjIyMzFhOWYwMmMyYTA5N2YzNjI5NjZkNzQzYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlNDk0NDVmY2E5NzUxMGZhZjViZWJlMjRlOTYyM2ZjMjlkZjU2M2E5YjViYjllNmY5ZDA1OWZmNzcyYzZiNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25acc2fdeebe465c84fc011d8e747cf4",
+      "statement": "Registration failure messages name the failed stage (assembly, service environment, Expo token, or server) and assembly errors repeat only field names, never token values.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/push/registration-controller.ts#L30-L70",
+          "version": "repo-lines-v1:sha256:3d83c9625b3ff3da31acff3e772da2db83a5dc343d39dcc5b1e1272558233544:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZjJhMGJhNjQzYjJhMjczZGFmNDEyZjI1OTQ5ZmZjNzFkYmY4YzMwZDM1MTM4MzYzODQ2YzViNzQyNmViZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzM2FiOTczM2MxMGI0NTJlYjRlMzhmNjA3ZmY3MzJhNTgwZmQyMDNlYmVhYTY4YzA5YjNhNmVhM2EzMmFhODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c33ee7334762470dbe1099840ffbd266",
+      "statement": "Notification taps are routed only by canonical event payload: a tap is de-duplicated by notification identifier, queued, and navigated only when the route is ready and the protected shell is available, retaining the route for replay if the protected stack closes during navigation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/push/response-controller.ts#L1-L138",
+          "version": "repo-lines-v1:sha256:1b0dda2808f71f5fc05a15040c94369cfacd6f8025b1d9afcaca602c569cce45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiZjhiNTM1NjE2OWJkOTM5NGE5YTRjNzI1MDQ2ZWYxYmJhOWY3NzFhNzZmZDdjMWI3YmVlZGFhMDVhODc5ZGMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e523c59a6fbc45ebafd013b2fd3eda32",
+      "statement": "Partner agency responders sign in with a device passkey first and fall back to the emailed code; the passkey port is reached only through the native passkey port, and every outcome other than a server refusal of an assertion the device produced ends at the emailed code.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/auth-api-client.ts#L44-L44",
+          "version": "repo-lines-v1:sha256:59f759f519dc67838ae0d427c74cd108d7ede04b0f7af08bb0bc28156294ba47:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlmNzU5ZjUxOWRjNjc4MzhhZTBkNDI3Yzc0Y2QxMDhkN2VkZTA0YjBmN2FmMDhiYjBiYzI4MTU2Mjk0YmE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlmNzU5ZjUxOWRjNjc4MzhhZTBkNDI3Yzc0Y2QxMDhkN2VkZTA0YjBmN2FmMDhiYjBiYzI4MTU2Mjk0YmE0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQyZjlmZDllNGQ1Njk1MWQwYzdlODYwODY4MGE1YTU3OTNmY2ZjYzIyMjE0MTBhMWNjNjcwZWVjZjRjYTYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZThmZjA0ZmRhZjNkNDliZDIyMTViNGRmMjg5ZTRkOWU0ODFlZjFiZDE1ZWIzMmUwYWYzMjYxNWIwM2UzNzYwOCJ9"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/native-passkey-port.ts",
+          "version": "repo-file-v1:sha256:a8cff0419f4126adcc52f086e7b4ea08f3d96293bbd0bd74a3cd3f979bf7ca27"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/partner-passkey-client.ts",
+          "version": "repo-file-v1:sha256:52ad2f5c1b9271ebf0cc536b851a7e62ea2e3e714375998347308892f975ec7c"
+        }
+      ]
+    },
+    {
+      "id": "claim_215904adb3f04d37bec6f9bf03c10711",
+      "statement": "A partner passkey enrollment offer is made only after a code sign-in that took effect on a passkey-capable device; accepting runs register-start, the platform create and register-finish, while declining enrolls nothing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/components/partner-passkey-offer.tsx",
+          "version": "repo-file-v1:sha256:680892d9e6bdbcf4b34defe9ce5e54bb70ec6154baedf2f9d71b530052b75bdc"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/partner-passkey-client.ts",
+          "version": "repo-file-v1:sha256:52ad2f5c1b9271ebf0cc536b851a7e62ea2e3e714375998347308892f975ec7c"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3de9bb01abb4f7db07fac8cba443c29",
+      "statement": "The partner role is read from the session the server issued, not from the sign-in surface, so a partner restored from SecureStore is still treated as a partner; the server still refuses every capability outside the partner allowlist.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/partner-session.ts",
+          "version": "repo-file-v1:sha256:0d53545f2af0b90d73a7b0475f580f36052c34cc23efba118cc1425fd3f6f38f"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d6f2dcd957a4e7c923a93706331c544",
+      "statement": "The app declares the passkey association from the configured HTTPS deployment host: an iOS webcredentials associated domain and an Android asset statement pointing at the deployment's assetlinks.json; a loopback or non-HTTPS host declares neither.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/app.config.ts#L40-L140",
+          "version": "repo-lines-v1:sha256:e026dd65e2953c5c7a0151cbaeeb37aed7bd75214edec5c5f00aeb9eaf6f5cdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZjBjZGI5NzJhN2JmYjdlZDI0NmY5ZmY2NzIzODVlNTVmNDk2OGZjMTEwNDNkYzViNjg0ZDUxZGZhMzFkYmNiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyZDM0MjM2OGI0YjU5ZTkzMjAyY2VjYmNlOWRhZTVjZDkzODBhNTZhZmI5MGExMmJkYzJiMjUyNmQzOTZjYjY5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4MWM4NTc1Mzk2NTU3NTE5OTQyOGZkM2JlMDhjNzU3ZWVjY2ZjODMxNGY3NTFjYjY1ZTc4ZTY1YTE2MmQ4NjE4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjZjIwZjU0MDYzNjhhNzI2YTM2MDY4ZTQ1MGZhODc4ZTQ3N2I5OTM3YWVlOTJkMjI2ZDVmZTJkMWU2ZDEyMDk2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c53915bcfa1745a9982d0eb761c4d21f",
+      "statement": "The synthetic simulator authenticator stands in for the partner journey only on loopback and never in a release build.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/synthetic-simulator-authenticator.test.ts#L59-L80",
+          "version": "repo-lines-v1:sha256:272a6f2777e3f59bcca7554fdca976a46b2ec41059d4b9d6a1458c81550dbf5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNjQ5ZTEyZDY1NDA5YTVlN2FhODVjZTUwN2RlMTFhZDk0OWUxMTcyMmZhNzE2MjY4ZmU3MzYyNzJhMjU1MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZTgyYjA2YzQ5OWEzNGYyMTU1ZTlhYThjOTU4MTdkM2ExOTMzMmNlOTQ4Y2IxOWYzNmYzMmJjMThmMGVhODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMjk2NDU0NTUyMmZlNzU2MzE3ZWFjZDlkNWZhYWUyZjU5ODlhZmFlNWU1MWFkNTQ1NDkxMTUzNmJmOWRlYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNGZhY2MxOWQwNWIxZDgzNWNmMjA2MmE4MWYyN2QxYjgxNWQ5MmYxYjM5MWYxZjk1MzNhMDMyNzk3M2YzYWUifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/auth/synthetic-simulator-authenticator.ts",
+          "version": "repo-file-v1:sha256:f1bc238984ae6aa1c6b1f0cc4efda9356254d45911b8eb8e9a145bff53da1c33"
+        }
+      ]
+    },
+    {
+      "id": "claim_783b8db2171c4e75bffbe0b01d3b680e",
+      "statement": "The event room header is the EventRoomTitle component: the response name is clamped to two lines and the threat line to one, a show/hide full-details toggle appears only when the response exceeds 44 characters or the threat line exceeds 36 characters, and the threat, facility lines and toggle are hidden while the keyboard is open.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/features/event-room/event-room-screen.tsx#L525-L600",
+          "version": "repo-lines-v1:sha256:5a7155aa9aa952d820589d426996d0d4f464f9583e1d1f83ad90263165f725a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOGQ3ZjBhYjExZDkxYzUwYjM1ZWE4M2ZhZDY3NTlhZTkzOGZlMmZmYmZjODlkZmM3YzMxYTA3MjQ2NDIwOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTUyZWYyOTBhYzliYWM0ZDcyNzcyZjgxMzgxMmVlZjk0NWZmNDE5MDgzMmEwYmM5OGE2NjRmNGVkOGQzMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MDZmNWE2NTg4Mjc1MTM4YmRjNzA5NGRmMjM3ZDMzZjY3ZmYwYTUwM2VmZDA0YmMxYjEzNzc2MjFlZjRhOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZmNlNjc3OGY2ODhiNDNjMWE1NWEyOTYyODQwMTJjMjg5OTkyZWY4YTE5NjA2YjUyMmZjZTYyOWNkNGM1M2YifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/features/event-room/event-room-screen.tsx#L85-L86",
+          "version": "repo-lines-v1:sha256:b8f5465c718ce68bcec4d5e8619a82da1edc45c731a6470acc6a6a20ec8b7826:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNjNjc0M2I4OWQyMzM4Nzg1NDQ2MDkxMTZhODgwY2M3ZGZlZmQwYzFjZjhhY2YwZjlmNWExNzNiNTIxZmVhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQyNjUzNjUyYjYzNTkyM2FhNmE4NDU5NGQ1NjAzZTBkOTM4YmQ2M2FkODE2M2ViNmMyYmRiMjZlMGY1NTYwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM0ZGIxYjliYzkyYzUzYWI4OWJmN2RiNGU3ZjVjOGI5NjVhYzVjYWIyOTI0ODljMDJkYWFlZjQxZjZlOWVmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTczMmFmNGE1MTlmOTQwNTBkM2ViNjU5ZTgzNTY4NDFiNmQzNDdlZGE1MGNkYjk0MjAwZWFhN2M4MTM2OWQ0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3eca715b0fc243028459409169218ddc",
+      "statement": "The event room header's accessibility label always contains the full response, threat and facility text regardless of visual clamping, and the Maestro lifecycle flows assert that combined label, so changing the header copy requires updating those flows.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/e2e/flows/event-room-lifecycle.yaml",
+          "version": "repo-file-v1:sha256:23835dad29dd0f23ffcc7d4d49dd1e2a65d3df804bee52cdefe13ae9e95b549c"
+        },
+        {
+          "resource": "repo://packages/mobile/e2e/flows/start-drill.yaml#L45-L55",
+          "version": "repo-lines-v1:sha256:a808f6d1f4b3803f77d530b966a85ce8a3e7ffa3c105f771d109f68809415135:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1OGQyNjFlODZhOGQyMTNkMTRlNDk3MDE3ZDM2MTBmMzk0MjJmZDA4OTAzZDdlNDg5ZTg3ZjhlNGY1MDNiYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGQ4OTNmNDcwMTI2YjZlYjBjZWZmYTY4YjhjZjVlNWQ2YzljZDhjYzdiYmIxZGUzMWM2ZmQyMjcyNGUyZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZWE1NzhlNjI0NTNlMmMwOTJjYzRkYzQzZjdkNTY0ZDQzYTBlOTYzN2ExNTkwNjcxYzMxNzEzNzZiZWZhZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNTUzODhlNGE0YWE1NzAzNTdhZWQwYWFkNzQ1ODIyYTU3ODVkNzQwNTllYjg3ZGY5ODhkODg3NTMwZWE1OWMifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/features/event-room/event-room-screen.tsx#L525-L600",
+          "version": "repo-lines-v1:sha256:5a7155aa9aa952d820589d426996d0d4f464f9583e1d1f83ad90263165f725a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOGQ3ZjBhYjExZDkxYzUwYjM1ZWE4M2ZhZDY3NTlhZTkzOGZlMmZmYmZjODlkZmM3YzMxYTA3MjQ2NDIwOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTUyZWYyOTBhYzliYWM0ZDcyNzcyZjgxMzgxMmVlZjk0NWZmNDE5MDgzMmEwYmM5OGE2NjRmNGVkOGQzMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MDZmNWE2NTg4Mjc1MTM4YmRjNzA5NGRmMjM3ZDMzZjY3ZmYwYTUwM2VmZDA0YmMxYjEzNzc2MjFlZjRhOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZmNlNjc3OGY2ODhiNDNjMWE1NWEyOTYyODQwMTJjMjg5OTkyZWY4YTE5NjA2YjUyMmZjZTYyOWNkNGM1M2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac34b5018af7450195220d0aa6881b1b",
+      "statement": "The event room timeline region clips overflow so a short timeline cannot paint its empty state or cards over the header.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/features/event-room/event-room-screen.tsx#L2712-L2712",
+          "version": "repo-lines-v1:sha256:be72af2e297c849117750bd4321c011cd37b2fbd735016bc430c1c03d9fa9ea5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU3MmFmMmUyOTdjODQ5MTE3NzUwYmQ0MzIxYzAxMWNkMzdiMmZiZDczNTAxNmJjNDMwYzFjMDNkOWZhOWVhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU3MmFmMmUyOTdjODQ5MTE3NzUwYmQ0MzIxYzAxMWNkMzdiMmZiZDczNTAxNmJjNDMwYzFjMDNkOWZhOWVhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTAxZmRiZDU1MWJhYjhkYTZlNmU2NTNlODhjOTUyODFhZjFlYzMyNDE1NDY5ZGE4ODBlOTgyZWM0M2ZkYjhmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWRjZThjNmZhMzU4NTY4OTYyN2M2Zjk2Njc4MzU2OWJiNWQ1ZWE5MDQ1ZTNmMDZjMzEwZGY2ZmE4YjNkZjFhMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f8ed1f6f5814255b00b8c555ed1eca0",
+      "statement": "The event room sync controller drains full history serially from the cursor before polling, pauses (aborting the request and cancelling the timer) on background, and stops polling once the event is closed.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/features/event-room/sync-controller.test.ts#L452-L470",
+          "version": "repo-lines-v1:sha256:d31384c93d191ff1258cb1561551b6d7d9cdefd9b10559165447874e1dc6c354:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YWQzODM4ZDZjM2QxZGE1MDc1MzNlZTcyMDkyM2EyZGM2YTAxZTNhNzNiN2QyYjM0MTk1ZTQ2ZjUwMjdkOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNDRkNzFlNjQxYmZhODUwNDQ5OGM0MTJiY2M5NTY4ZGEwMThlNDk4ZjMyMjBkZDExOWJhYWRkY2VjMWY5M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YzVlYjczZDMzOTNjNzg1ZGUwOThkZmQyNmU4ZWIzMmVlZTVlNmVmNTUzMTFjNjM5YTU5MjY3ZjliY2FiM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3Nzg0M2U0N2VlMTI0YjUyNTM2YmJmODlkY2Y5M2I4OTZmNTQ5Mzc1NGI1ZWNiZGRhYzM1ZWRkODcwZjcwM2IifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/features/event-room/sync-controller.ts#L86-L160",
+          "version": "repo-lines-v1:sha256:080e1dc737b0aaf9901d1f934522a1d86e38c271237f774364a6dfe38a5a057f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NDU2YWY3YzgwMzk0YjQ0NzZiNzk0ZWE2YjQ0YzU4MmI0MTgzYTJkZTAzYzAzZTM3NGMwZjgxMGYzZTFlMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZWE3Nzk2NDYzMGI4YmYwODZiY2Y2NjgxODEwN2M2ZGUxNmY3OTJiNTVjMzM5NzI0NGRmOGEwZGE0NzU1MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YzA2MWU0M2I5OGMyZGNhNmJlYTFjZGYzZGI3NzJmMWU2NTI3ZTUzYzMzNGFhODE4Y2VmMGJkMjFlNGQ1ODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMjQ1NzVmYTZlY2FkNDc5ZGY5N2EyYjAzZGM1ZmM5OGU2MzQwNWRiYWY2ZmE0YjQ5OGY2YmE1ODkzNTEzMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2055715ce83d4e60a5f629e0cd3cfa5a",
+      "statement": "The event room reads its timeline through GET /events/{eventId}/api with an opaque cursor, and rejects a response whose event ID does not match the requested event.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/features/event-room/api.ts#L219-L252",
+          "version": "repo-lines-v1:sha256:13e7566ec8ea650ad97457ef23b496020cb7adef94eaedabe2bcf58b992d0618:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMTUxMGM2N2FkZTM2YzEzODQ5ZGYyNjM4NWY1YjIwYjFkZjgyOTllMTZiZjU4ZDVlNmRjZmQ4YWJjNmE0ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkOGI1NDliY2EzNjczNjZiNWQxZTNiMDE3NjY1M2MyMmQxMTM1ZjJhZjU5MTcwOGU3NzdiOTc1MDA2NjhjMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_300b6037034a4c6099c7e1a630f3164e",
+      "statement": "Timeline updates are coalesced into one screen-reader announcement per burst, and the activation, timeline and all-clear flows must remain keyboard and screen-reader operable in the change that builds them.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/mobile/src/components/start/screen-reader-flow.test.tsx",
+          "version": "repo-file-v1:sha256:743e5418255fbfef714dba41196edd9bb54c560ba8608715892af1a8688d5e06"
+        },
+        {
+          "resource": "repo://packages/mobile/src/features/event-room/model.ts#L458-L470",
+          "version": "repo-lines-v1:sha256:2e68146da409513fcd6cc303a01e5e2337aa2708d2e900bfbd667c52e7cc5865:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOWM4YWZkZWJjMzZjY2ZkYzBlZmFjMTM5MmQyNWY4YjU0MmVmZGRjNjVjZWMyMGYyZGNlYzBkZGRhMzRhZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZTBjOTA1NGE5YjJlNmQzZjRiZDY5OTIzNTNkMTYzYmQ4MTYzNmZhNjY5MmFlYTc2ZGI3NDZjNjVmMjdlNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NTM2YTQ3ZjM3MWRjYWY3OTE2NDIwZjBhNjc5YmFkYzc3N2IyZmZkOWE4NjJjMjA3YjRjZGQ1ZDdmZGUzNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmZDM5YWJmNjZkY2VhOTZiMTY4NmU1ZWM2ODYyNWZiM2FkMzg4NDU2MTg0MjdhZTg0ZTg5OTI0MGM1YTk0NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3686df0ce1144c8a34d9a2ec9903a25",
+      "statement": "The dual-platform e2e runner sets the exact synthetic fixtures and disabled push registration itself, refuses to run without them, reads the application ID from app.json, writes a drill safety context, and requires a final all-clear screenshot for the run to pass.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/e2e/harness.ts#L30-L50",
+          "version": "repo-lines-v1:sha256:f36b1e906afc3f6261a3933dd859b55cbd3a7bfc4f9e6a8021efbfcb86b6dc42:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Mjg5ZTM4NDlhMWVlYTg0M2YyYTU3MDRkMGI1ZDQxNzY5YzE1NjRkZjk0NmU4MjYxNzJjZjU5MjA0MWQwYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNDY3YThlZTdiMDljZWQ5OGRhMTFhNzA2ZDk3ZjYzZDNkYTkzYjE0MDRiMTYwNWY3ZDJkYmJjYjUwZjdlZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NThlM2RhZTYxNzliZGE5OWUxYmMyMDQ3OTU0MjRhNTU5YjI3M2U3NjFhYTA0NzBlNTc4YzFlZTUxNzViNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1OTE3ZjdhY2NhYTdiNjZhMTc2MWEzMWYyMzBiYTkzMzkzNjU1NTZlNjFiMDA1MGQ0NGYzOGNlMzVhYzFmYTkifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/e2e/run.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:310a198b45c7ee86b7ca6e0ad2d46cd63d69c95345fe74d62032acf316a886b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0N2MxNTRiZmY1NTUyY2E2YWM5YmY2ZGI4YzFkNmEyYjkwY2JmNzI2MDliZjFmNjVhYTg5YjA1ZGViZWNhYzgifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/e2e/run.ts#L470-L500",
+          "version": "repo-lines-v1:sha256:856f0cf800b60e1955431d9637f9fdf1366bf0d0261b0d3b076114f0f2bf86e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMGY2MjVhZjA2MjcyNmY5YmEwNDdhODc2NjA1OTNlMjBiOTljYjU1Nzg2YTlkYjM5MTlhOTZkYjM4NzUzMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNzdmNTc5NDA2NDBhMzA2MDEyNWE5MTYyOWE1YmQ5MjU1YTYzNWE0N2ZjYWVhNGQwOWUyMDFiYWVhYzUzMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd65424192f94ab7a8a1e5475d2e9f09",
+      "statement": "The iOS e2e run refuses to skip the native build, because the installed development client must come from the same synthetic run.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/e2e/run.ts#L330-L345",
+          "version": "repo-lines-v1:sha256:14cbdb2e289a4c14d7934bde84ce4e43c5a157d54bd0537c1fe769c72298c683:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiYzM5NzI2N2E5MWE3OTA4MmY2MmE5NThhZDdmYzFiNzY5OTNkOTZjYWIyN2ExZGQ3NjA1NjVjMDU5YWFlZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhN2VhOWNmM2UxYjg2NTRhYTM3MzJiZTQ2NmNjMmQ0MzU3NjEwZTlmOGZjZDFiYWI1MmIzYWIzYjdmMjliNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNjk1NGE2NDc3MjI0MGU2NDM4ZDYzMmMzN2JmYzg1MDBhZGE3MjQxZGNlMTIzMzNhMTU0ZDUxNTU5OTMwNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28bb0beaa1a44377b63feae9dbcbcdba",
+      "statement": "The partner journey e2e refuses any API origin other than an http loopback origin and refuses the in-process start and push fixtures, so it cannot be pointed at a deployment.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/e2e/harness.ts#L80-L125",
+          "version": "repo-lines-v1:sha256:7a36fc289ec62e234d96c382ff99f5105ca0ed416c8e6985f61172384ba817ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ZWM3NzEyMjU3NmQ4YzQ0MWM1Yjg5YWVhMzI5OTc1MzQ4ZjkyNWNmNzllOWI0ODQwNjAyODA4YjYzNmIxNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YzI0Yjg2YjVlZDU5N2M2ZGFhYzMxYjNlNjM1MDc4NGUwZjRiMmUyNGMxY2FjZmFkMjRiYTFiYmNiMDdkMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZjViMGQ5MjkzNWE1OTYwZjVkODAzOTllZGNiMjZlNWU0MzBiOGFhYjJiYTJkOTM1OTJlNzIyNWI3ZDRkMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyZWFkYjJjNjYzOTc5MzU1MjQ1N2Q2OTUzNjM0MWM3MWI2NDkwNWU5YmRiNDhlNzM0ZDZiYWRkNDEyZDE1ZDQifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/e2e/partner-run.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:07d76d86fd527ec27e9486e77b5f9127d51e4b9b83c0a1c0a3b95b480a74b834:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZWFiY2NmOTc5MjU3YWJjNDhlNmExMDIxZjJhOThjNzM3YjU0M2MwZjVmOWZmN2IwMDdjY2EzMTA0ODMyOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfa93a81ffc346e9a46c6745a6748799",
+      "statement": "CI runs the dual-platform mobile e2e for both iOS and Android through the mobile-e2e workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/mobile-e2e.yml#L230-L240",
+          "version": "repo-lines-v1:sha256:7980b9ee6d60abfcb80320ca0bc41b5bb459936a9823f2c1dfca31b7eea7a28b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZTdjMDFlYjY1N2FlODc0Mzk5ZDEyZGM2ZDkyNGRjNzI3MTc2Y2FlNzAyNmZmM2EyN2FlNGJhNDY5OWMwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwN2NhODgxY2JjNzJiYWM1ODk2MzY1M2JlZTY3MDllZGM1ZWE2ODUzMzljZGJiZDM1NzZhN2E4YzE3YzFjNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NzkxZDcxMTVmNjJmMDY1MTc0MTdlZmEzN2Q2OThlMTk5MGFmYzUxYjhjNzE5MWUzNjQ2YzZhZjAxMDM2YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmODhjZDYwMDZjMmViM2Y0YTMyYzFkMzM1MjRkNTgwZjFjNWI4YmZhZjkyZjU2ZGM0NjgxNzk0YzNjNDM3NjQifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/mobile-e2e.yml#L80-L90",
+          "version": "repo-lines-v1:sha256:870bfc0994a1ed817f7bc120531c29061bfb6cedb02c31a285411814ebb9c7a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZjNhNWJiZGFiNDE4NmMwNzI5NGRjMjIwYzgxZDM4MmM5MTlmNzY2ZmE0NGFiZDYwZmNkZjI4NmVmZDRjZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTI0OGYzYjEwN2RmMDI4YjAwNTA0YjQ5YzVjNDI3YjJkMGRkNWU2ZDBlOTY5YmY4NTQ2YmQxNWNmNDQ1OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZjJhOTJhY2Y3NmIzNTA5YzA1ZGVkNTc4YjU4ZDEwOWMwYmM2ZWNlZDEzODU2ODU4MmM3YmYwYWQ3NWFiZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMDQwMDU4ZTQxYzk2YTEyOWFlZWE0MWJjMmVmNzNjN2ZjMTQ2YmJmNDhlODE2ZGYzM2E2YWJkMjg1ODEzYjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c475232da2f648fbbeaa095a1d0e08e2",
+      "statement": "Mobile OTA updates are disabled and builds run embedded-only, with runtime versioning by app version.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/app.json#L1-L30",
+          "version": "repo-lines-v1:sha256:4e2566b74da527dd8a0b8aed8a2b3a34a9e715d85e4c379ed9a21dcb039ab98f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NDlkYmQ3YWI3MDE5NTExMjBmZmM2NWQ0NDljZGRjMDcwZmNhYzg5NjliNjAxMmEzOTU1ZmM0MjE0ZDljZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMGU4NDMyY2Q5OGQzMDIwMGNiZGYzMWE2YjZhMTkwNzQ5MDAwOWQ5YTZhZGRkZGU0ODBiNDRhYTA3NDQ1MTkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

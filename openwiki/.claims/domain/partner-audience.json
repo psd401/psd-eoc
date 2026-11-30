@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:153a385141afa5d52764d0433ce69eafc9aacab66def886b6507d85c9e1766bb",
+  "claims": [
+    {
+      "id": "claim_de1082790b6c45cfa8e78c55ff7ab114",
+      "statement": "Partners are a notification population that is never rostered: RosterPopulationSchema includes a partner value, RosteredPopulation excludes it, and the database check roster_source_configurations_rostered_population refuses partner in roster source configurations.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/roster.ts",
+          "version": "repo-file-v1:sha256:476e149e3f59288b4abdf4635dab4d7820b61939e94cf10c31b659e70359e3ee"
+        },
+        {
+          "resource": "repo://packages/server/db/schema/roster.ts#L55-L65",
+          "version": "repo-lines-v1:sha256:559f304d0b8b1ccc62a01f2ff623f14aa9d409bd722fe43219f6cd0a33cbb778:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmM0MTRiNTRjZjg2ZGZiNGY5MGRmZTdkN2JkYmZhNjY2YjdkZGRkMzJmMTI4NmYyMzBhNWI1MzI0MTgxOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4YzZhMDRmZmQyYWY0MTIwYzY3YWE1NGIxNDE0NDZhZTE4OGIyZGIzYmRkZjM5YzU2YjU3MTA0ZjkxOGEyOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MDhmYTQ3MTRjYmIzMzM1NjlhMGIxZWJjZDk2MWNjYzQwYTZjY2QyNmM1MzZjNWFjYmZmNTg3NzEyMjNjMmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3a1a0d4840a401781f2bd1065ff2ac3",
+      "statement": "A preview reaches partners only when it is a live incident, meaning kind incident, templateMode real, and rosterPopulation staff; previewReachesPartners is the shared predicate for drills, tests, and synthetic training, which never reach partners.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L800-L818",
+          "version": "repo-lines-v1:sha256:c7d00eb4625a2abe368a01a5ec4f2f7dbabf2b86272508d83767bc6882e42564:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNjE5NzE2YmUxYmRjZWZhYmViYmYzYzc0YzhjMjg3ZTQ3MTEwOWNjM2FmMjI3Y2Y0ZWZjNTI5NjdjNWI0NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYWM4MjdkZjhlYTEyZGVmZTQ4ZTMxZGNmNDRkN2Q0MGRkYjY3NzExZmQzMDkxNDFhNzBhZTJmMzZlMDMxZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0bfa18fd8e6a469098fda4c0b4bd70de",
+      "statement": "resolvePartnerAudience returns no partner unless the event is a live incident, the facility is not isolated, the response family and threat match the effective partner alert settings, and an unknown threat alerts nobody; it then selects admitted partners that are unexpired and unended, ordered by admission time, and caps them at PARTNER_AUDIENCE_MAX_RECIPIENTS (1,200) with a logged truncation that never blocks the staff activation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L800-L800",
+          "version": "repo-lines-v1:sha256:eb619716be1bdcefabebbf3c74c8c287e471109cc3af227cf4efc52967c5b455:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI2MTk3MTZiZTFiZGNlZmFiZWJiZjNjNzRjOGMyODdlNDcxMTA5Y2MzYWYyMjdjZjRlZmM1Mjk2N2M1YjQ1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI2MTk3MTZiZTFiZGNlZmFiZWJiZjNjNzRjOGMyODdlNDcxMTA5Y2MzYWYyMjdjZjRlZmM1Mjk2N2M1YjQ1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZhYzgyN2RmOGVhMTJkZWZlNDhlMzFkY2Y0NGQ3ZDQwZGRiNjc3MTFmZDMwOTE0MWE3MGFlMmYzNmUwMzFkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQ5MGZlNWRhMGIxOWIyN2Q1YjFkMDQwYTEyNGQ4YWI5ZDk4MTMyOWJiYWE4MDYxNTFkOGE2NzI3YWNhNDMyZCJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/audience.ts#L36-L98",
+          "version": "repo-lines-v1:sha256:3db0bf9a3dbdafd0bb2b54e29ee813473ae96a20da4ca0bcb8053a8ed80dbf5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NWQyMDRlODEwYzExNzk3YjUxMmY5ZTg1M2RmYzIzZjhmMDFmZDZjZjM4MDYxY2U2YzNiMmNkMzg3NjE5M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhNTlhZGQ3ODcwNTdkMGJhZjQ5OGUzNmY4ZDNiM2NlMzBhODQ4MDQ2N2ExOGU0ZWFkYzMxN2E3NDk3YTAxNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_241a5b66e8014dc8bfb9736e4cff5e5e",
+      "statement": "The partner set is pinned when the activation preview is planned: buildActivationPreview counts it as partnerRecipientCount, the count is part of the signed consequence digest, and recordActivationPreviewPartners writes one activation_preview_partners row per admission in the same transaction; a preview that does not reach partners cannot carry a partner count.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L820-L850",
+          "version": "repo-lines-v1:sha256:d765e4c366b4e5e073c319688ba463dc74d687e72c2ecb6e6aa17a840433e05e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkODQ3YTgyNzBjZThiMGVhZTU1NzdjNTAwNmMyMzRjYWYwOGQwNGQ3NzhmMDYzMjJiNWQ1NGRhNzhjMzI5YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhOTUzMjcyZjVjMzNkY2Q0NDQxZWMzOGRiYTFmZGIzOWNkOWI0YzMzMWJiODBhYWViNWNkZjA3MjJjOWYwNjAifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/start-preview.ts",
+          "version": "repo-file-v1:sha256:974a4e4ca605a743e16105fcca8b3666bf8494814fe32a99aa423d7a4bb92098"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/audience.ts#L99-L120",
+          "version": "repo-lines-v1:sha256:3dd0493aae3fd79c6d4dbae35a74eac8ec21d845fe5cb91b93b61d98a99cc0c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNmY1MTFmY2Y0MWE4NDk4NWRmMzAzNDk1OGE3ZTVhMmU5YmY5N2M4M2I5MTI5NjdkZWE5NzM1N2I0YjNkZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiODgyNmI0N2U1NmMxMWY4ZjdkZDUxZWRhYTIzNjc3ZjMyZDQ2MjI1Y2VlNzgzZDUyNzJkNmJiNDM3ZjkyYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3MjBkZGJmN2VjYWUwMGQxOGNkY2I1ZDA5YTQ4MWJkMDYwYjYxODIwMzNmNTJjNjhiMDZkODllZGIyZTcxNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0MTcyNWQzMGJhZDIzYzY0YjAyNjc1NjAzMWZhYjQ4NzNjMzNmNTAwY2Y5NGY0NjA4MTAyNjcxOTVkODEzNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed0b7788c93e463b851be4f8311bb803",
+      "statement": "All-clear and reactivation never re-resolve partners: loadEventPartnerAudience reads the pinned admission ids through the event's immutable activation authorization, and lifecycle previews copy partnerRecipientCount from the activation preview, so only the pinned set is reached.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/journal.ts",
+          "version": "repo-file-v1:sha256:49c6b286252ffaece5a0b9d88efe408630fda37c5bf1228f4a715f1d0efc357e"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/audience.ts#L121-L164",
+          "version": "repo-lines-v1:sha256:597dcfabb375bdcdd9a0e9333c05fd9e2b9bfd744663dac6069df71d2fae98dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MzE1ZmJjMTk1MjQ3N2I1Njc0ZDk2NTM4YTA0Mzk4YjM1OTFjYzhiMGY0YTQxM2Y5ZDMwMmExMWIzYTJkYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxOGEyMjA1MmJmMTMyOTZjYTNhYzhhNTEyYjc1YzEyNjY1YWVhNmQ1YTM3MWMxYjgxYmIxMTM0ZTBiMGFjZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f7ac5763ed84266a3a1bae1ef281ae7",
+      "statement": "A confirmed live-incident send produces a partner slice as a second NotificationIntent and OutboxRecord in the same human-confirmed request: it reuses the staff intent's event, request, authorization, purpose, and rendered messages, sets rosterPopulation partner, and plans email endpointCount equal to partnerRecipientCount while push and SMS are planned at zero.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L2003-L2035",
+          "version": "repo-lines-v1:sha256:bace45a0869f22e54cfd0ef5ad1e6343376da6c60e4ba72dd7ad330711bc9a3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNDk4ZGZmMzExNTVhOGVkNTg4MTljM2E2NWRhNGM0MmExNzMyOTVlOWI0NWYyZDNhOTA4ZjIwNjdkYzQ1NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YTAxNGQ2MzRjMWEzMmMzMTJmOWVkMjg2ZTY2ODI4MmU2MWUwNDJmNmJiMWUyNzM2MWNkYTE0NDNlZTMyMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNDA0NjA5ODZlNTM5NWYwYTg5M2JiMDg2NmM5MDllMmI2NjYyNzFlMGU1ZDk3MDkyYjRlNTAyNGE3MWQzNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNTk5Mjk5MmVlNzNkZWFmN2I2YmM1OTJhMzYxNmI1Nzc4ZjNkMGM1Yjc3M2QzYTRmNzA5ZmNhMjdiMTA4ZGMifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.ts#L601-L640",
+          "version": "repo-lines-v1:sha256:0b6bfbd71a123d673fd6ad84b3e8c36e16ab83935e8bfcd982cb96756836faeb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhOTNhYmQxZjM1Zjk3NTE2Mjk4ZDBjZDM2MTAyM2IxYzg3ZDQ0NDc4NWY4Y2U2NDhhYjYwNGNhOGViOWFlMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ODUyZWQ1NGY4ODRjZTNjMGJiZmRhYWI2NWYxYzU4ZjY0OTUwNTU1ZDcyYTc4NGZjMzQ0MWU5YWQyNjRjODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZDM3NmJiMjE1ZWM2ODU0ZWEyMWNkN2VlMmUwNDkyZGJiMjA3NDNjMDc3N2Q0Y2FlY2UwMTU1MDZhZjI2ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzYTViYzBjMTQwOTIzMjRkZGY2NzZkMThlNzRlYjdlY2ExYjlmZDAxNjNkODUzYzRmOWZjMWVkZGY4NmEwMGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_137800e2edfb4cf3bf892f3cb9856cc8",
+      "statement": "The persistence layer refuses a partner slice unless its population is partner and its event, request, and purpose match the staff intent, and refuses send provenance without a staff notification intent.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.ts#L2416-L2448",
+          "version": "repo-lines-v1:sha256:ae222b21ecb9ec2f10383ee95023f93989347b782567feeced229624261491d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkOWExN2Q5ZmUxNWJlYjcyNzFjNDc4NmQwMjdmZmVlNDg0NjlhMzVmNThkMjZiZjQ5ZTkyNzM5NjFmOGRiYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MGIyNWM5ZTAwZTczOGUzNjY4ODQ1MDZmMmQ1NGYxNTdhNmFmYmY0ZWEzMGQzZmNmNmJkZTdjMzRiMTAxZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ODEwMjM3NjQzNzU5MTM0MWE1MzM0YWEyMjdiOWU4YmIzODE2MWQxNzE2ZTg0NzI0YmJhZDc0NzJhYTlmMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19ee9d23d8d0435c84b59eacdd994583",
+      "statement": "Partner batches are validated at send time: assertPartnerBatch refuses any partner batch whose population is not partner, whose channel is not the channel being resolved, or whose event is not an incident in real mode, so a drill batch cannot reach partners even if it names them.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/delivery.ts",
+          "version": "repo-file-v1:sha256:35bc853aa6f7393b6769ceb692b3f0943941513b613ebcaa9bf0570d2f3c6bc2"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cfd3fc41c9246a2945464a7d2632e96",
+      "statement": "Email delivery to partners sends one address per pinned partner under the admitted address, refuses with PARTNER_AUDIENCE_MISMATCH when the resolved count differs from the planned endpointCount, and keeps ended, expired, or suppressed partners as non-sent candidates so paging positions do not shift.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/delivery.ts",
+          "version": "repo-file-v1:sha256:35bc853aa6f7393b6769ceb692b3f0943941513b613ebcaa9bf0570d2f3c6bc2"
+        }
+      ]
+    },
+    {
+      "id": "claim_58004a8c13284828bce3f78651cc977a",
+      "statement": "The email runtime store accepts partner batches only under the human-confirmed or human-confirmed-lifecycle authorization on the verified ses-email integration, so automation cannot send a partner email.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/email-runtime-store.ts",
+          "version": "repo-file-v1:sha256:3469801b97f797ac53c00faa934d9f85c7968645cf6c92fd20442a7fdada8d8c"
+        }
+      ]
+    },
+    {
+      "id": "claim_24b8e7c764fe44aa8de56a3e02d4ef06",
+      "statement": "Partner SES mail uses the partner configuration set; the SES event callback classifies account mail on that set as UNTRACKED_MAIL, and it requires an event's configuration set to match its attempt, so a partner bounce or complaint records only a partner endpoint status and never suppresses a staff address.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/webhooks/ses/runtime.ts#L630-L650",
+          "version": "repo-lines-v1:sha256:1ca4714087345bf759fbe3f1045a83c3b5ed299e97ba6e29efb5e008a2e2848a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNTNjMjc2MDU1Y2YyYzc4MzFmZGNlNzNhMjdkNmRhYTc0MTEzZmI0NTI0MDM2NTc2YWJhMWFmOWVlM2RkMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYTgwOTc2NGViMDhjYTQ1ODZkYWE0YTA1MmQyNWNhYmNiNjRhYjk4MzFjMWNkOGUzYThiODUxYzM5MTZjMmMifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/delivery.ts",
+          "version": "repo-file-v1:sha256:35bc853aa6f7393b6769ceb692b3f0943941513b613ebcaa9bf0570d2f3c6bc2"
+        },
+        {
+          "resource": "repo://workers/email/ses-events.ts#L236-L262",
+          "version": "repo-lines-v1:sha256:8265e3ebf04445649cc8ef6aa2b60bf9b6ecf882b0eb2f11c0afe2820759d493:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNzg3OGVhNzZjYTMwNGQ2NTQxZGQ3NmE4YmRiNzczNWQ5MzgwMjIyMGEzZDA4NWNhNWJjZjQ0ZmUwYTVkYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MGZhNzIyODAyZTE3YjZlZjU3Y2M3ZGMwMTQxZDMwZjM0NTg4MmE0Y2I1NWZjZGZiYWE1NmRlZTQyYzc0M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4ZjMzMjI1YWFhNDk5MjQwYTI4MTVlNmRmN2M4YTVjNzdlZTk1MDk5MTBkZjFkY2IxODYwMDI5ZjEzNGFjYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZjhmY2Q2MjZlNTFmNTM2YTMxYzNmNTNhYTA2MDU2Y2Y1NGY4ZDE3ZjQ4ZjZlYmE4Zjg0YjhmNjlhN2Y0MjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d0736372b2e41e18ab13832ee8e3f1a",
+      "statement": "Push eligibility for a partner endpoint is judged on the database clock: loadDrizzlePartnerPushEndpointSendEligibility answers disabled unless the admission is still live, the account is not disabled, the enrollment is not revoked, the registration is not unregistered, and no invalid status overrides it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/devices.ts#L1426-L1445",
+          "version": "repo-lines-v1:sha256:508c61bf4a3ede2ffb286dc44b80df5b9c7493f7eaa6b02a60ee2c2325863016:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMjk0M2VkM2M3NTVlNmVmMmJjYTFlNGQ4NjU4MTc4ZTEwYjc3NTk5NjVkNDMyYThjZTU4ZTI2YzNmMmQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyOTljOTEzODZkOTMzYjcyMmFhZGE5MjljNjNhMTllMTFjYmE0Mjg4NDc4Mjk2ODU0MDRkMTY5MjQzOTJkNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dce57145497f47f08828390f5373a979",
+      "statement": "A partner's STOP is recorded locally against the partner's SMS endpoint as a disabled SMS_OPTED_OUT fact, and loadSmsPhoneOptOuts with includePartnerEndpoints excludes that number from the next partner text batch without a provider call; a staff roster fact on the same number is not changed by the partner STOP, and a provider-verified START restores the partner. This is covered by delivery.database.test.ts and the partner-access browser flow.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/e2e/partner-access.flow.ts#L41-L52",
+          "version": "repo-lines-v1:sha256:aea3278b53046f005b8be07eb4d250f8e051190cbe2284f5177a1c6fb3d0ca94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MDI5OWM4MWQzZTE2ZmQ5YmI1NWE5YTcxZTIwNzI4MzhjOGU5YWM3NDM1MWNhODZjOTMxN2U3Nzc2NWVmYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMDM2NjFmYWM3MmViODc3NGEwOGNmYjJhNGUyOWM3ZTVmNTZhOWEzNTJkYzFhMjhkNjY5ZWI4NThmNzdlZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MWEzNDFmZWExOGRkYzI3ZjU3ZmE5ODA0MDE0ZjQ2OTA5YWJjZWYyODAyMjk4OThlNDFlOGE5MTc5ZmFhZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzOTM5N2I4YmI1MmVhMjBhYzA2YTZhNDVjMzI3MzUxZGQ3OTFjMjRkNTUyOTBjZTVjYjI0ZDU2NjE1MjFkZDIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/sms-policy.ts#L1076-L1100",
+          "version": "repo-lines-v1:sha256:b02558cee2ae9539fa8937233bb292281df34041d65bdbec090f060c54b8506b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMWE4ZTE1ZjFlZDllMGVlNWZkYjUwMTE5MzU3OTIzNGQ2NTAzYjUyYjBmOTgzM2JkZTk2MWQ2NjhhYTAxNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNGJiZjE3NjM2YjdhNWYzMjIwNmQzMGU4YmU0NWZhNDk1YWYwZTBjZjVkNDFlZDViMjU3ZmFhNzYzNjhmMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMzNmNmZjMzMyN2Q1NTEyMzM0N2YyZTI3YmMzYTEyYjg3ZDAzZDAzNWVjZjI2ZjI3YWVlYWU5MzNmZGY4YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMTlmNTYyMDMxNjE5ZGNkYzlhOGQ2MWU3M2EwNWM2ZDRmNzU1YjU4MTY5OWRiMjM5Mjg2OTk5YzdkM2MwZTQifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/delivery.database.test.ts#L979-L1000",
+          "version": "repo-lines-v1:sha256:b57566f7c28d32b26c6741c67951a0308b262679a2d3164a13a5bc5d7a8627de:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YmM3NTI5MDQzYjFkMTU1N2Y3MGU2YmYwYmVlZjAyMTkyYzE2ZjlkZDU0ZDhkODExZWU2MWE1MDJlZjhkNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NWM2ZDMxYWNlYThiODIzMDFiMTE5MmE3YWEwYzdkYTU3ODc1NjZmMjQ2MWE4YTA4ZDgxMTBkNTk0NTZkNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZGJmMmE1NDcxNDIzNWI1N2ViNjg2YjI4NDhjYTk0MjU0YjhmZmE1ZjhkZDIzMjUwZTcyYzIxOTc0ZjE3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzN2ViZTQxMzRlNWEwNzBlYjdlOWQ5ZDM3Y2Q1MTIxYzMwY2Y1OGFiN2Y2ODE0NTRlMmRjMDQ1ZTIzM2Y0YzcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

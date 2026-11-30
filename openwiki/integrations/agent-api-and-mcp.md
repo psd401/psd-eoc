@@ -39,6 +39,43 @@ openwiki:
     - Every issued key has a bounded expiry (required, max 366 days).
     - Past the per-key budget the API returns 429 RATE_LIMITED and never reaches a handler.
   validation_commands: [bun test packages/server/lib/agents packages/mcp packages/contracts/src/agent-key-grants.test.ts]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:00.380Z
+sources:
+  - id: openwiki-source-113d7b841b9764fae2371279
+    resource: repo://packages/contracts/src/agent-api.ts
+  - id: openwiki-source-942fab8fb0c938a990848170
+    resource: repo://packages/contracts/src/agent-key-grants.ts
+  - id: openwiki-source-f3797d6b13bab046eabc34da
+    resource: repo://packages/contracts/src/capability-catalog.ts
+  - id: openwiki-source-834d5f499c73f379a0373979
+    resource: repo://packages/contracts/src/human-only-agent-surface.test.ts
+  - id: openwiki-source-5d10950882f028ad5aca1c5a
+    resource: repo://packages/mcp/src/agent-client.ts
+  - id: openwiki-source-f848d21d1259ea8a4475ce70
+    resource: repo://packages/mcp/src/http.ts
+  - id: openwiki-source-48e64adac78ef55da9a77613
+    resource: repo://packages/mcp/src/manifest.ts
+  - id: openwiki-source-3d583b6aec3fe22b5709c55b
+    resource: repo://packages/mcp/src/protocol.ts
+  - id: openwiki-source-2c66ed2620feef4bf313a440
+    resource: repo://packages/server/app/api/agent/v1/_lib/http.ts
+  - id: openwiki-source-8d9ee6f343740825fd5873b9
+    resource: repo://packages/server/lib/agents/dispatcher.ts
+  - id: openwiki-source-bee60c9b4c287bef66146f20
+    resource: repo://packages/server/lib/agents/gateway.ts
+  - id: openwiki-source-987b9c867c4efe6530c80a66
+    resource: repo://packages/server/lib/agents/grant-groups.ts
+  - id: openwiki-source-91fcc39df8286cddfe9b39bb
+    resource: repo://packages/server/lib/agents/keys.ts
+  - id: openwiki-source-5f2f4916eba07d9ab4d2fcc6
+    resource: repo://packages/server/lib/agents/rate-limit.ts
+  - id: openwiki-source-e9ba3ba5d386919c0f0cf2bc
+    resource: repo://packages/server/lib/capabilities/engine.ts
+  - id: openwiki-source-1b505020d602effed7301692
+    resource: repo://packages/server/lib/capabilities/event-types.ts
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
 ---
 
 # Agent REST API, API keys, and the MCP server
@@ -57,12 +94,23 @@ flowchart LR
 
 Caption: the MCP package is a thin client of the same REST gateway; it never touches the database or a provider.
 
+## Keeping agents away from human-only actions
+
+Four layers keep an agent key from starting a real incident, sending a real notification, issuing a real all-clear, or closing a real event. The registry is `HUMAN_ONLY_ACTION_IDS` in `packages/contracts/src/human-only.ts`, which [AGENTS.md](../../AGENTS.md) makes the single source for the rule.
+
+1. **Grant allowlist.** The four IDs are not in `AGENT_KEY_GRANTABLE_CAPABILITY_IDS`, so no key can be issued with them. Issuance, authentication, the gateway, the admin form, and OpenAPI all read that allowlist.
+2. **Gateway refusal.** A protected alias routes to the grantable capability that would reach it (`start-real-incident` and `send-real-notification` to `start-event`, `all-clear` to `all-clear-event`, `close-real-event` to `close-event`). The gateway refuses it with `HUMAN_ONLY_REQUIRED` and writes a `human-only-rejection` audit fact. The route also refuses any agent request that presents a `human-confirmation-id` header.
+3. **Capability engine.** Lifecycle capabilities stay grantable only because the engine refuses staff-roster targets to any non-human actor. `deriveHumanOnlyActionIds` maps a staff-roster start, all-clear, or close to its protected action, and `authorizeExecution` throws `HUMAN_ONLY_REQUIRED` when a non-human actor reaches such a requirement. An agent can run these transitions only against the synthetic roster.
+4. **Manifest guards.** The MCP manifest rejects any protected ID in a tool input schema or in the serialized manifest, and `human-only-agent-surface.test.ts` fails if a protected ID appears in the grant allowlist, the agent-callable catalog vocabulary, or the agent REST and MCP invocation policy.
+
 ## REST gateway (`packages/server`)
 
 The gateway authenticates the key, then dispatches into the same [capability engine](../architecture/capability-engine.md) as web and mobile; key rows live in the identity tables described in [identity and access](../domain/identity-and-access.md), and the draft and activation-preparation capabilities it exposes are explained in [event types and templates](../domain/event-types-and-templates.md) and [event lifecycle and activation](../domain/event-lifecycle-and-activation.md).
 
 - Route: `app/api/agent/v1/capabilities/[capabilityId]/route.ts` → `handleAgentCapability` in `app/api/agent/v1/_lib/http.ts` (route tests: `app/api/agent/v1/routes.test.ts`). OpenAPI document: `app/api/agent/v1/openapi/route.ts` built by `lib/agents/openapi.ts` from the contracts (`AGENT_REST_CAPABILITY_IDS`).
-- `lib/agents/gateway.ts` authenticates the key (`keys.ts`, credential marker `psd_eoc_agent_v1_`, stored as digest; one indexed read per request), checks the capability is in the key's effective grants, applies the limiter, parses input/output with the canonical Zod schemas, and audits every outcome (`gateway-audit.test.ts`). `protectedActionCapability` maps each human-only action to the grantable capability that would reach it, so aliases are rejected as `HUMAN_ONLY_REQUIRED`.
+- Route resolution happens before authentication. An ID that is neither a protected alias nor an agent-grantable catalog ID is a 404 and is not audited. A catalog ID the key does not hold (for example `publish-event-type-version`) still reaches authentication and is refused by `authorizeCapability` with an audited `CAPABILITY_NOT_GRANTED`, so withheld capabilities leave a trace instead of vanishing.
+- `lib/agents/gateway.ts` (`AgentRestGateway`) runs in two phases. `authorize` authenticates the bearer credential (`keys.ts`, credential marker `psd_eoc_agent_v1_`, verifier stored as a SHA-256 digest, one indexed read per request), charges the per-minute budget, rejects protected aliases, and checks the capability is in the key's effective grants. `executeAuthorized` then parses the request, requires an `Idempotency-Key` for mutations and forbids one on queries, parses input and output with the canonical Zod schemas, and appends one audit fact for every authenticated outcome (`gateway-audit.test.ts`).
+- Authentication failures are audited only when the credential is `INVALID_CREDENTIAL`; the audit subject is a digest of the non-secret key prefix, never the full bearer.
 - `lib/agents/dispatcher.ts` dispatches an allowlisted ID to the same capability runtimes the web uses (events, journal, records, event-types, start-flow, prepared-activation, audit); it is an exhaustive switch, so adding an allowlisted ID without a handler fails typecheck. `auditOwnership` says whether the canonical handler or the gateway appended the audit fact.
 - `lib/agents/runtime.ts` wires default instances (`getDefaultAgentRestGateway`, etc.).
 
@@ -72,19 +120,20 @@ The gateway authenticates the key, then dispatches into the same [capability eng
 
 ### Drafts, human publish
 
-An agent may create/update an unpublished event-type template draft; only a human administrator publishes (Responses admin page `app/(admin)/event-types/manage`). Only the actor who last saved a draft can publish it, so "Approve and publish" re-saves the reviewed wording under the reviewer then publishes; `discard-event-type-draft` closes a draft (updates then return 409). `list-event-type-drafts` and `discard-event-type-draft` are human-only on web/mobile. See `lib/capabilities/event-types.ts` and tests `event-types.test.ts` / `event-types.integration.test.ts` under `lib/agents`.
+An agent may create/update an unpublished event-type template draft; only a human administrator publishes (Responses admin page `app/(admin)/event-types/manage`). The engine permits publication only to the actor who last saved the draft ("Only the actor who last saved this draft can publish it"), so "Approve and publish" re-saves the reviewed wording under the reviewer then publishes; `discard-event-type-draft` closes a draft (updates then return 409). `list-event-type-drafts` and `discard-event-type-draft` are human-only on web/mobile. See `lib/capabilities/event-types.ts` and tests `event-types.test.ts` / `event-types.integration.test.ts` under `lib/agents`.
 
 ### Keys and limits
 
-- Issue/revoke/list: `issue-agent-api-key`, `revoke-agent-api-key`, `list-agent-api-keys` (admin page `app/(admin)/agents`, `lib/agents/admin-capabilities.ts`). `IssueAgentApiKeyInputSchema` requires a bounded `expiresInSeconds` (max 366 days); the form handler refuses an empty expiry. Rotation: `docs/runbooks/rotation-api-keys.md`.
-- `lib/agents/rate-limit.ts`: 60 requests/key/minute (charged at authorization) and 20/key/hour across `export-drill-records`, `export-event-summary`, `create-activation-preview` (charged at dispatch). Exceeded → `429 RATE_LIMITED` + `Retry-After`; only the first refusal per lockout is audited (`access-denial`, reason `RATE_LIMITED`; protected aliases audit as `human-only-rejection`). In-memory per process: with up to four App Runner instances the effective ceiling is up to 4×. Changing a constant means updating `docs/ARCHITECTURE.md`, `packages/mcp/README.md` and the rate-limit tests together.
+- Issue/revoke/list: `issue-agent-api-key`, `revoke-agent-api-key`, `list-agent-api-keys` (admin page `app/(admin)/agents`, `lib/agents/admin-capabilities.ts`). `IssueAgentApiKeyInputSchema` requires a bounded `expiresInSeconds` (max 366 days); the form handler refuses an empty expiry. The plaintext credential is returned once; metadata never includes the verifier digest. Rotation: `docs/runbooks/rotation-api-keys.md`.
+- `lib/agents/rate-limit.ts`: 60 requests/key/minute (charged at authorization, before the protected-action check) and 20/key/hour across `export-drill-records`, `export-event-summary`, `create-activation-preview` (charged at dispatch, so a refused request never reaches the capability). Exceeded → `429 RATE_LIMITED` + `Retry-After`; only the first refusal per lockout is audited (`access-denial`, reason `RATE_LIMITED`; protected aliases audit as `human-only-rejection`). In-memory per process: with up to four App Runner instances the effective ceiling is up to 4×. Changing a constant means updating `docs/ARCHITECTURE.md`, `packages/mcp/README.md` and the rate-limit tests together.
 - Agent surface readiness is `configured-unverified` in `docs/INTEGRATIONS.md`.
 
 ## MCP server (`packages/mcp`)
 
-- Transports: `src/stdio.ts` (newline-delimited JSON-RPC; stdout carries only protocol messages) and `src/http.ts` (loopback-only `/mcp`, stateless Streamable HTTP, JSON responses, origin allowlist via `PSD_EOC_MCP_ALLOWED_ORIGINS`). `src/protocol.ts` implements MCP (`2026-07-28` plus older initialization-based versions); `src/agent-client.ts` calls REST with `PSD_EOC_AGENT_API_KEY` / `PSD_EOC_AGENT_API_BASE_URL` (remote must be HTTPS; redirects rejected).
+- Transports: `src/stdio.ts` (newline-delimited JSON-RPC; stdout carries only protocol messages) and `src/http.ts` (loopback-only `/mcp`, stateless Streamable HTTP, JSON responses, origin allowlist via `PSD_EOC_MCP_ALLOWED_ORIGINS`; a non-loopback `PSD_EOC_MCP_HTTP_HOST` is a configuration error). `src/protocol.ts` implements MCP (`2026-07-28` plus older initialization-based versions); `src/agent-client.ts` calls REST with `PSD_EOC_AGENT_API_KEY` / `PSD_EOC_AGENT_API_BASE_URL` (remote must be HTTPS; redirects rejected).
 - `src/manifest.ts` defines `MCP_TOOLS`: direct tools for allowlisted IDs (events, journal search, drill records, exports, stale roster report, facilities/threats/event types, activation preview and `prepare-activation`) plus the facade `draft-message-template-revision`, which composes four scoped grants (`get-event-type-version`, `get-event-type-draft`, `create-event-type-draft`, `update-event-type-draft`). A schema guard rejects any human-only action ID. `src/resources.ts` serves `psd-eoc://docs/architecture` and `psd-eoc://docs/readiness` (from `docs/`).
-- Untrusted text: results for tools in `MCP_UNTRUSTED_CONTENT_TOOL_NAMES` get a fixed data-notice prefix on text content (not on `structuredContent`). Mutation calls send a content-derived `Idempotency-Key`. `429` surfaces as a retryable tool error; the server never retries itself.
+- The server instructions tell clients that starting a real incident, sending a real notification, declaring an all-clear, and closing a real event always require an authenticated human in the PSD EOC app.
+- Untrusted text: results for tools in `MCP_UNTRUSTED_CONTENT_TOOL_NAMES` get a fixed data-notice prefix on text content (not on `structuredContent`). Mutation calls send a content-derived `Idempotency-Key`: a digest of the capability and canonical input, so a retried tool call replays rather than duplicating a draft. `429` surfaces as a retryable tool error; the server never retries itself.
 
 ## Change recipes
 

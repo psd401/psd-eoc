@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1bee2a258a5ddd1cac24c253895dfe63ece97ea896b16d604445435449d078ae",
+  "claims": [
+    {
+      "id": "claim_fd08953fa86a4d61b05c93e452989956",
+      "statement": "The capability engine denies by default: an invocation is refused with CAPABILITY_INVOCATION_DENIED unless its principal kind and source are both in the capability's written invocation policy, and a partner session may invoke only the partner allowlist.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts",
+          "version": "repo-file-v1:sha256:5bd7794f43caf1d06cb7cc3a1616a56a571313defa3a0340f9cd0a783ffc091a"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L420-L441",
+          "version": "repo-lines-v1:sha256:7e7b16d29798d4eace8338b17c75116b78ae11a00bab16330ecbeeedb8ac0dd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZTgyMTA5NGM5YWZlYzZhYTM1MDRiOGYyNjAyMjVlNGFkNmIzYjgyZTAxNWY2MmNkYzViNzA3YTc0ZTI4MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyOWI2MzNjMGE4YWQ4NWU3MjdlZjZmNmJlOWE3Nzc1N2UyOGU2ZWYzMDM3MzMwMGZhZjVhZTUwYWRhM2YyNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxNDEwOTcwOTdlMzE0ZTVhMmIwYzk1ODQ0MTQ4Nzc4YzZlMGNkNDkzOTMxYmQ4OGU4Y2NjYzc4ZjRhZWI2OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkOWQxZjkzNjE4YTcyYWVkMDk0Nzc2OGE0YjAxOWU3YTVlMzUyY2NmNTU5YWU3M2VjZjE2ZjI3YTliMTA3YmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a238dee1ad2242e2a4baaeb2033687c2",
+      "statement": "The capability engine authorizes facility scope server-side for every capability: a resolved facility outside the invocation's scope is refused with CAPABILITY_SCOPE_DENIED, and campus-mate facilities are admitted only for capabilities that declare campusParticipation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L401-L413",
+          "version": "repo-lines-v1:sha256:c6f0a8bf3caf45afce361e55b86e7433ece8ab4c3a82a12b49e8fd9f19814892:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjYTk3ZTZmM2QyOTYyNjAyYzQyNmI2OGUzYzkwNzg3YmJjY2VkMjEyNTFjM2QwNmYxNzAxMmU5M2E0ZTZiMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L884-L915",
+          "version": "repo-lines-v1:sha256:51f7c96f0579a5f0808a0590bb433645237582473a90e1ede829eaa9d646af36:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMDVhYzU5OTI4MjkwODEyN2MyOTRmM2EwZTE1NGQ1NzJkNjFhNTk0OGJkOTY3NThiZDQ5MTJjNjc2NmRjOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMjViODk4OGZlYTQ1YTNlNDU1MTQ1MDlkNTc2ZjJiNzUzNWE4OGJkZGYyN2NmYWFiZjMyMGRlOTJlNTgzMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OWVjNDE0NmZkOGY5ZDQ1MzRhZDRhNzU5MGIwZjJkNDc3ZDVhZDZmN2QxMDdjMmM3OTQ4OGEyNTQ2MjFiZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2dd7d52768984657a0b87c8507fa8194",
+      "statement": "The four human-only actions (start-real-incident, send-real-notification, all-clear, close-real-event) require an authenticated human actor and a current human confirmation in the engine; any other actor is refused with HUMAN_ONLY_REQUIRED and a missing confirmation with CONFIRMATION_REQUIRED.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/human-only.ts#L6-L12",
+          "version": "repo-lines-v1:sha256:ba4fba9a03bb5c0467b6e528eb78ebfd261579381a6ee58131d48a0c83c9259c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI3MTM3NTM1MGQ5OTIzMDhiODQ3ZDU0YWJkYjA3ZjgzNjM2NzZiZmY5MGU2ZGFhMTc2Nzk4MjQ3OGVlMWJhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIyMzRlNTFjMTE3MzljNzUxZTAyNWE5MWMyMGZlNjEzNTQwNDJkZTFjZTEwZWVhMTZhMGYxZTM0NzBhNTYwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU3YmNhZTMwNWIyOTA1MDJkNmMyZmU1N2I0Y2E1YTA4N2I0YTcxMjkzODIwNWJiNDBkMmY0MDVlNzk1Njg4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk0OGRmNjgyYzFlMmU2ZmY2OTM1MGE4MDg2NmRlYjVjZDBlNTIyYjQ2NjI3YmI2NDYyYTc5OGVhN2FjMzUxNCJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L884-L915",
+          "version": "repo-lines-v1:sha256:51f7c96f0579a5f0808a0590bb433645237582473a90e1ede829eaa9d646af36:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMDVhYzU5OTI4MjkwODEyN2MyOTRmM2EwZTE1NGQ1NzJkNjFhNTk0OGJkOTY3NThiZDQ5MTJjNjc2NmRjOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMjViODk4OGZlYTQ1YTNlNDU1MTQ1MDlkNTc2ZjJiNzUzNWE4OGJkZGYyN2NmYWFiZjMyMGRlOTJlNTgzMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OWVjNDE0NmZkOGY5ZDQ1MzRhZDRhNzU5MGIwZjJkNDc3ZDVhZDZmN2QxMDdjMmM3OTQ4OGEyNTQ2MjFiZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_432b1c81be9840c1817b2f67af9a2982",
+      "statement": "The capability engine performs no generic role check; role requirements are enforced inside individual capability handlers or adapters, such as requireRole in the auth middleware and requireAdministrator, which requires the web source, the admin role, and district scope.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/middleware.ts",
+          "version": "repo-file-v1:sha256:bc507746e73c81152627a095ed7320e4b5100e295f1aea05294cf77678b7844d"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/admin.ts#L440-L450",
+          "version": "repo-lines-v1:sha256:3033a0db3d9745466f1182dd34b89d29fca0df6e83cffbe14f25abaab1b8d633:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYzc3NjgwNzAzZjAzMzcxMTI3MTA1MzdjNGRjNGVjN2VmYTg1Y2IzMzZlZTQ3YWY5NDZhNDYzNjE4YzY5Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzVjNzBkOTQ2MzYyNWUxMDc5ZmQ4ZmM4ZWU2MmFkMmU5MmM0MmJlYWFiZmQ4NWI3OGQ4ZTBhNDk3OWI5NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MWMyYTM1MjM5ZDE4NDA1NjYyODY2YTNlZGExZjQzNDZkOGY1MGI3YmNhY2IzYjQzNDhjYmNmMmE4NDk2Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1MDYzN2FlY2M2YmFhM2IwZGY1YjQwNGJjOTY5MTE1MmViZjQ3ZjhhYTczNTlhNjNiMWQ4NzY0YWU1YTNkZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1923041f6d97452dbf5431d63e98bc35",
+      "statement": "The role set is staff, admin, and partner, and partner must be held alone, so no staff or administrator role can be combined with partner.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/identity.ts#L146-L175",
+          "version": "repo-lines-v1:sha256:d7d975febdcf510d9cbc4d639a80d400196611dfd1a85b8fd028a956b44b8795:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NzdkMmYwMzFlOThiNWU5MTFjNWFkNGZiOWIyMTg2YTkzMjUyMmU4ZjQ2ZWU0MGJhYmZhZTNkYTAwZmMxMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDg4M2YxNzM0N2M3MzhmZTg4NTcyODg4YjViOThiNzc1N2NiY2Y3ZDNlM2EwNjNmN2JlMDI4ODlmYjhhYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMGM1MTg3ZGQ2MDI4MzY2N2Q1OWU3OTA2MWMwZDBmOTk4NzhkMGFjYjMxNDU0YmJjOWZmNTk1ODMxNTBjMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmZDM0ZmRhYTMxM2ZiNmUzNTAzMTllNzM4NjI2MjM3YzM5MzE3YmVmNjQzMjZhMzI3ZjEyNzViOTEzZjBkMTEifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/shared.ts#L22-L22",
+          "version": "repo-lines-v1:sha256:a3b9a263111b365d0ba583add4dca319c70d6fb4839b0c937ca075593c6a24bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNiOWEyNjMxMTFiMzY1ZDBiYTU4M2FkZDRkY2EzMTljNzBkNmZiNDgzOWIwYzkzN2NhMDc1NTkzYzZhMjRiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNiOWEyNjMxMTFiMzY1ZDBiYTU4M2FkZDRkY2EzMTljNzBkNmZiNDgzOWIwYzkzN2NhMDc1NTkzYzZhMjRiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODllY2UzMGY1NjNkNjdkNWE5OTdjZWFkZDg2YTU0MzkwMzMzOGE0MDAxMzA2NjllNTRlNzJlMTE5MTUxN2U5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGViMmJiZmM4OTIyNDQwNjY3M2IzZWNiNmY3NWZjYzhmODRhOWJjOGVmM2Y5MTBiZTlhMGNhZDc1MDcyMjUwMCJ9"
+        },
+        {
+          "resource": "repo://packages/contracts/src/shared.ts#L44-L45",
+          "version": "repo-lines-v1:sha256:a52f3db212657323eb76daa7f61852e24c71608a8ec060c136d4fc766df88770:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE4N2VmZGJiZjY4YmUxNjdlY2Q2OTRmNTY5MTRlYmMzMjQ1NGFiNGEzODViOGRjYzA4M2E0YWIyNjE4NjkxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNhZDcwYmQyZGRlMjY4ODRkMmJkOGJiNzUwYmVkN2U2MDllYjUxNDc0ZGRkYTgxODI0NjI5NTdmYmRiNTZiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTAyNWY5Y2M5ODk0NTJmMWNhZTE5NDZhMTkyNDdlMjhmNjRiNDIyZWZjNzVjNzdhZTFmNTg4YmQ2ZjJhMzQ0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c302d126fc1e4c2cbd29876a1bf15f84",
+      "statement": "The Google staff OIDC callback accepts an ID token only when it uses RS256, its issuer is a trusted staff issuer, its audience is the configured client, its email is verified, and its nonce matches the transient state; the verified principal records the hd claim without comparing it to the configured hosted domain.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/oidc.ts#L1573-L1605",
+          "version": "repo-lines-v1:sha256:4bc07211249b67561c38757c7d24370bb34501054725493491537076fa2d86c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMjI4ZTgwMDVkZGYyMzk3ODIzOGUyMDM5ZTBmYmEyNjQ0YzA3MzNiY2UxZjQ5MWIxZTVmMzBkOTA2YmRiYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyY2UwOGViNjI2MjU1MDUzZDg5ZDlhODNkOGQxYThkNTgxYWE3MTI2YWM2ODM2OWUwMDdlZDI0NmM4NDkyMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MTFjMGM1MjYxYmQ1MmNkOTkyYmEzNjU4NDU5NjhiNTg1OTU5MzEwZjdkODJkM2YxYzRlZTA4ODVjNDRiMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlMWM0ZjQ4OTk0YTU1N2RhODk3NjcyMzU3Y2I2MWZjZTc4Njc2M2ZkN2E2ZGFlOTY0NTRhM2NkOGY1YjNhMWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72cddaaaa4da4aabb3b3a080a52de158",
+      "statement": "The configured district staff domain comes from the GOOGLE_OIDC_HOSTED_DOMAIN environment value, not a source literal, and bounds staff address validation and the refusal of district addresses as partner sign-ins.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-sign-in-authorization.ts#L56-L100",
+          "version": "repo-lines-v1:sha256:989c679d76584c606442843819acb83bcac48fe9ee1851d05747764445ef162e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZjZjMDFmNmE3ODAxOWQzMzUwOGI2MGJhNzU1MzAwYTQzNWNhOWUwMzE4NDU4ODgzYjQzZWM0NGE2YmY2ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjMGU2YjlmZjcwMzJhY2RjNTAxNWExNzI5ZGFiYzc1Njk2ZjNlNjFkNDA3MzRmOTUxYmE4OGUxODQ3YTYyMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyY2YwYWQ4NTE1NjMxZWEyODZjYzc2Mjk0YTBlMjU3MjViZDM3NmY3MzE0NzE4MDY0MjRjOWM0N2NjZTBmZTYifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/config/deployment.ts#L46-L58",
+          "version": "repo-lines-v1:sha256:08a2b27527f0979ff9df0145e3f8425b97e50b8991a4f684aa0c9b6275c9d8be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0OTNmODUxNTI1NjhhMjk2NWMzZTZhNTMxZTNjOGY1NWRjMmE3MmVjZjk3MzBiYzMwYTI5ZTc2YTIxMjk0YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OTk5MmI0ZGQyZTNiMDg1YjI1OWUxYzY0MDY4YzBmYmE1NGNmMGM2MmQ4ZjA1MWQ3MWRjM2E1NDE0ZmE0ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmODQ2YTg0Mzk1ZmNiYTg5NzZiYjY2MWRjOTIwNTA3OTk2MTkzZDJlOWViNTI4NTEyMDMzMTdkZTRlMWZkY2YifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/config/staff-email.ts",
+          "version": "repo-file-v1:sha256:1fb05d55abe4250986608e11a8a680da7ee4d4c1d8b7b92d4027e0c1946f3bd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c2d9e6306df477ea084c05cd844027c",
+      "statement": "The identity-provider registry is the only place an issuer becomes a sign-in path: Google maps to staff, one configured Cognito pool maps to partner, and any other issuer has no sign-in path; partner access is off when the pool is unconfigured.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/identity-providers.ts",
+          "version": "repo-file-v1:sha256:757d49dd652831c76b62e569458ed737d777fe82526266e93cdcb9fb512b21e9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab3bde2a9b214c79afa587c6fe1ce160",
+      "statement": "Sign-in completion for both staff Google sign-in and partner sign-in runs through executeRepositoryAuditedOidcCompletion, which commits replay protection, session issuance, and the access-gate audit together.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/app-review-sign-in.ts#L267-L267",
+          "version": "repo-lines-v1:sha256:3addf38f7c24b3990af71935ecb66cf2ff002f37524016bfe640c437d4e12b75:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkZGYzOGY3YzI0YjM5OTBhZjcxOTM1ZWNiNjZjZjJmZjAwMmYzNzUyNDAxNmJmZTY0MGM0MzdkNGUxMmI3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkZGYzOGY3YzI0YjM5OTBhZjcxOTM1ZWNiNjZjZjJmZjAwMmYzNzUyNDAxNmJmZTY0MGM0MzdkNGUxMmI3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUxZDRhMjZlMmNkODMwMWVlMTEwMTA4ZWQ2YTIzYjU3ZjYzYzU3YjVlZGIyNGM1ZDUzNDVkNjA0ZmVhYTcxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDVkMDc3MWI1YTk4NTU3NDZhZmUyOGZhYjc1NjI2ZWI3NjUwNDk2NGU3ZTI3MTRmOTBkNjViNmZmYjE4YjA0OCJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-sign-in.ts#L387-L387",
+          "version": "repo-lines-v1:sha256:3addf38f7c24b3990af71935ecb66cf2ff002f37524016bfe640c437d4e12b75:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkZGYzOGY3YzI0YjM5OTBhZjcxOTM1ZWNiNjZjZjJmZjAwMmYzNzUyNDAxNmJmZTY0MGM0MzdkNGUxMmI3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkZGYzOGY3YzI0YjM5OTBhZjcxOTM1ZWNiNjZjZjJmZjAwMmYzNzUyNDAxNmJmZTY0MGM0MzdkNGUxMmI3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzczZDllMGVjOGRlOTc0MDhmNWY1NjgzNTZhODY1ODEwY2I1NTI0MDllMmUzNDMxYzNlOTVjNjQyZDQxYWM2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDg1Njk1MDRlN2RkNWY2N2JjY2RjNTI4MTZmZWI4N2I0NmY1YTg2MDljZmRkZGUxNmNkZGM3MTQ3YjI2ZmI2MSJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts",
+          "version": "repo-file-v1:sha256:a70a0e5248701ec5b37ae24d1419b2409093cf5079b8f85d96513738d9b53580"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b9331d51f5b40c4a04fc2b38ff32c7f",
+      "statement": "A staff sign-in is granted by a direct admission, by a fresh membership in an active access group, or by a fresh membership in a connected school staff group; an admission is read from the database without a freshness bound and grants staff only, and a school staff group grants staff at its school only.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/trusted-group-access.ts",
+          "version": "repo-file-v1:sha256:215b3815e34f7ed1b534271cc32d936fad0ae01d4e09f9b5dc41e8a992b7560b"
+        }
+      ]
+    },
+    {
+      "id": "claim_358be32662b94d78a7d7edcf3e1e496b",
+      "statement": "Group membership used for sign-in is fresh only within MEMBERSHIP_FRESHNESS_MS of 24 hours, measured from the newer of the group-level sync capture and the person's own row capture; if every held group is stale and no admission applies, the refusal is MEMBERSHIP_STALE.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/trusted-group-access.ts",
+          "version": "repo-file-v1:sha256:215b3815e34f7ed1b534271cc32d936fad0ae01d4e09f9b5dc41e8a992b7560b"
+        }
+      ]
+    },
+    {
+      "id": "claim_78dce4bc86ea4f50952eb4bbd23f57e8",
+      "statement": "Facility scope from groups is district when any access group admits the person, otherwise the set of building-group facilities, and is null when a direct admission with no sign-in group lets the person in so that the stored limit decides.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/trusted-group-access.ts#L251-L271",
+          "version": "repo-lines-v1:sha256:c367b3001a6aa34fd943c27e1a8be8756a5735102176bd3b6b1316952114d85b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllYWM5YTFhMTMwYjA1ZGFkMTU0ODExNzM3OGNjNmM2YTYwYTg1YTFjNDBhMzY4YmM1MjVkYTRjNjkyYjJhMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5Y2E0YzkzMjYxMTI5NjY0MWZlZmRmOWQ1ZDMyOTFkMTY2ZDRmMmJkZjkwZTk2NDgwOTAyMjAyYmI1MzczZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d196cb56f5d84f6083e85345f007e0c6",
+      "statement": "Every staff sign-in first reconciles the person's group membership with Google, then runs the access decision, refuses a disabled account with ACCOUNT_DISABLED, and derives roles from the groups at sign-in rather than storing them; a Google or database failure during reconciliation leaves the stored membership in place.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/live-membership.ts",
+          "version": "repo-file-v1:sha256:24435d5e15c2970318b9794b49e5a8069c8b47731428ffd71aaedda53b43693f"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/sign-in-authorization.ts",
+          "version": "repo-file-v1:sha256:6477b598c18b63a8a913b91b9361cae936ecbcf3004b14c52bf5c348cc6879ef"
+        }
+      ]
+    },
+    {
+      "id": "claim_54fb95a2a7904115ac761cb7157d6c52",
+      "statement": "Live reconciliation refuses any removal that would leave no reachable administrator, and the scheduled access-membership sync runs every two hours through the AccessSyncSchedule cron rule in the stack.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L2897-L2906",
+          "version": "repo-lines-v1:sha256:7c3f49a2d50b7471f45b6d70d779efb05ab0a5247521b4794f664f15daa44180:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NGExNmEzYWQ4MGI1M2EwODUxMDQ0MmFlYWI0MjU4MjIxNmQ0OGQ2NzVkMDRkZGFhMzZmMTY5MDVlMDNlNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ODc2MjIwYzljZTFmM2VhYzM4MDFmZjA1MWY1ZDNlMTM3ZWFlMWIwYjQ1MjJiZGM4YmY4NDdmMTlmYWVjNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MTY5ZThjYzk3MjViYzBiNzA0OTZmNTMwN2EwZDM0MzQ1ZjU1YjU3MThmMmQwYTI4MDI5MmRmMDAwOGNiNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ODQ3OWRjMGY2MjJhZDhjOTA4Y2M0NTI0MDg2MTNiODIzNjE4NTZmYTkwYzEzZjA4MzhiMTc4YmE5NjM4MzkifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/live-membership.ts",
+          "version": "repo-file-v1:sha256:24435d5e15c2970318b9794b49e5a8069c8b47731428ffd71aaedda53b43693f"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d3da09cd850493ab5144ef0158fabae",
+      "statement": "Session lifetime, membership TTL, and membership outage grace are read from bounded environment variables (PSD_EOC_SESSION_LIFETIME_SECONDS, PSD_EOC_MEMBERSHIP_TTL_SECONDS, PSD_EOC_MEMBERSHIP_GRACE_SECONDS) with defaults of 90 days, 24 hours, and 3 days, and an out-of-range or malformed value fails with a SessionConfigurationError.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.ts#L104-L190",
+          "version": "repo-lines-v1:sha256:38cae84257f5926d1ba04ab1777687858f1a6ff9ad11721d7aef97fa5eaeb33e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZGQ0MDYyNzY3MzI1ZGRmMDc3ZTk2OGExZDA5OTQ4OTEyY2JmOWU4NTAyZDAwZDhiMjBmMTdjYjNkYmNmNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MDk3YTNkYjk0ZDdkNWQ3ZmUxNjYwM2Q0MDhhYzQ4MzY3NjIxYmI5ODU0ZDJjYWE4NzZkMjFjZTk3OWJiNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YWYxMjgyYTBmOGU3YTE1N2QzZjQyOGJhZDI4MzI0ODJjYmVlZGY5NzQ3YWE4Y2MyNWExNzhjOTA5OTE0YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNDc3MGRkNGI4ODBhODdlZDk1Y2EyY2M5MWJjYjUxMDY0M2Y5ZTk5ODhiZDAwNzA1MTMyMjVmODMwNTc3NGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6271411085c4fce9e12036c25e362fa",
+      "statement": "A session's membership is fresh until the membership TTL passes, in grace until the grace window ends, and then refused with MEMBERSHIP_GRACE_EXPIRED; a session is effective only at the intersection of the stored user facility scope and the membership scope, and an empty intersection is refused with FORBIDDEN.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.ts#L480-L512",
+          "version": "repo-lines-v1:sha256:56c367da9c4ee37dfe5884b8bde6890b6037ded53e66452678a2bc52ad2600a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2Nzg5ZGM2ZjhlMzQwMTM0MzM2ODg3Mzg1ZDhiMjE3MmMzNTU1YjExMTZiNjdlMDZiMjFlMTdkODczMTRiNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDBmYmY1MGU5NzkzYmYzNjI0MGVhNmY5Yzk3ZjdlZDQ0MGY5NTIwOGI4YzEwY2Q2YzVhZDk3ZDJiY2M4YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMzcwN2ZiNDQ1ZDM0NTI3MjBmZmFhNWE1MTc2YmY2N2VmYjdhNDcyYWIyYTY3YjkxZWM4OGM1NDkyN2E0NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZjU1MjcwMmE2OTg1Njc5YWJiZGIxNWQ2NzQxZmI2ZGY0ODc5NmY4MjkyMmJkMmEyZDMzNGYxZjk2ZTNkMmIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.ts#L581-L645",
+          "version": "repo-lines-v1:sha256:48eb03d3098f127590bd1e14c7db3f89cfc4224bbd73192dadba394587d0a5d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NDI3ZDg2ZjRiZDI4YzNlNTFhZDNmMTVjNGQyNTQ1Y2ZlYjM4YWNkOWQ2N2VkZDRlNjU3NjdmZDk0ODBhNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YWE1OGFjOGRjZGQzNGJiZTk3OTEyNjFhMzU0MTViMDEyOWM2MmYyOTNkODdiY2I2ZGQ3ZjYwOTlkYzdhYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNmExODg2Yzc4NDQ1NTkyNDA2YjIwNGRkZTc3OWE1Yjk1ZTdhNGQ1ZWU1NjQ2ZmM1YzY2ZTA1NTQyODJmMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a54a0562b1254dd7a1a34cd92f382ac1",
+      "statement": "Every authenticated session request re-checks the stored state: it refuses a disabled user, a revoked device enrollment, a source that does not match the device platform, a revoked session, an inactive connectivity epoch, and an expired session.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.ts#L527-L578",
+          "version": "repo-lines-v1:sha256:cba754abfdc9c1e35ce4e4d042a2641ec3ac6cdc34ade910dd663dff1c7aa19a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMjFjZTU5MDJlYzcyNTNlNjgyMTkwODU3ZDMyMDYyNjM2N2I4MjRkNTVhYWMyZTMyYjc1NzY2M2U4MjlkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzOTgyMTQ3YTI5NDU1NWM0Mzk5N2Q5N2RiNWMzYTFjNjMwYzFmM2RmYWYxNzE2YzRjZjUxZGY2NTIwM2FiMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZWY2NTRjMTAwNjg0Y2I2YmVkZmZmZDZiOGU4MWJiNzc0ZTYxMTQ0NTMwMjEwMGFmYTkzODQ0YjMzYmFiMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NWUxMTNjZDJlYjQzMDNkZmI3MWRhNGViMzljMTE5NDM2N2NkMmNjNTU5MDIzYmI0Mjk0NTI4N2Q5NGRiYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be9bb4609fe24e16b02a298478785b05",
+      "statement": "Replaying a retired refresh token revokes its session with reason REFRESH_TOKEN_REPLAY and unregisters the device's push tokens, so a stolen rotated bearer cannot keep the session alive.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.ts#L2395-L2420",
+          "version": "repo-lines-v1:sha256:2da93fd42e34446e7e3719734712db0b3759045bdaa249e35f070c2d0fb8eafd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NTIyMjhhNjJjZDdlODc0NTliNWRkZGM5ZjU3YjcyNWQyNjRlYTc4OTcwYWI4MmU2NWM5ZWVmZGY1NDAyMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NWM0OGM3MjY1ZWNmNzA4OTg1MjFhNjM1Mjg1NjNmYjEzMTM4NmJjYWE3OGJkZjViYjY1ZDgyMTk1NDFlYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYWU4NjI2ZmEyZGM5ZTM1NzczMTg3YmRhMTBlN2FhZTlkZmJmOWIxNGZkMzgyY2YwNGNjZDc1NmMyMGUwYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1ZGJlYTliMmE1OTYzMTE3ODA3MjgzYzliMjJkZjE3ZDViNDE1YjAyMzUxZjA1NTUxY2E4MmNiMDUxMmVmOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd25729a87a24e14a715f74cfb7adcbd",
+      "statement": "Campus-mate visibility for a facility-limited person includes only non-isolated schools on the same current campus version, and never isolated facilities in either direction.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/campus-scope.ts",
+          "version": "repo-file-v1:sha256:fdf6a9f4c09033a0523429cdf5a2a40799f84a1280d74a6eb399ae855aa2ffbd"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b92b68ff13349d095b9fd24253a15e0",
+      "statement": "The web session and CSRF cookies are __Host- prefixed and use SameSite strict, and mutating web calls must pass CSRF verification.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/middleware.ts",
+          "version": "repo-file-v1:sha256:bc507746e73c81152627a095ed7320e4b5100e295f1aea05294cf77678b7844d"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.ts#L115-L118",
+          "version": "repo-lines-v1:sha256:d61f7a47ffd781895d56040d4b4c5b70cb9d753824f73f927b306cd3e3ee175a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI1YmU3MzkyZjM2Y2MwN2FjNTZjMjFmYmRjNWNkZjlmYTIwZTJmYzkxZWJkMDFhMjA5MDllMGI3YmUzNGI5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGUxNmQ3OTY0Mjk2YjZlOTIyYTg5YTZlNWZkN2FhNTBlMTMzNzJlYTBhMGFkNzk0OWRiZTMyZDEwOGY2YmQxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA3NjIyODVmMzliMmY5ZDU2YjUxNzMyZjA1N2EwN2UyYjk3NGM3OTRjYTdhYWUzNjQ1ZGYxNjZjZDdmZTUzZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}
