@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3df36377e9c74ddce7a44d512ef0962a0cc209bad480079487232d70e68cdda6",
+  "claims": [
+    {
+      "id": "claim_f8a8216265714fba979e1c6d21df1f3c",
+      "statement": "Photo upload intents are admitted against durable per-principal, per-event, and per-facility budgets; the contract caps declared size at 25 MiB, treats the declared content type only as a hint, and the presigned upload grant lasts up to 10 minutes capped by the intent's remaining life.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/media.ts",
+          "version": "repo-file-v1:sha256:fad664f089bbc7f1747634b63110eb61801e393841300cb3417013e0f8673339"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/capabilities.ts#L370-L380",
+          "version": "repo-lines-v1:sha256:4dda8ebe176aabfabd321c47cda1d44ddebb11abe6854cf023c1ba2c03aca6d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNjkxY2MwMWI2OTMwZTFmZDZjMTA0OTg4MmQ0MWE0MGI1NDBhODlmYjQ5ZGNkMGRkMDcxZjc0NjljYzE3OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ODEyNTdlNmQwZmY4ZjNiODEzMmFmYjUyNjVjZjM4ZDViZWRkOTRjZmYwYjYzOGU5ZjM0MDY4ZTAxMjAxMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiMTY0ZjdhMzliY2MyMDJiN2Q3YThjM2Y1YjEwZTk1MDJkNWE1YTE5ZWNjM2IxODdjNTA0MzRjYWE3NTg4NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNjYxMTc4NDFlNzUxZmEwMzAzMmFjM2YwNmQxYTczNjgzMDY0ODg5MzEyNDExZjMxZGQ1NDQ2YzE1Y2NkMmIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/model.ts#L7-L28",
+          "version": "repo-lines-v1:sha256:9d46b5d7862e105d0a3cb36e6f14be8669dba21473c1a455edf99e4282de358d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMzA0NTNlZGNhNTkwMmEzZDk4ZDczNTJmMTk3MGY0MTNhNjkxM2U2ODMxOTI3OGRiNTBjMmU5ZDFlZGVlOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NTc4YThlOTFkOWQ5YzUzZTIxMDg5YTkzNmJjZjRhY2I2NDMxOWJlYWI4ZTRiYTA0NjExZWZlMDU1ODBmYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyODZiYTE2OWQwMzI4OGMwNWMzMzU0Y2NlMTVmYTkyMGNlY2I2MWI3YzJlYmVmZjc4N2RiOTkwYjhlNzQzMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNWY5MmQ3MWYxNWU3YjY1NDBhZTFkN2YyN2RjZTc4MTc0ZDUxMGE5ZGQxMDNhOWU1OTdmNWIzNTIxZGEzOGEifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/repository.ts#L136-L140",
+          "version": "repo-lines-v1:sha256:051fa33b590a62d833ae86eaad946d8606f120283b5badd1a7484d397db481f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAyOWJhZTAxMzc1MjgwOWIxYjQwNWY0MTljMzRlOGI1ZjljNGRmYzIxZGRlMzg4YWI3MmI1OWJmZDZlYzI3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg3NjUzNzFhZWExY2M3ZDQ2ZWM2ZWZjY2JiZTllOWU3M2M5MTg5NGYwZDA2YzcxZjEyNWFjOGJlMjU1YjdiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNiMjIzYzAyMGVlYmQzYWIzMjA1ZDc5ZjZjZDMxMzM1OWY0ZjE1YjhkNzg2YTAzY2Y0MTFjOGI4ZmE0YWJiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGI4Mjk3ZWY0MzU0NDdlYjJhNzg3N2ZjOGJjYjAxYTM4OWJmMjZhNTQyNGY4NTA3MTgwYjE4YjI0ZGE4MjY5ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_21c57035c42341ccbd4943119c6b9e05",
+      "statement": "Completion of a photo upload reads only the exact quarantined object retained by its intent and verifies the committed byte length and SHA-256 before sanitization; a mismatch becomes a terminal user-facing rejection.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/media/capabilities.ts#L263-L282",
+          "version": "repo-lines-v1:sha256:b5785a1fe7789edace5333c364da1c353e632b256ae6d4fd0ebb29e0ce81e375:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWM2YzYyODIzNmQxZWNlNjZhMzIxNDc2NzJlZTA0NmUyMWJiYTVlNzBjYTAxOTEyNWFlOTMzNmRhMDU2NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZDM4NTJlNDkxZTBiMWY2OTYwOTQxOTdhMDVlMjU5YWQwMTM4MDY0YjJhODJhNmQ1NDVjY2U5NzY3MGI4NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMGUzMWQxYzdlYWMxNDcwOGU5MDEzYTQ2MTg0ZjY2MjJjMzI4ZWRiZjcyMWU4NzE1YjE3NTFkNDc3ZTBmZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4063dd69941e4303a8e20581ded5a8b8",
+      "statement": "Image type is decided by magic-byte sniffing of JPEG, PNG, WebP, and HEIC content; file extensions and the client's declared type are never authoritative, and a declared type that differs from the sniffed type is rejected as CONTENT_TYPE_MISMATCH.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/media/image.ts#L280-L370",
+          "version": "repo-lines-v1:sha256:e8e134b05719daf01d3da3f0aae98bf7025a4ea34f16577cec926f849ef14c1d:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZjJjZTk5NDNlNDFlY2MzNmMzNWFlYzllODA4NmI1N2RhMzgxMTQ5YTI3YWQ0OGNmZjE0YWM5MzNhZmM5YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMmFmMmFlYTIwMDdmNWM0MmU4OWJjNDZlM2ZkZDNjMjdlYWQwMzNmN2NhNzQzY2ZkMTljYzQ2MDE3MTA5NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4M2MzMjU3NThjZjYyNzdlYTlhZjdjYTIzNWUyOWQ3OTA2MmVlZWE4ZDRjMGQ5YmMyM2VmMmNmYmY4OTY0YjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f6449e20c8f4a1ba7c1cb72ce5f962c",
+      "statement": "sanitizeUploadedImage applies orientation, converts to sRGB, and re-encodes the image so EXIF, GPS, XMP, ICC, and orientation metadata do not survive; it then re-parses and fully decodes the output and inspects its container for residual metadata, returning a structural content-disarm proof that is explicitly not a malware verdict.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/media/image.ts#L640-L665",
+          "version": "repo-lines-v1:sha256:69b4fc7461ebff6b1fa65d7f3699de857a8795a253c0b4d417d6ec6e57625fac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZmI0NmEzY2Q5N2MwYTVmMThjYjQ1MzRiZjliNTg1NDI1NTVmNTA4ODZlODc1Nzg4OWFjMTc3ZDc5ZGNjYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MmI1YjkwOWQ5MzMzMjQwNjZlOWRkNjMxNTgxMTNlZmZjNWQ1ODk0MTViZjBkNWIzOWUxM2YyODBmYTZmMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MGRkY2Q1ZDYxM2E5ZWI4ODI2ZjdiZGJkZDYyYTQyNjE2ZGNmMDBiMjlkNTI1Y2Q3MjZiMGQ5YjgwZmZhYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ODRjNzE0MjU3OWQ4ZGEzNDM3OWZhMzI5NGQ3YTYyMGZmZDEzZDMxYzJlOWIyMzc2N2ZjNjcxOTcxM2RmM2MifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/image.ts#L741-L800",
+          "version": "repo-lines-v1:sha256:42935c95e31b6cd559d22368a3bf2bbace4a5ce11ff8415cb826d3b952707de6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmN2EzNzJhMGY3MTFmY2VhMDAyOWIxOWZlYmQ2NjRiY2M4MDNkYzUzYzA5OTU2YjhlNjQwZWExODg2NTM0NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YzVhMTY5NWI3OGJkN2MxNTJlMWM3ODQwNjY0NTNiMDk1ZTBmNDhkZGJkZjExYWVhZDI0ODA5YzA4MGFkNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2OGM3Yjg0OWNkMDdjZmQ5OWQ5ZTAyZjgzOTBiYWM1NWU2MDFiZDkzOTBmMWZmYTFiNzNjY2IyMDI4YWE3NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MGUwMDE2MzQ2MTJhMGU3NDcyYmNiODYzMjNlYjU0NWRjNGJjNTE2OWE5MGYxMTUzM2FhNWViN2ViYmE4ZGUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/image.ts#L86-L100",
+          "version": "repo-lines-v1:sha256:cf0ad2546983d415ed558327b9f5461b158a9c1b75a004ab0ba69a10f20a4a46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYjI0Y2E3MjI5MDI2ZmU5ODEwY2E5NDRjMmMxZmVlY2Q4YWYzYTMxYTlhYzYyN2RhM2YwYmRiNjc5ZWNiNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNzQzZjgwMGRlOWE1M2JkOGIyOGY5N2FjZjI3N2NiMDFhYzYyMDg0NmE2NWEwMGE0NjYxZTc5ODY3MWFhYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2M2E0OGNmNzgxMzQ4Nzg4NjNlZThlZmE1ZDNlYjJhOTNiYjVkZmEzOGMyZTJlNzMwNGIzOGVhNGY2ZmFkNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10bb2124dc6349e48168ae34f4342ef0",
+      "statement": "HEIC input is accepted only when the native HEIF decoder is available, and sanitized HEIC output is re-encoded as JPEG.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/media/image.ts#L374-L380",
+          "version": "repo-lines-v1:sha256:3becec8255fb79d83829e879cbe4f5b4f2b16a1c2f9166304956261ab3f39cb1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdmMDYxMDdkYThmMjYxNDFmZjIzOWYzNTM0NjRhOGQ0YWIwN2IzYWFjNmNlYTRjNTIwNWY3MGU5YzVjMzU4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgzYzMyNTc1OGNmNjI3N2VhOWFmN2NhMjM1ZTI5ZDc5MDYyZWVlYThkNGMwZDliYzIzZWYyY2ZiZjg5NjRiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU1MWVmNmI2OTBjZGQ1YTM0M2ExNmEzMGE1YTg5YTk0MmUwYzliYmI3MzA3M2QyOWY2NDI1OTkyYzI0ZWU2ZCJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/image.ts#L440-L470",
+          "version": "repo-lines-v1:sha256:da4f2f13ffe334e29e943fa579771d55bb9291e50f579825a929f6baebfc49b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxODI0ZTA0MjE1NDYyOTk2ZTZjNmRjNGE1MWNhODRhNzc5OGQzMDYzZjZkZTlhMjhmZDE2MzI0N2M4ZjZmODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZjM1N2Y2M2IzMWFiMzA5ODgwYWE4NDUxNjhiMWVmMmZlMGY2OTE2YWJhNzUyYTVmZTdmMDU0MDc0M2MxZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5YWVmNjNlMGJmNzhjZmFkM2ExNWJlZjk2MzVkNWUzZGVkODkyMjBjZDg0ZWRkOGFmZDc4ZTVlNjkxOWNmYTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/image.ts#L700-L708",
+          "version": "repo-lines-v1:sha256:2c4d213ceb704da137e5290a362ac9d03244a0550aa801e6f6f33b075084f77f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTllMGUzNTc5YWY2MGJiN2FlNzdkMzViMjRmYjY1MGE5OTg4MjQ5ODZhY2MzOTliNzdjNzM0ZjY5ZTNkOGYzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMwZTNmNmQwNWFmNDMxNDE0NzMyMTQ5YzliODI0YTY3NmI0YmZiNTU3Y2UwNDRjYmZhZTBhZTNhNzRkNWIxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ3YzE1MmI1YmY0Yjk1YmVhYTc1OGY3NGVjMGJiYTdkYzY0N2U1MDBjZWI0MzRlYmI5NDczMWZiNzE3MzI5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8ad6467ed69468c816ca118a7def24d",
+      "statement": "The complete-media-upload path does not consult the GuardDuty-style malware scan tag: it sets malwareScan to clean after sanitization, and getMalwareScanStatus, which maps scan tags to clean, threats, pending, or failed, has no production caller in completion, so the photo path relies on size and digest checks, sniffing, and structural re-encoding rather than a scan verdict.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/media/capabilities.ts#L555-L566",
+          "version": "repo-lines-v1:sha256:7afafa9c176cb724579b58e9eadd41dc889c890cde747a44051c10f2502f20c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZWQ3MzIyNzAzMDBhYjBjZDFhNzk3ZTgwMWU2YjI4YzczZmI3Zjc5NzIyYmU4MmRlMDAwYTllZmY4NTFjNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ODEyNjUzYzJhNDdiNWZhOGIzY2E0YmFlMGRiOTk2OTAyZjM3ODFhNWRlODJiN2YyZGFmZDgzNDVjMzIzMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3N2JlMzYxNTViNjIwNzJjYzQzMjRjNTAwYmZjMjg3YWIwZjM4YThhOGE3NjVmY2QzOGJmYjhkNzBiZDliMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNmIzYTUwZDI2YjQ4MWZhZjg5ZTE5YmU5YzBiM2RmMDI3NDdkZjUwZGVkNzFkMDZkN2FlNjZmZWM0OTNkYzEifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/capabilities.ts#L600-L606",
+          "version": "repo-lines-v1:sha256:17b7c338a0b1a0b8eb01a18d6d3302a94cdd9e8b004de44fc9f3438aa61d5c02:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIwNDg2MWMyYmM3NGI0NjlmMWI0ODFiMDFhMzg3N2E5YzNmYzMwNDRmNmU4OGU1ZDNkY2ZhOGRjZTI5YTIzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM4NTcxODM4MDBjNGVhNTgxMjRiOTc1Y2JlYThlMDExYTdmMjBkOTc0MWI4NmUzODcwN2JkNzRiOGFiNmE5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE4NDk5ZTM4NDNjMjAzYzIyN2ViOTMzMWQzZjY3MmNlMTM5MmFiMmFiYmUzNWQ3MDE2M2EzZTU3YjU0ZWI3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWViNzE1ZDkyZWQ5Y2ViOGY4YzIyNmNiM2U3ODdjOWJlMTk5YjE3YzZkYjZmNThiM2FiOGM1ZmFhZGI4MGVmYyJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/object-store.ts#L960-L985",
+          "version": "repo-lines-v1:sha256:a4b57be90cc45ab3e52d389269dc927224015176cd2f36de0fa86f978cb4ff5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3YjBlYTYzOWRlNjNlYjk2ZWYzMWQxN2Q3ZGE5YmUwZDJlYzUyYjlmYWJhNzBjYzdjZGM4OTdmZDU5YWQ0ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MGE3OGMzNjUwNjQ3ZTU1ZTVlNjI5Zjk3ZGFjM2RiODBlMWE5ZGE5M2M5NWUxOWUwODM1YThkNDU3NmU4ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MWZhOTJjNTJmYzA4Y2UwZDMyM2VhNmI4ODk4YzcyMWJhNzg4ODQ5ZWJiYzg2MjljYTE3M2ViYmU0MTZiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMmQ1MDcyZmQ5MDhhNzBhZWFiMTNjMzIxMjcxNzEyOTFhNDA1ZWYzMWQ3ZWQyZGViNjkxYTk1NzYyYzNjZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6e71f5c131c48bbaf3608f62cd6746e",
+      "statement": "Photo processing is admitted through a fail-fast gate that allows at most one native processing operation per facility and two per process; the gate is acquired before the upload-intent row lock or any provider call, and saturation raises a retryable MediaProcessingCapacityError without queueing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/media/capabilities.ts#L540-L552",
+          "version": "repo-lines-v1:sha256:060d81bba81c4065b67ad1d483b59145dccf6142631d1b8399371a7b61fa5bb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NGM3MDQ3MWQ5MmIxZGFmMzVkZDE3NDNlZDdkMTZiMTkwNzExOTM2ZGFhZjFlMzExZjY1OTc1ZTQwNzBjYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMDA0MmM0MjJlZGZjNTAzZTcxN2VmOWRiMDI5NjU4YTdjMTYxNTZmY2M1ZTg2YWQ3NzJmZWU3MjlkYTBhNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZWNiOTE3NDliNWE2MDAxNzQ4NGZiZGRhNmVhYjczODZiMDYzYWY2NTM3OWJiZDY5OWJkODBhMzMyMTgxNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwYTEyM2QxODk2MjQ4ODg0YmU1ZTcxY2ZmYTZhODAxMTIxMzk5ZjU4ZjRlNzk4NmM3ZGFmN2U2YmM2NWVhMzEifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/processing-gate.ts#L1-L3",
+          "version": "repo-lines-v1:sha256:2e4d19923d50a54777ac04058c710d6a45173571f5bac2396176aca7e02a35ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ0NzIwZWUxYjBmYWMxNTc5YTZmN2RiZDZkYzc5NDAzYzIxZDJmOWVhMzZiNmMxZWQ1NWE0M2VlYmI4YTFmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRiZTExODk1ZGIwNDVhNjE5MDY2MzI2NGIyNDNiZTFiMzU5ZjhjYmMyYjRiNDc2NThlYTJmYTBlZDRhMzFmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFiNGE5MWIyNDAxN2ExMGIyZThjMDgxNWVlZDU1MTM1NmEwMTRmM2E0Yzc2MDJjYWZjNGJjMGU5YTNmZjMwYyJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/processing-gate.ts#L62-L120",
+          "version": "repo-lines-v1:sha256:51ba3f225c67a06fa3d1c42d796916692b697a5569f8af0051c8b0cec44a1a94:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MjNmYTMyMTRiMGNjYWE5NDhkNDdkNzkyYzhjMWVlOTNhMWI3MGMyM2YxN2IyYTI0MTNmMGY5NjBmOTU4NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZjA5MTJmNjQxNzMyOTY4OTc1OWQzNWY5ZWUwMTgxOGY4ZDI3OWU0MGNiNjE2OGMwZWRkMzU0YzFhMDBiNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhNWI1ZDMzYzdhNDdmMGZiODk2ZmRhZWEwZmM4YmY2ODBkOWU5MjJmOWU3NjIzOTZlMjJkZDUwNzM0ZTNjN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNDFiZTFkYzZmMzI4NWJkMmM2ZTczZDQyOWM2ZTQ2MWY4OTI3NjU1ZTQyZGJhZThkZDAzMTM2OGU3N2Y2MWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c797eb7427141039c1d2536a813df8d",
+      "statement": "S3 and signing operations for media are bounded by a fail-fast provider gate of two concurrent operations per process that raises MediaProviderCapacityError instead of queueing while a database transaction is held.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/media/processing-gate.ts#L124-L132",
+          "version": "repo-lines-v1:sha256:cd6bb4b2d6c9cd5aea3e51926770a03fed78b8812bb958c38f47df5834784742:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZmZjdjMGYyNDRkMmIwNzBkNzE2ZDk3ZTVhYTlhNzk2NDFlMjJiZjlhNWU0NTBiN2MxM2QzYWNkNjMwODdjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM0MWJlMWRjNmYzMjg1YmQyYzZlNzNkNDI5YzZlNDYxZjg5Mjc2NTVlNDJkYmFlOGRkMDMxMzY4ZTc3ZjYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9471e5d7043d40128e65845cde493290",
+      "statement": "get-media-read-grant re-authorizes facility and same-event visibility on every request and issues a private presigned GET valid for MEDIA_READ_GRANT_SECONDS (two minutes), while the object-store ceiling is five minutes and responses are marked private, no-store.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/media/capabilities.ts#L640-L665",
+          "version": "repo-lines-v1:sha256:c0df3882f5395f66707ceaa8468650a2642440ac7bb30532a43baa60fdd3f9e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZDMwM2FjNTY1YmEyYWE1YTI0MTMwZDdkYjQ4ZjhjMGYxNzFiMWMyZDgwZjE4ZDIwZTJkMjgwYTZhNzA1NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNzdkOThlNTUxZDI3NDAwNjQ2NThkYmQ3MDgzNTExYTU1ZmE3MGYwMWQ1YjRlMWY0MWM0YTI5MjE2ZjA4MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4Mjg3OGY1NjcwNGE5MGNhY2I2MzViZDMxNjk4ZDUyMzA0MzExZmEzNTQyYzQ5NzMwZTA2NmE0OWQ4ODdlNTIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/model.ts#L8-L8",
+          "version": "repo-lines-v1:sha256:6c0ebd7ca5c56ef73f30af5880fb3476247b3344f8766aee1a83c6594a7625f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMwZWJkN2NhNWM1NmVmNzNmMzBhZjU4ODBmYjM0NzYyNDdiMzM0NGY4NzY2YWVlMWE4M2M2NTk0YTc2MjVmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMwZWJkN2NhNWM1NmVmNzNmMzBhZjU4ODBmYjM0NzYyNDdiMzM0NGY4NzY2YWVlMWE4M2M2NTk0YTc2MjVmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNlY2M0OTA0YWZjMjM5OTNmM2IwMmI1ZTdhYzFlMTI1N2MwMTc5NDMwY2EwODhkMzBjMjI1NjY1NTM0M2M1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDIwNzQyODNhNTE1OGQ0NTMyNDc0M2UzZDg5MmY4ZTU4MjRlZGMwYTc5ZmY5NDJhMjM0MmU5YWNkMjE2OGFkZSJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/object-store.ts#L23-L23",
+          "version": "repo-lines-v1:sha256:58e7e7f0ed41a6e14c36f603684e092ae5c94232980a2fa98447e9650b8fa3be:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThlN2U3ZjBlZDQxYTZlMTRjMzZmNjAzNjg0ZTA5MmFlNWM5NDIzMjk4MGEyZmE5ODQ0N2U5NjUwYjhmYTNiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThlN2U3ZjBlZDQxYTZlMTRjMzZmNjAzNjg0ZTA5MmFlNWM5NDIzMjk4MGEyZmE5ODQ0N2U5NjUwYjhmYTNiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNkNzQ0Zjc0Yzc0OTQxNGYwNDlhNjU4NjMzYjBjYWFhNTIwMzk2ZWJlNjQ2MTUxODlmMWU4MzdhNTQ4NTVjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDMxZmI2ZDkyNTcyZmE5ZGZkNzA0NDhlNWVlNTMxYWE1YjM2YWJjMGQwYTQxZTYxMjM2OTVlOTQzMGQ1NzJlMSJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/media/object-store.ts#L931-L945",
+          "version": "repo-lines-v1:sha256:ab63162d8ee42427cd0985dc998dc27cabb44b37ce67389b5aa5a23181561958:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOGY2Nzg2MWZmMWIwNTJlYjExOGE3MzgzOGM2YmJiYTllZDJhOWY2N2JjMTUwMDExMjExMzU4MTBjYmVkMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzRhOWRmNzc5Yjk1NjZiMDRhZDJiOWU2Y2RkZTNiMWQ1ZTZjMWE4YzhiOTdhYjdjMjhhN2IxM2EzM2JkNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjk5ZTVlYzQ1N2UyMWVjM2VjNDY5ODMzMjkwYmZjNjFiMGY5YzE4OWUzZTU1MWIxYzIyNDVlMjdjOGRmOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MzFhZjM2NWZjMWRjZjE4ZGQxZTg1ZTRkMDc0Njg5ZjdiZWUxMjE1MGFmYWRjZTk2NjQ3NTZkMzYzYzMyOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09c75725cd7a422db191b2114faa082e",
+      "statement": "Records exports are stored as immutable content-addressed objects under ready/exports/<format>/<sha256> using a conditional put; on a precondition failure the existing object is accepted only if its length, type, disposition, checksum, and metadata match the generated bytes, and the artifact store exposes no overwrite or delete method.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/artifact-store.ts",
+          "version": "repo-file-v1:sha256:0549d1a37dae20bc79a3e90c3e63ce9fde80a20e0c7ffe415dd55ba5adadaeb2"
+        }
+      ]
+    },
+    {
+      "id": "claim_08869ea389384def91a0f194da022dae",
+      "statement": "Records export download grants default to RECORDS_EXPORT_GRANT_SECONDS of five minutes, accept configured lifetimes from one to fifteen minutes, and are presigned with attachment disposition.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/artifact-store.ts",
+          "version": "repo-file-v1:sha256:0549d1a37dae20bc79a3e90c3e63ce9fde80a20e0c7ffe415dd55ba5adadaeb2"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/artifact-store.ts#L26-L26",
+          "version": "repo-lines-v1:sha256:b2aaa2bdf4914f14ba2f5e9e94fdb20b145af7e2344b763c5c9469e3c9a02317:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJhYWEyYmRmNDkxNGYxNGJhMmY1ZTllOTRmZGIyMGIxNDVhZjdlMjM0NGI3NjNjNWM5NDY5ZTNjOWEwMjMxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJhYWEyYmRmNDkxNGYxNGJhMmY1ZTllOTRmZGIyMGIxNDVhZjdlMjM0NGI3NjNjNWM5NDY5ZTNjOWEwMjMxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgzZmE2MjI4NjhkNWM0YTUwMGQ4ZmRjNmNjM2E3NjI0ZDExMWNmMDY1MWMzMDE2MmJkMGExMzNmOTc5NzZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY1YjIwNDgyNzEwZTZlM2ZiOTE3NzM3ODIwMjBlZTI4Y2ZiNjA4MzQxMTYxYWVjYjA1ZjE3NmViZTc2MDU5ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2bf657a1a04437da0cfee0838c84b4a",
+      "statement": "The event-summary PDF embeds the Noto Sans font, verifies its SHA-256 at load, requires all six delivery truth states, and never serializes recipient destinations; the renderer test asserts a synthetic recipient address is absent from output.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.test.ts#L190-L200",
+          "version": "repo-lines-v1:sha256:79d03099dc68702757d18ec6ef46855e0e4356dbe976b081debefd534aefba2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMjJiZDNiMmVhYzY2MTRkMzJiYzQ5ZjliNzQ5ZDRlZGRiYjZjNzk0YmNjMjNiOTUwYWY2NzdhMTAwOWJmOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YzQ4MWEyZWY2N2U0OTI3YjhmZTM1YTZjZDdmNzQ0NzU1OGRjODU2MjkwOTdiZjA1YzI1ZjUwOWJlMWVhZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmZjlkNzc4YTAyNzM1ZDY1NDYzZmZmMTQxNzQ3MjcwMzJiMjRkZTE4ZTQwMzliZTJlNzIzZDZkMDFlZGU2MzYifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.ts#L146-L147",
+          "version": "repo-lines-v1:sha256:c39375995455a372278539c219f54322a72fd647f5ec0bcbcaae7f1be06ae5c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkzMGM3ZWFkYThjYjUwNTVhNjE3MDZjMzVlYTdhOWEzZjNlYWJhNDcwZTZkZTIwNDlmNjRmMzI2OTdhMWYxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I2YzNlMThjM2YxOTIyZmE4MjdiMmQyMDFiMjdkNWIxNzJlNmNlZGRlYWY2YTU5ODBlZWJmM2VmNzcwZmUyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg4NmQ3ZDkyNjZkZjViMGYyYjE4Njk1OTU4NTJmYjNhNmZhMzBhODNiZDkxNTkwOGM2MWU1ZmU5MTQzZWRiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZkNzEzZDA0MjllNmQ0MDFhODI4MGQyMWM4MGMxMzczOWRiNTIyNTczYTVmOTA2NzUzN2RlN2FmMTk0MTEzZiJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.ts#L190-L195",
+          "version": "repo-lines-v1:sha256:5558c0a84e9cdc4c582bcf451b9af64ada46554f284f8f7cfa86d28126422de9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVlY2MxMzMxNjE1MTIzZWVhNDQxMWNkZTg3NDM4OWM2NzM0OGIzYmQ5MGVmMTQwZGM3ZjhiMDVjNzE0NWRmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM2MmQ4NjRjMGRiNmFhOTNhNzAyNDBmY2M5YWZiMTU5OGYyYTE3MWVmYzI5MWU5MjNjNjk3NGFkN2Y3Y2JlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZhMWVhMzZlZGFlZTVhOGExMTY0YmZhOTMwNWUwOGU5OGVkZDI4NjE1ZWJmYmM4ODllZjhjMmY2YzRiYmFjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d9afdb207c144a182d054540c7171c3",
+      "statement": "Each security audit entry hash is the SHA-256 of canonical JSON (recursively sorted keys) over every other entry field; each entry pins the previous entry's hash, and the first entry has sequence 1 with a null previous hash.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/audit.ts",
+          "version": "repo-file-v1:sha256:133bfc1fd22f0435a3d1bb8cb480936625200bdc17f258295c9b84bcbd50e681"
+        },
+        {
+          "resource": "repo://packages/server/lib/audit/canonical.ts",
+          "version": "repo-file-v1:sha256:cf51bad981592d23de5988b387a2df478247482fa9240e276ae5c001f782cf19"
+        },
+        {
+          "resource": "repo://packages/server/lib/audit/entry.ts",
+          "version": "repo-file-v1:sha256:d33523c61d0f846f2faf0052df50b1ed2827eb3693f8274e6741a3de0116ccaf"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff09d528250d4f8287f932b8df692e70",
+      "statement": "The security audit contract forbids arbitrary metadata and enforces denial and success invariants: denial categories require the denied outcome, successes carry no reason code, and successful protected actions require a human principal and confirmation provenance.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/audit.ts",
+          "version": "repo-file-v1:sha256:133bfc1fd22f0435a3d1bb8cb480936625200bdc17f258295c9b84bcbd50e681"
+        }
+      ]
+    },
+    {
+      "id": "claim_267d6afba0314d148e40e454d6ec7a59",
+      "statement": "A database insert trigger on security_audit_entries, under the shared audit advisory lock, rejects any append that does not extend the durable chain anchor by exactly one sequence with the anchor's hash as previous_hash, and the anchor table rejects updates and deletes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/db/schema/audit.ts",
+          "version": "repo-file-v1:sha256:3f534d5a371cf12891cc6d9d71b9ee26b6d388f36a7aa84b9b0a29197084c8e9"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0003_many_ezekiel_stane.sql#L162-L166",
+          "version": "repo-lines-v1:sha256:1cbafc4d2ff7fb51a7e5eccb3c19e566ccefae395e152e89ddd07a7e7dd5336b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y4MjA4ZjFiOTdmMzlhYmU0YmZiNjk1NDBiOTQyYTAyY2RiM2VhN2U4MzZlNzBiMWY0NmNjNWFiMzA3ZTkzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcxMjY0NDM2NDQ0MzZhNzQ5MmMzMGQ2NjI2NWIwZmNhMGM1ZTBlYWYwZGQxNmQ0OTg0NWVmYTIwN2M2NWUzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTgyYThjMzUwNTQ2ZWJlYmMzMjY2NzBjOGY1YzgyYmE1OThhNDVmMTE5NTZkOWM5NWU2ZWM3MmZiNTk1NGY3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVmNzVhMDBmZGI3NjkxOTM3YjNiODc2ZDU2ZWVkMjRjYmM5ZTcxNGI1MjUzYzEwY2M2Y2Q0OTgwNjNiMDQzMyJ9"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0003_many_ezekiel_stane.sql#L51-L95",
+          "version": "repo-lines-v1:sha256:d936146c72c341702f8eaf14364eda933b24819474c5e6b97ee268c7ff03083a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ODk4YjQ4ZjNmOTQzNTBlZWEwMmQ4N2EyZjJlYTZkY2E0NjJmYzlmZDU3ZjFlMmNiMmZjM2E2Mzc5MzM5ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZTkxYzcwZDVhNDFkYzJmOWNiNmYyYTNkYzdlYTNiMjJhMGZhYTdhZDM5OWM0OTdiOTg0ZDU2NWFmZDc5YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkYjViZThiNjRmYzI5MTJiYjc1ZTIyYWE5MjI4MzgwNTZkN2M1Y2I4MzExNmQzNzM2OGZmMDVlOWM3NzE3OTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3ZjIwNzljNTc1YWU4MTg1OTI1ZmQyMDQ4YmMzZTBjZjVmMzViNGQwNjI1MDBkZDM1MDEwODc2ODc4MjVhOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0b86280dafa4df78cade7b8ea2c933a",
+      "statement": "Chain verification walks ascending pages of 200 entries, recomputes each entry hash, checks sequence contiguity and predecessor linkage, rejects duplicate IDs, hashes, or request IDs, compares the verified head with the persisted anchor, and returns only validity and a sequence number.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/audit/service.ts#L240-L300",
+          "version": "repo-lines-v1:sha256:25150d9260242662d4ffa72fae53ec3224164e1be4eab5f90595d8e93fe145b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMTI0YjE1NmZmMmQ2OWRiMGFmYWUzNWRmN2M0MjNmYTQ5ZjY5MjdmMDYzZmUyZDUyYmFkZDMzZDkyYzU1N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3OGVmMjkzZDllMTFmZDBiZDQzYzk0ZTFlNTg1Mjk5Njc5M2M1MzA3ZTM5NDk0ZTQ3MjkxZWJjYzVkZjg0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMjNiMTVlMGIzMzQ3OTNlYzA2ZTRkZDZjZWM5YTJkNmZjOGY2NGM2NjcyYjAxMDBmYTRmZjE0YTY4ZTM3MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NmEwMDQ1ZWFlMDY2ZDMzYjU0YjQ1NDlmNTNkNWI4ODk3MWZhMjY0MDA5N2FhNzdkODI5Y2JlNTI5NDcyMzgifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/audit/service.ts#L36-L36",
+          "version": "repo-lines-v1:sha256:367ee707d4d3947b954fef285f96b411c0c21a9ce38e540124e467d7d930a685:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3ZWU3MDdkNGQzOTQ3Yjk1NGZlZjI4NWY5NmI0MTFjMGMyMWE5Y2UzOGU1NDAxMjRlNDY3ZDdkOTMwYTY4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3ZWU3MDdkNGQzOTQ3Yjk1NGZlZjI4NWY5NmI0MTFjMGMyMWE5Y2UzOGU1NDAxMjRlNDY3ZDdkOTMwYTY4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTMzYWU1ZGM2NmRkNzExYzZmY2M5ZDI2ZmE5NWE0YjM4NTBmZGI5ODM5NTQyODdlN2VlMzM3NTI1NWI3ZWIyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I4MTUzOTJjNTVjOWJiZDYyYzljYTA3YzdmNzVlMGZhMmE3YzhmNjYzMjE2YzYwMDliODUwYmZkMTg0MWNlYSJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/audit/verification.ts",
+          "version": "repo-file-v1:sha256:d88f11a595c6754ebf92bf7c77e4355e9dcaa4cf19fee12bafd26ddfbf39977b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f765ac06367b48c6b7e4fa346ece9a35",
+      "statement": "Every security audit query, verification, and denial appends a minimized audit-query fact before the result or 403 is returned; verification requires district scope, and the scheduled system verifier is the only non-human access path.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/audit/service.ts#L201-L260",
+          "version": "repo-lines-v1:sha256:64316726598c846b31ae52b06977c15883542ad7195fdbce8d7e704dc3f7b716:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YzZmMTU3ZmM3MzkwMTZkMjc5Y2E0NTUyODUxMDJkMTEzZDNkMDA1M2I5YmRiZjE1MTdmYWJmOGRkZDVkYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZDI1Nzg3MDczYzI0YTIzYmMxMDRmMGNhZjVhMmI1MWE1NjJjMGUwYTFhNmQ1YzcyMWQ0OWVjZjVkYzk0YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NDliZWYyZjg4MzA3MWM3NzgzZDgzNjdhOTJlZGU0MDAzMmM5MTFjMDhhZThmYWVjMzUxOWY4NmMyMmIwYjQifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/audit/verification-job.ts",
+          "version": "repo-file-v1:sha256:078a646db3ad82ade8002218d7af61875844ab8c779670781e207b2f8a62c449"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7c39559f5114e529ff18c9854df0694",
+      "statement": "The capability engine appends mutation audit facts in the same transaction as the domain write, and for capabilities whose auditPolicy is all-outcomes it also appends audit for replayed results.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L1320-L1340",
+          "version": "repo-lines-v1:sha256:967bbd5718673adbd2de57d63c7cfef12479a99b9ad124298a88101d1c101999:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMDQ0YTk0ZTJkNDg4ZTdhOTFhMTFmYzIyMjBlODI4NmZiNTFmYjI4ZjEwNzU1YTYxZTkyNDJiMjlmZDBiMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYTFhOTcxZmI0NGUzMWRkMDQyNmM2YTgwODE3ODQ3ZjFmMmZiNzZhYWMyMTUyZTNmYTkzZGM4NzE1ZWFlZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkNDUzMDBmNzhhMzE2NjdkOTJiNTcwODFkYjMzZjJhZTI5NjllMDBjYWRhZTZlN2JjNTdhOGUyYzU1OWNlZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5MDFhNzk0YTdiZWQ0OTUxZjVlYzlhNWQyYzllMWM2NWE1ZjcxZTczNzllNzkzZTg0M2FiODdkNDc0ZWEzM2EifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L1440-L1450",
+          "version": "repo-lines-v1:sha256:b810179c1964f897f7b555043863ae13893ca026fe29054b64636e3efae1278b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDYyYmQ4NWVhMzUyMjgyMmE5YWQzZWIyNDA5OWIwMzJhMWI2MjdiZWNmZDdjNTgzMWU5OTI3ZDRiYWM0MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZWQ3MzIyNzAzMDBhYjBjZDFhNzk3ZTgwMWU2YjI4YzczZmI3Zjc5NzIyYmU4MmRlMDAwYTllZmY4NTFjNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1OTNkYTRlMTdlMWZkYzEwMmRjMmEzMGE4OWNkYmUzZjU0NzcxYjliZWEwODU4ODAzZjViZjY2YjZhMzdhODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYjdkY2UzM2I3ZGY2MGNlZjVmNWU0M2RmYTE4M2I3OGU5ZGFkNjcxNTM1ZDhiMWQwZDkxOTIxYmYwMTkzYzIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

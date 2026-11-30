@@ -1,9 +1,8 @@
 ---
 type: Operations Guide
 title: Tenant configuration, readiness register, and runbooks
-description: Where district-specific configuration lives (CDK context manifest, git-ignored cdk.local.json, runtime environment variables, mobile identifiers), how provider activation is gated, where current deployment and provider readiness is recorded, and how the runbook set is organized.
+description: Where district-specific configuration lives (CDK context manifest, git-ignored cdk.local.json, runtime environment variables, mobile identifiers), how provider activation is gated, where current deployment and provider readiness is recorded, how the runbook set is organized, and which documentation checks enforce these rules.
 tags: [configuration, tenant, readiness, runbooks, open-source]
-timestamp: 2026-11-02T11:52:19-08:00
 openwiki:
   roles: [operations, delivery]
   change_kinds: [configuration, documentation-contract]
@@ -46,38 +45,106 @@ openwiki:
     - bun run verify:config
     - bun run verify:docs
     - bun test packages/server/lib/config/app-association.test.ts packages/server/lib/config/deployment.test.ts packages/server/lib/config/store-listings.test.ts
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:00.380Z
+sources:
+  - id: openwiki-source-5f5b95b3d6a215fa02ceb945
+    resource: repo://.env.example
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-14419246c775fb65c85c445e
+    resource: repo://docs/CONFIGURATION.md
+  - id: openwiki-source-a44d362c55971b591e98557a
+    resource: repo://docs/INTEGRATIONS.md
+  - id: openwiki-source-94e68baf45382fda775ad4b3
+    resource: repo://docs/runbooks/README.md
+  - id: openwiki-source-4cef5ff8258cfbb69fb2a881
+    resource: repo://infra/cdk.local.example.json
+  - id: openwiki-source-b70bf2ca192711f84dfefd33
+    resource: repo://infra/src/stack/config.ts
+  - id: openwiki-source-35952d1eb165f1260f6c86bd
+    resource: repo://infra/src/tenant-context.ts
+  - id: openwiki-source-6969f4867206a98f853593a6
+    resource: repo://infra/terraform/stateful/variables.tf
+  - id: openwiki-source-8d0e1a363ac60bb26039d0ee
+    resource: repo://packages/mobile/app.config.ts
+  - id: openwiki-source-6dd7ede337fc6494e654d298
+    resource: repo://packages/server/app/nav/store-links-footer.tsx
+  - id: openwiki-source-801cda658221cbf69ae680e7
+    resource: repo://packages/server/lib/auth/partner-passkey.ts
+  - id: openwiki-source-4f2741d1cc00bd28082b6f5d
+    resource: repo://packages/server/lib/config/app-association.ts
+  - id: openwiki-source-577d0b0d3900929871192147
+    resource: repo://packages/server/lib/config/deployment.ts
+  - id: openwiki-source-1a20d5b71c8604c190840973
+    resource: repo://packages/server/lib/config/store-listings.ts
+  - id: openwiki-source-dd28c1ee1111927ada77e021
+    resource: repo://scripts/verify-documentation.ts
+  - id: openwiki-source-523144574c35208e6ced1eec
+    resource: repo://scripts/verify-example-config.ts
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
 ---
 
 # Tenant configuration, readiness register, and runbooks
 
-PSD EOC is open source and built so any district can run it on its own AWS account and Google Workspace ([architecture overview](../architecture/overview.md)). That rule shapes everything in this page: district identity is **configuration**, never source. The canonical, contract-checked documents are `docs/CONFIGURATION.md` (what to configure) and `docs/INTEGRATIONS.md` (what is currently true in a deployment); this page maps them and explains the rules around them.
+PSD EOC is open source and built so any district can clone it, supply its own configuration, and run it on its own AWS account and Google Workspace ([architecture overview](../architecture/overview.md)). That rule shapes everything in this page. Under the tenant-configuration rule in `AGENTS.md`, district names, domains, email addresses, Google Group addresses, AWS account IDs, regions, bundle identifiers, store IDs, OAuth client IDs and stack names are **configuration** (environment variables, deployment parameters or database rows), never literals in source.
 
-**Consult this page when** adding a configuration key, wiring a new environment variable, touching tenant-specific values, changing provider activation gates, or deciding where a "is it live?" statement belongs.
+Two documents hold the operating contract. `docs/CONFIGURATION.md` says what a district must configure. `docs/INTEGRATIONS.md` is the only current source for deployed-stack, DNS, OIDC, alarm, provider and mobile readiness; runbooks and every other page defer to it and do not restate it. This page maps those documents, the configuration layers behind them, and the checks that keep them honest.
+
+**Consult this page when** adding a configuration key, wiring a new environment variable, touching tenant-specific values, changing provider activation gates, or deciding where an "is it live?" statement belongs.
 
 ## Configuration layers
 
 | Layer | Where | Notes |
 | --- | --- | --- |
-| Shared CDK context | `infra/cdk.json` | Committed. Feature flags, the threat list, synthetic test groups only. |
-| Tenant manifest | git-ignored `infra/cdk.local.json`, shape in `infra/cdk.local.example.json` | Every `psdEoc:*` key (organization name, hosted domain, application origin, facilities, neighborhoods, SES sender, SMS support contact, GCP project values, iOS bundle ID, optional Apple team ID and Android application ID and signing fingerprints behind the [association documents](#mobile-app-association-documents), monitoring runbook base URL, etc.). Read by `infra/src/tenant-context.ts` (`readTenantContext`). The AWS account ID, SMS support phone and GCP billing account never enter the repository. |
+| Shared CDK context | `infra/cdk.json` | Committed. Feature flags, the threat list, and synthetic test groups only. |
+| Tenant manifest | git-ignored `infra/cdk.local.json`, shape in `infra/cdk.local.example.json` | Every `psdEoc:*` key (organization name, hosted domain, application origin, facilities, neighborhoods, SES sender, SMS support contact, GCP project values, iOS bundle ID, optional Apple team ID and Android application ID and signing fingerprints behind the [association documents](#mobile-app-association-documents), monitoring runbook base URL, etc.). Read by `infra/src/tenant-context.ts` (`readTenantContext`). The AWS account ID, SMS support phone and GCP billing account never enter the repository as real values; the committed example uses reserved synthetic values. |
 | CloudFormation parameters | passed to `cdk deploy --parameters` | Enable flags such as `EnableExpoPushWorker`, direct-push enablement, protected secrets paths; indexed in `docs/CONFIGURATION.md`. The three `PartnerUserPool*` parameters default to `UNCONFIGURED` and take their values from `terraform output stack_parameters` of the stateful root, whose tfvars inputs `ses_identity_domain`, `ses_region` (the region that holds that identity, which may differ from the pool's) and `partner_email_from_address` set the SES sender for partner email (see [partner email delivery](infrastructure.md#email-delivery-developer-ses-identity)); they are all-or-nothing and gated as described in [partner first-responder directory](infrastructure.md#partner-first-responder-directory-terraform-stateful-root). The proposed migration would turn these into typed Terraform variables with no defaults, fed from git-ignored tfvars and a GitHub `production` environment. Its phase 1 (the bootstrap root and the Terraform workflow) is built and has run against production per the readiness register; see [Terraform migration plan](infrastructure.md#terraform-migration-plan-phase-1-built-not-applied) and [Terraform state bootstrap and CI](terraform-ci-pipeline.md). |
 | Server runtime environment | env vars read in `packages/server/lib/config/deployment.ts` | `GOOGLE_OIDC_APPLICATION_ORIGIN`, `GOOGLE_OIDC_HOSTED_DOMAIN`, `PSD_EOC_DISPLAY_TIME_ZONE`, `PSD_EOC_IOS_BUNDLE_ID`, `PSD_EOC_ORGANIZATION_NAME`, privacy/SMS contact values, `DATABASE_*`, and the optional `PSD_EOC_APPLE_APP_TEAM_ID`, `PSD_EOC_ANDROID_APPLICATION_ID` and `PSD_EOC_ANDROID_SIGNING_FINGERPRINTS` read by `appleAppTeamId`, `androidApplicationId` and `androidSigningFingerprints` for the [association documents](#mobile-app-association-documents), plus the optional `PSD_EOC_APPLE_APP_STORE_ID` read by `appleAppStoreId` for the [web footer's store links](#store-links-in-the-web-footer). Readers accept an injected environment so tests can assert fail-closed behavior. Partner account mail reads `PSD_EOC_SES_FROM_ADDRESS` and `PSD_EOC_SES_CONFIGURATION_SET_NAME` in `packages/server/lib/partners/providers.ts`; the stack sets the set name to its partner set, and partner access stays off when either is missing ([partner mail](../domain/partner-access.md#partner-mail)). Partner web sign-in reads `PSD_EOC_PARTNER_USER_POOL_ID`, `PSD_EOC_PARTNER_USER_POOL_CLIENT_ID`, and `PSD_EOC_PARTNER_USER_POOL_CLIENT_SECRET_ARN` in `packages/server/lib/auth/identity-providers.ts`; with the pool id absent or `UNCONFIGURED` the sign-in page says the deployment has not enabled partner accounts ([partner web sign-in](../domain/partner-sign-in.md#configuration-and-readiness)). |
-| Mobile build config | `packages/mobile/app.json`, `eas.json`, `EXPO_PUBLIC_*` | Replaced per district fork; bundle ID must match `psdEoc:iosBundleId`. `app.config.ts` derives the passkey associated domain and Android asset statement from `EXPO_PUBLIC_PSD_EOC_API_BASE_URL`, so no separate hostname is configured for the app. See [mobile app](../integrations/mobile-app.md). |
+| Mobile build config | `packages/mobile/app.json`, `eas.json`, `EXPO_PUBLIC_*` | Replaced per district fork; the bundle ID is documented to match `psdEoc:iosBundleId`. `app.config.ts` derives the passkey associated domain and Android asset statement from `EXPO_PUBLIC_PSD_EOC_API_BASE_URL` (only for an HTTPS origin with a dotted host), so no separate hostname is configured for the app. See [mobile app](../integrations/mobile-app.md). |
 | Database rows | facilities, group sources, event types, channel configuration | Seeded by the deployment bootstrap ([infrastructure](infrastructure.md)); see [data model](../domain/data-model.md). |
 
-Literals that deliberately remain: the mobile bundle identifier and keychain service names (renaming signs out every installed device), applied migrations, and leak-detector assertions (`git grep psd401 -- '*.ts' '*.tsx'` lists them). Test fixtures use invented districts; the suite itself runs as a synthetic district through `scripts/test-preload.ts` (`.invalid` domains) — see [testing](../testing/verification-and-testing.md). Do not add to the count of remaining literals.
+### The local tenant manifest
+
+`infra/cdk.local.json` is the only place a district's identity lives on disk. Git ignores it (`.gitignore` lists `infra/cdk.local.json` and the CDK context cache `infra/cdk.context.json`, whose keys embed the account). `infra/src/tenant-context.ts` enforces its split with `cdk.json`:
+
+- `readTenantContext` merges the `psdEoc:*` keys of `cdk.json` with the local file. A key defined in both files is an error, not a precedence question, so the deployed stack and the operator scripts cannot disagree.
+- The local file may contain only `psdEoc:*` keys; any other key is refused.
+- Synthesis and deployment fail without the file, because `readDeploymentTarget` and `readDeploymentIdentity` require its keys. `readDeploymentIdentity` in `infra/src/stack/config.ts` validates the required identity and target values, and fails the synth on a malformed optional store value.
+- AWS operator tooling falls back to a reserved, all-zero placeholder account when the file is absent. That placeholder matches no live credential, so the tooling refuses every AWS mutation until the file exists. The GCP tooling refuses to start without its keys.
+
+CI never has the local file. The stack tests read `cdk.local.example.json`, and CI synthesizes the second-district fixture. Start from `infra/cdk.local.example.json`: it lists every key with a reserved `.invalid` tenant, and a district replaces every value before its first synthesis.
+
+### The three deliberate literals
+
+Source is free of district identity except for three deliberate categories, which the tenant rule names and which this repository does not extend:
+
+- the mobile bundle identifier and keychain service names (renaming them signs out every installed device);
+- applied migrations, which are preserved byte-for-byte; and
+- leak-detector assertions (`git grep psd401 -- '*.ts' '*.tsx'` lists them).
+
+Do not add to that number. Test fixtures use invented districts, schools and people, and the committed example configuration uses reserved `.invalid` names.
 
 ## Documentation contracts (why docs edits can fail the gate)
 
-`scripts/verify-documentation.ts` (`bun run verify:docs`) scans every Markdown file in the repository except the generated `openwiki/` tree, which `currentMarkdownFiles` skips because this wiki restates the sources rather than being one (pinned by the test "ignores the generated OpenWiki knowledge base" in `scripts/verify-documentation.test.ts`). It enforces, among others:
+`scripts/verify-documentation.ts` (`bun run verify:docs`) runs in CI as part of the lint command (`.github/workflows/psd-ci.yml`). It scans every Markdown file in the repository except the generated `openwiki/` tree, which `currentMarkdownFiles` skips because this wiki restates the sources rather than being one (pinned by the test "ignores the generated OpenWiki knowledge base" in `scripts/verify-documentation.test.ts`). Its checks include:
 
-- relative links and anchors resolve; documented `bun run <script>` and `bun <file>.ts` commands exist;
-- no hard-coded protected tenant identity (any 12-digit run other than the reserved unconfigured account, specific production hostnames/regions);
-- volatile readiness claims (a status label asserted for a named boundary) live only in `docs/INTEGRATIONS.md`, and retention-schedule evidence only there;
-- the CDK-context and environment lists in `docs/CONFIGURATION.md` (between `docs-contract` markers) match `infra/cdk.json` / `cdk.local.example.json`;
-- records-retention policy lines (`automated-disposition: prohibited`, etc.) and no text authorising deletion/purge/lifecycle rules (see [data model](../domain/data-model.md#database-schema-migrations-and-append-only-rules)).
+- relative links and anchors resolve, and documented `bun run <script>` and `bun <file>.ts` commands exist;
+- no hard-coded protected tenant identity: a 12-digit run other than the reserved placeholder account, or specific production hostnames and regions, is refused;
+- a fixed set of volatile readiness phrasings appears only in `docs/INTEGRATIONS.md`, and the retention-schedule identifiers appear only there too;
+- exactly one readiness-register marker exists, and every current runbook links `../INTEGRATIONS.md` and carries no dated readiness declaration, while the runbook index defers to the register;
+- the CDK-context list in `docs/CONFIGURATION.md`, between `docs-contract` markers, matches the `psdEoc:*` keys of `infra/cdk.json` plus `infra/cdk.local.example.json`;
+- each monitoring runbook anchor used by `infra/src/monitoring.ts` has a current procedure link in `infra/README.md`;
+- records-retention policy lines (`automated-disposition: prohibited`, etc.) are bounded, and no text authorises deletion, purge or lifecycle rules (see [data model](../domain/data-model.md#database-schema-migrations-and-append-only-rules)).
 
-When adding a key to the manifest or env, update the marked list in `docs/CONFIGURATION.md` in the same change; `bun run verify:config` (`scripts/verify-example-config.ts`) checks `.env.example` parses into a valid synthetic deployment.
+The CDK-context list is the only marked list this script compares against source. The template-parameter list in `docs/CONFIGURATION.md` is marked but not compared here.
+
+When adding a key to the manifest or env, update the marked list in `docs/CONFIGURATION.md` in the same change. `bun run verify:config` (`scripts/verify-example-config.ts`) parses `.env.example` as one unique `KEY=value` set and checks that it describes a valid synthetic deployment: a reserved `.invalid` origin, staff domain and bundle identifier, a valid time zone and organization name, and a `DATABASE_URL` that names the same synthetic PostgreSQL database as `TEST_DATABASE_URL`.
 
 ## Partner passkey relying party
 
@@ -131,26 +198,13 @@ These behaviors are implemented in [channel workers](../integrations/channel-wor
 
 ## Readiness register
 
-`docs/INTEGRATIONS.md` (marked `<!-- psd-eoc:readiness-register -->`; exactly one such marker must exist) is the only place that states whether the web app, monitoring, OIDC, Groups access, EAS Build/Update/Submit, store installs, each push/email/SMS provider, media/exports, GuardDuty, map tiles and the agent surface are `mocked`, `configured-unverified`, `live-verified` or `blocked`, each backed by dated evidence. Rules: update an entry only from retained dated evidence; never infer live state from source or synthesis; runbooks and other docs link to it rather than copy status. This wiki intentionally does **not** restate statuses — read the register. It also holds the records-retention review (schedule sources and dates) behind [media, records and audit](../domain/media-records-and-audit.md).
+`docs/INTEGRATIONS.md` (marked `<!-- psd-eoc:readiness-register -->`; exactly one such marker must exist) is the only current source for deployed-stack, DNS, OIDC, alarm, provider and mobile readiness. It alone states whether the web app, monitoring, OIDC, Groups access, EAS Build/Update/Submit, store installs, each push/email/SMS provider, media/exports, GuardDuty, map tiles and the agent surface are `mocked`, `configured-unverified`, `live-verified` or `blocked`, each backed by dated evidence. Rules: update an entry only from retained dated evidence; never infer live state from source or synthesis; runbooks and other docs link to it rather than copy status. This wiki intentionally does **not** restate statuses — read the register. It also holds the records-retention review (schedule sources and dates) behind [media, records and audit](../domain/media-records-and-audit.md).
 
 ## Runbooks
 
-`docs/runbooks/README.md` is the index (about 40 procedures): stop conditions, first-run and go-live, rollback and emergency notification stop, backup/restore, release, one runbook per CloudWatch alarm family (anchors referenced from alarm descriptions via `psdEoc:monitoringRunbookBaseUrl`; preserve the `### Runbook:` headings in `infra/README.md`), provider setup/rotation (Expo, SES, SMS, direct push, Google OAuth, API keys) and roster sync. The verifier requires each runbook to link the readiness register (`../INTEGRATIONS.md`) and forbids dated readiness claims inside runbooks. Operational stop conditions mirror the safety rules: real/drill confusion, a real notification bypassing human confirmation, student data, secrets in unsafe places, provider acceptance presented as delivery, rewritten append-only history.
+`docs/runbooks/README.md` is the index (about 40 procedures). It states that runbooks never authorize a provider write, production change, or notification, and it sends responders to the register for the current environment, deployed resources, alarm coverage, DNS, identity, provider and mobile state before any procedure. Stop conditions mirror the safety rules: real/drill confusion, a real notification bypassing human confirmation, automation able to invoke one of the four human-only actions, student data, a secret, or real recipient data in an unsafe place, provider acceptance presented as delivery, rewritten append-only history, and missing or contradictory current state.
 
-Guides for people rather than responders: `docs/guides/first-administrator.md` (getting the first admin admitted — see [identity and access](../domain/identity-and-access.md)) and the iOS/Android install guides. `docs/learnings/` holds dated failure-pattern notes (database, security, test failures, UI, workflow).
-
-## Change recipes and checks
-
-- **Add a tenant value**: add to `infra/cdk.local.example.json` (and `cdk.json` only if shareable), read it via `tenant-context.ts` or `lib/config/deployment.ts`, update the marked list in `docs/CONFIGURATION.md`. Checks: `bun run verify:config`, `bun run verify:docs`, `bun test infra/test/tenant-context.test.ts`.
-- **Add an env var read by the server**: put the reader in `lib/config/deployment.ts` (injectable env), add it to `.env.example` if required for local runs, list it in `docs/CONFIGURATION.md`.
-- **Record a new provider or deployment observation**: edit only `docs/INTEGRATIONS.md`, with dated evidence; leave runbooks status-free.
-- **Escalate** to a full `bun run check` only when a change spans formatting, lint, docs contract and typecheck together; for docs-only edits `bun run verify:docs` is the narrow check.
-
-## Known documentation drift (prefer source)
-
-- `packages/mobile/README.md` still describes a protected per-build allowlist for push registration. It was removed and `docs/CONFIGURATION.md` says it is deliberately absent; see [mobile app](../integrations/mobile-app.md).
-- `docs/INTEGRATIONS.md` contradicts itself on the partner pool. Its partner first-responder paragraph still says the `PartnerUserPool*` parameters are `UNCONFIGURED` in production, while its 2026-11-01 entry records a `cdk deploy` that supplied them. Prefer the later dated entry, and confirm the current value against the register before relying on either sentence. The partner pages link to this register rather than restating it ([partner web sign-in](../domain/partner-sign-in.md)).
-elivery, rewritten append-only history.
+The index groups procedures into start-here, one runbook per CloudWatch alarm family (anchors referenced from alarm descriptions via `psdEoc:monitoringRunbookBaseUrl`; preserve the `### Runbook:` headings in `infra/README.md`), provider and roster response, maintenance and setup, and provider rotation (Expo, SES, SMS, direct push, Google OAuth, API keys). The verifier requires each runbook to link the readiness register (`../INTEGRATIONS.md`) and forbids dated readiness claims inside runbooks.
 
 Guides for people rather than responders: `docs/guides/first-administrator.md` (getting the first admin admitted — see [identity and access](../domain/identity-and-access.md)) and the iOS/Android install guides. `docs/learnings/` holds dated failure-pattern notes (database, security, test failures, UI, workflow).
 

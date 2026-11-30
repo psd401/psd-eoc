@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a1e47062a93ca2beac07a8b1d18c0f5f85d29aebb13ea835f6e87540da712310",
+  "claims": [
+    {
+      "id": "claim_f4f676c0c9384aa991cde59c28d4a4fe",
+      "statement": "The agent API-key grant vocabulary is the explicit AGENT_KEY_GRANTABLE_CAPABILITY_IDS allowlist, which omits publishing event-type versions, journal writes, joining/reactivating/reopening events, and configuration writes even though the catalog admits agent principals.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/agent-key-grants.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:e9c3a9da5358fe5c9e478457a9aac8719407c7b74f8a2f956dce365b23884935:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYmQzZTgyYTAwZWJjNDY5OGMyZTQzODY3YTAxOTg3YTNkYjcxN2NkMTFmNzhhMTE5ZTJlZjBkMjY0ZmRlNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MzJlZTg5YjhhYzlmMTdhMmNmNjQ0YWRkNzM2MGI2YjgxOWVhOTA1ZjE0YjM4NTljYzNlZDA2MzhlNjQyMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyZGRkM2Q3ZGMwNTJmNmQyMWJhYjk1OGEyZGM0NGY1NjJjYmViNTI3ZTNlNTU2OTU2OTk2OTdhMjZjOWE4ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fbde1083aa64eaa89252c142008956b",
+      "statement": "Protected human-only action aliases (start-real-incident, send-real-notification, all-clear, close-real-event) are routed by the agent REST gateway to their grantable capability, refused with HUMAN_ONLY_REQUIRED, and audited as human-only-rejection before any capability dispatch.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/agents/gateway.ts#L24-L31",
+          "version": "repo-lines-v1:sha256:9096ca071da01989a8502363a549107421f63926f715ec2730337251b35c83d1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQwNmYwYzdkNmRlYzY5N2UwN2E0MGM0ZGYzOGIyMTAyNTNmZTlkNjY5MzBkNTIzZWNiNDc5NTQ4YTUzODJmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWY3YmYwNGNkZDQ2NTg3MDQ0NGI0M2U3OTg0NjYzOTA1NmRlYmU0NmI5MTM5MmMwNDkyNWQ1ZDZhOGM0ZWRjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVjZWE3ZDRiMDc2NDgzYjQyOGRiNThhMGIxZjZjMzJiZmFkOTkxMTYzYjQ5MGIxN2YzNTEzMzE3OTI0ZjlhMCJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/gateway.ts#L370-L440",
+          "version": "repo-lines-v1:sha256:725a150d6eb145046d05da40382c6a50d79d15785496237d6443f5eb433fa974:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NmMwNTJmMTM3ZjIyYTgxMjI2ZWM0MWYzODk1YzlmY2I2MTBhMGM4NjRlYTY5OTNhZTQwMzgzODMwOTY4YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NWE0ZWUzOWIyZmJiNmMxNjkxNjc2NDViNzM5ZjNiYjE3MDUyYTQzMTY1ZDlhNmMyOGIxYWYzMmVjMzkzYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZTJlZDViNWY0NWU1YzlhZWYxNWIwNmE0M2U0ZDEzNTc2MjJlNTBlNWRlN2RjOGVlZWQ3MTVmOTA3OTUxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNjQwZjI1NzA4N2ExODNiNGIyNjQ2NjQ3MjgyNjcwYmViYjQxNjhjMTI1MjI2ZWE1NzhhODMzZDM5MDk2ZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17f0dbc5a10d4fa2bfa7659b85997e3c",
+      "statement": "Capability routes resolve IDs before authentication: a protected alias or a catalog ID an agent may hold reaches authentication, while an ID outside the agent vocabulary returns 404 without an audit fact; a catalog ID the key does not hold is refused by grant authorization with an audited CAPABILITY_NOT_GRANTED.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/agents/gateway.ts#L125-L160",
+          "version": "repo-lines-v1:sha256:073bab1852496fe8211942c48e7e0ef97566d8e17116e03188076a218f80ff80:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNjlkY2JiOGZmOGU5NTc4OTRkNWZiZTc2YWUxMDM5OTQ4YjVmYTk5NDMyODE5ZTU3ZTdjZTI1ZWE0MzBmZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5M2JmZjgxMmQ4YjE4Y2YyM2U2YzZkYzM2OGRiNmNhMDEzMDA0OWFhMGFmMDk2MjE5MTAxYzAyOGU5NDlmNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNjNlZDVjYTMwMDQ4YWU2MWIzMjI5Y2RhZGUxM2IxZjExMTY0OTRhNzk0NGY0YTEwNmM1ZTJlOGY2ZDY3ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNzFhOGY0NmE0OGVmNWUzNWY2MGY5MmMxMDg4N2MyYzhkZTZlMGVkNDI4MWJhNjczNGNlMTFhYjAxOWQwZjYifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/gateway.ts#L300-L320",
+          "version": "repo-lines-v1:sha256:100d7037367e5c768905cd3a67c1dbab0ee1048e9f98c740501c1ed232fcbba5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NDZjZWI4OGViNjlhZDZiMTI2ZDY0MWRiNTk3NzAxZDM3N2UyODc4MWIyYTM1YTkwMzM4MzQxZGRiOTNhZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMGU4NTgxMDAwM2ViZDc4MTA2MDQxN2VmNDRmYWMxMmI5NGFkYmNiZmE3M2Y2OTg5N2JlNDljYWFjNTM3MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMWZlYmYxMDExOTI0NWE0Y2I0ZThjNzk1NTQ0NWZmNDQ0ZjliODhlZjc3Y2MwMzc0ZjdmMjM4NGZkNWNkZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4ZWRlYWFhZDYyNjRiMTk3MGQ1YmFmMDg0NWIwMWJhNWEzZjY5M2MzMTM5ZmFiZTdjNmRhNTQ4OTgzNjRiMDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36ac276f374c4c1485e4b76e4edc5ebc",
+      "statement": "The capability engine refuses every protected action to a non-human actor: staff-roster start, all-clear, and close transitions derive protected action IDs, and authorizeExecution throws HUMAN_ONLY_REQUIRED for any non-human actor, so agent keys can run lifecycle capabilities only against the synthetic roster.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts#L2269-L2300",
+          "version": "repo-lines-v1:sha256:249d62e69fdd9c530952b373ab386f2bbce8de2f8a65cf262834da63ae5b1bec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2OTFjYmEyMTA3NjA1OTc3ZmI2NzkyOGYxNGMxZWEyOTI3Nzc3MzU5NTFjZDFjMThjNTY2ODUyNzFlOWRmOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MzM4OTkzNzAwNjE3ZDc3MTEyYjg0ZWY5YTBjODEyZDAzZjg5ZTBhYTE3N2I3ZTdkZDEwMzg1ZDIyNTNkOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWM5NTU0NDExYjg3NjAzMmVhNmY4MWZhMmM2MTA0OGFiZGE3YTJjMDU2OThmMDJmN2U0MmM4MTM1M2QyYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYzhjOTA5NjU4NzU0OWYzYzRiZjE4YzU2MGUyNzFiYjJjNTU4ZmVhN2QzYjgzMTJlZTc2ZTcxZDVmMGUzY2QifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/grant-groups.ts#L30-L40",
+          "version": "repo-lines-v1:sha256:043dab694ac4d82b33098b4e8357df7d7f353f0990e5d191b6d7750492e67736:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MDVjNGY4NDc3ODA2MTUxNjMwNTQwMWFlMWI5YjMyNWJlM2I2MGMyMGRlNzc4Y2NhMDBjNTUxYTUyYzU4YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJkZjExODY5M2E3NzZhYTU5NmY2YjUyMjhhODJhMmE4MTU4YzhlYjdmODQ3YTc4NzdiNjdlNjc0YjFlNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiZDQxZGU3OWQzYWVkNTRjZWYwY2M5ZjliMWYyYzZlMjU3MzllMTU5OTc4NjNlZGVjMWQ3NmU5MTMyZDFmMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhZTYwZDM5NjUyMTMyZmUwMDgyZjQzYWFmM2U4ZTQyODQzZjgwMmI0MTM4ZWM5OTkxMDVlNTk5Y2ZiZTA0NGYifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L640-L670",
+          "version": "repo-lines-v1:sha256:fd735525bcb9347c241b65e3e61cebe10c29c3928e42653c350a2ea54b6baff5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NTlkNjAwYTMyYzUwY2FmMWFmYTc4NmUxNmRkODQ3OTA3MDQ2MjQ5ZjcxOGM2NDdkMjgwMmUwMWYzMWIyYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmOGUwNmU1OTM1MjI5YWY5ZmFhMGU3NDA0ZTQ4NzdhYzFlMDZjMGViMGExZmI3NDE4NjZlNzZlMzI1MDQ0OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0MWU0YTE3MDcwNzNiNzBjYWMyMDVhODk4MGMzNjNmNDExOTlkMTEzMmEzOTZhMGM3NTE2NDRjZGI2ZWMzZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_718821a7e28e46f7bc196c9b74625f81",
+      "statement": "The REST route rejects any agent request presenting a human-confirmation-id header with HUMAN_ONLY_REQUIRED, so agent credentials cannot supply human confirmation for protected actions.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/agent/v1/_lib/http.ts#L300-L320",
+          "version": "repo-lines-v1:sha256:ab6878267a7d6cddb9cf9ad44cd6ba97443dfa8b9a4c53dc278d006b83cae733:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYTNjYmZjYmE3ZGRiYjZkMDNlY2EwNmU0ZGM1NTYzZmUwMDFiZDJiYTFiM2UxYzY4YzNiYmM3YjRiYWI0MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMjc5OTg4ZWRlYmVmM2FiNzQ4Mjk0OTczMDg0NDBmYThmMjhjYzJhM2ZkZGI5NzFlNGY3Y2U1OWViNDI4MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MmRhMmZjZjAwNWRiNTBkYTdiOWYzMTA4MTBlMzQ1NDRhNGVhM2RhYmRiNTRjYWU1YjVhMWU4M2M4YzllMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5ZDYxNWIwMThmNzk4MGU0MDgzYjFmZGFjYzk0ZTM1ZmEyYzVkMjk5NGEwNDlkYzg1Mzg4ZWFkZTI3ZGMzZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49cf25a4520748fc8a98b7c6932c9654",
+      "statement": "Agent and MCP manifests are guarded against human-only IDs: the MCP manifest throws if a protected action ID appears in any tool input schema or the serialized tool list, and the human-only agent-surface test fails if a protected ID appears in the grant allowlist, the agent-callable catalog vocabulary, or the agent REST and MCP invocation policy.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/human-only-agent-surface.test.ts#L1-L47",
+          "version": "repo-lines-v1:sha256:ec2d68c2c6cb01012b0fe285de031e8eb71f90555305154a419045c7fe879ec7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMGVkYzhmOTA1MTA4YzQzNTQ0YjY5YzZlMDVjYzM5MTA0YzE1NDg2MDFjOGUzOTA1NTRjNzgwMzE0MjU1MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/manifest.ts#L150-L175",
+          "version": "repo-lines-v1:sha256:e809bfc931801596abf5611f436ae58b88099ea96ac88b705cf6019809b49e28:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MDdmN2IxMjMwOWZlOWI2NjU5MmEzZjAzODlkYzM0NjA4NmIwNTU5ODM0YWFkNDk1YTkyYTdhOWRlYjE2MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYTkzYzgwZDRkODMwMGIxZGVkYjg2ZjNmODA3MjZkZTRlYjA1ZThiMWNhYmFjMzVlYzAwYzgxNzI0MGVlOGMifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/manifest.ts#L270-L282",
+          "version": "repo-lines-v1:sha256:963c10c257c565bb43b61cc70b93891d36541708524515c832ba24172161ed80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZWFkYzY1MGE1NDQ2OWQyMGVmNjRmOWZhNzE3NmQzYmNkMzkyZjc2NzczMzhlMDg0NTAyOGY1ZDJlNzkyYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzcxNDJjZGUyYTEzNzQyYzU1MmI0ZDk5YjQzNWYzZTBmNDM1OTRkODA3ODY5ZTU4N2Y1YTNkOGZlMTY4N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxN2E3NjU4YTA5NmRjY2I5MTgzNTVmZGNkMTY2ZWQ5Y2Y0MDZjODRkNTRlMmE4NmJlZGEwMjMyZGIzMzMzYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0f498511ed5413bb9a5cb34879eb275",
+      "statement": "Every issued agent API key must have a bounded expiry: IssueAgentApiKeyInputSchema requires expiresInSeconds as a positive integer no greater than 366 days, and key credentials are returned once while only a SHA-256 verifier digest is persisted.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/agent-api.ts#L60-L90",
+          "version": "repo-lines-v1:sha256:e36a342c88e0a799fb4c8ea7aa4039e7d4ceb4fe27af15e046336a7bb8d49a02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYzVjYjg5YWI5M2UwZGRkNzEwNDE2MjgyZjgyOGY1MGQ4NzAxNTcwMjhiMTg2YjllOTYxYWYwMjA2MGJkMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZjRhZjc2NzY4YzA4YjkyZmFlYTk4ZDQ5NzQxNjZjMWMzMzhiZWQ3YTdiYWNlODQ3NDE1M2I2ZTk5ZjJmZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NjMzN2U3ZmZkYmZmM2YxZTQ0MjE3Mzg4MDZmN2E4ZTYyNzZjYWY3NjRjNDE5YTYyZTI1OTViZDE0MmNjODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4Mzg2YWUzNWVmZjZmNDVlMTA5NWNhZTIzNzRlMjczMGViNmM5NjhjMjZmNzkwNmI3MTY2OTFiOTI3NTYyZDkifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/keys.ts#L80-L140",
+          "version": "repo-lines-v1:sha256:61da18228b008f7fc5574ee7fe76c7b0e4ba55c5adfa1021a16d325a22b6d185:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkNWE2MmQxNTIxM2I5NzYyZDk4M2QzYjdiNWM0MzQ5MjM2MTIyMTQ1NWUxMDI3Nzg4N2NkZmFhYTcxMmM4MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjY0ZmZmMmQ5NzE2MTk0MGExMWJjMmVmNjUyNDUxMjFhNWQyZDRhZWI1ZWFmZGUwZDUwYWE4M2Y3Yjc5ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjOTkxMGIzNWU3ZDA4M2QxNzliMWNjMDAyOGM1M2EyMTM0MmQzNTFlZDI1Y2YxZmUwY2E2YjlhMzRhMjEwODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExNDM1Njk3NGQ4NTgwNWM1MjMwZmY0NGNjOGI4NWIzOGRkYTkzYzc1MmI5OGZlM2VhZjYzMTQwNDg1M2IwMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_82ae6aca53f848d89f272e18bacfa9cd",
+      "statement": "The agent gateway admits at most 60 requests per key per minute, charged at authorization before the protected-action check, and at most 20 requests per key per hour across export-drill-records, export-event-summary, and create-activation-preview, charged at dispatch; refused requests never reach the capability handler and return 429 RATE_LIMITED with Retry-After.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/agent/v1/_lib/http.ts#L255-L265",
+          "version": "repo-lines-v1:sha256:9e983b68b55686ae99548e8e14ac413e5cc5f99e38657e87bd64aa0a6825492e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MTVmNDczNzhiZjJhYmM1YTA2ZWJlYzJjMGI0MjNhYTU5NGQ0NDk5MGQ1MmM4ZjA2ZDVhZTViNjE1YmEyNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhZDYzMWNjNzA0OGJjYzYyYzkxYWQzYzFmZDBjNDEyOTVmODE1OTU5NGQ3NGFhODQ2ZmZjZmY4NTc0YWNmZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlNzA4ZTk1YTg5NjFmNjVkZjhjMjE5OWQ2YTk3NmE5MGIyZmM4OTNkYzM5NDQwOGU3NzdkYzY3ZDIzNzNjODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMjdhODg4Njg4NzBhYWJkYWExMDdiMjkzNjAxNzdmNTMzNjdhMzAyYzVjMzQzODUyMDU2ZTY0Y2VhMGYxY2EifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/gateway.ts#L340-L380",
+          "version": "repo-lines-v1:sha256:f5c69468098976a2fbdef681a757f3eaf962756e812be704547f3da49a19c7fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNDA2MDdkMjJjMGM4YjAwNWM3ZDNkZDRhZmYxMTQ2NTZiN2E3YzEyMjMyZjI3YWZjZTBkMzZmN2FlN2Q0YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MGFkNzMzYzg2MzUzNjliOGYyMjYwOWNkMTMyNTg0ZjVjODg1NWJhOTYxZDM4ZmY2NTMxY2YwYjA2ZWU3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhZmEyNDUxMTE3MzU0MDEyNGE0Mjg1YTMyODQ4MDUxYmEyZjVmYTdlYWU0NTUxZWVkY2M5ZTMyMzAzN2Y5ZDIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/rate-limit.ts#L20-L40",
+          "version": "repo-lines-v1:sha256:b3551d7ca649535a453368fb899456fd546312122608adc6e8116255a7a272cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNDYwNTQ3MTZlYzY3MjYzMWQwODI2ZDg2MGQ3NjY5MDhjN2JmMTE4ZWY4N2RlYTdjZDUyZmJjYjg5NzdiMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmNzdiYTVlMDY3Y2Q3ODMzZTZjYzI5MDI3NWY2NTlkNWNjY2FmZjFhMGJkYWUzMzA2YjkxMzBhYjcxNGZhY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMTQyOTFlMjlkNzVkOGIzMmI4YTk1MDEwYTg0ODdjZWUyYmRmOWY5YmNjMDI4OWRlNDc0MDE5MGVkMmQyNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d18aa345182e4b07a5fcc9414ffab0ba",
+      "statement": "Rate-limit state is in-memory per process, so the effective per-key ceiling across a multi-instance deployment can be up to the number of instances times the configured budget, and a restart clears the counts.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/agents/gateway.ts#L185-L200",
+          "version": "repo-lines-v1:sha256:3a42c4a0e969379a1b3d616c83920e27dfed426b424c782e65019c780acc8d37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzY2QzMzIwNmVkOTc3M2YwOTAyYjA4M2RjYjM4MjU1ZTVlOWRiYTUxMDhhMTJkY2I3ZmJlYzRjYzI0MDBjYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYzQ5MjZmM2U5ZTQ0MGY4ZGViM2Y0ZjljZTMyYzk4MmRkYzMyYzQxZjIzMTg2NmExZDJlNjBjMmUwMWFkNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMzRmMzgxYTkwN2E2MWE2NDhiZWNjMjM3ZWQyZjAzMjgwODFhMDZlMTEzMGRiZWE3NGU3ZWVjOTk0NjExMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/rate-limit.ts#L95-L110",
+          "version": "repo-lines-v1:sha256:489849a07a671b8f9113c1988592e29f39571a7b06ca5d4e18047ba217630c45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YmVlMzU1MWMwYzU4MmIxMGMyYjkwM2RjMGMzNmRlNDQ3NDNmN2RhM2EwNWMyMWU1YWNiYTdjMzM4OTA3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2MjcwZDVkY2MwNDgxYmI3OTY4ZDJhZmM3MzkwYjc1OTlhMDhmZjA5YmRmYTIxNDA2NmVmNWUwMzk1ODBhZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5Y2M2MjJkYzE4NjAyYTAyMTY2OGFjNTJmOTM3MTc0N2QzNjgxODU5NjY0NjI3NTdlMDNmMDc3Y2UxYjQ4MDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7363a861bca74cb6837539e6bc7c561f",
+      "statement": "Only the first refusal of each lockout is audited per request kind, so a key that keeps exceeding its budget cannot grow the security audit chain at its send rate, while a refused protected-action attempt always leaves a human-only-rejection fact.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/agents/gateway.ts#L240-L270",
+          "version": "repo-lines-v1:sha256:80c3826e3f7cad3e59e225f8559d5f455056eca9a3105e00bca29b6241f1ff25:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZmQ4ZWQ4OTBhOGRmZjFkZDkzYTViOTMzNDljZjc2NzMxMTZlYjIyYWYwZmM1OWI0MGZkZWY2NmQ4MzJlMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxNzc1ZGU3ZGVlNDc3ODU4YTFjYjMyNmNmMTIwYmI0Yzg1YmFjMGRmMGMzMDE5MDhhMjEwYzVmZDM3ZDJlZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YzU1YzY0ZWE5ODM2ZDhmZmMxYWE0ODEyNDdjNmE5ZjdkYTIzYWMwNjVkOTc5MGQ3ZWZjYzYwOWIxNGM1MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MDQ1MDNlZjQ2ZGJmYTgyN2UzYjk0ZDM3YzM2MGJkM2MzN2E4N2FhM2NiMjk1OWJiMzRiZTM0YmYyNTY2YTAifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/rate-limit.ts#L40-L60",
+          "version": "repo-lines-v1:sha256:4d7f86c8b9324182062d4555971a17e832034057185a1ac86068b088157d23a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0NDBiZDM2ZTNlYTJiNDYzY2IxNTE1MWQ4ZWFmMGE2ZWIyYjY2MTdiNmM2M2EyZmE1NThlN2E2ODg4ZjkzZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlODdiMzkwODhhNWZlNGFmYTQ1MTk5NTA5NTk1NTMwNDIyN2RiZTdhN2Q4ODEzMjQ1ZjhhODhlZTUwYmY4OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNjYyYWI5ZTJlYTQ1MTMwZjQ5NjYwOTRmMjBhMDQ1OTBlODhjYzNiOTE1ZjFiNmI3YmI5ZWEwMzEwMTQxMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cad4ef70e760426397f59027da58e0ab",
+      "statement": "The agent dispatcher is an exhaustive switch over the grant allowlist, so an allowlisted capability without a handler fails typecheck, and the audit ownership map decides whether the canonical capability or the gateway appends the ingress audit fact.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/agents/dispatcher.ts#L120-L140",
+          "version": "repo-lines-v1:sha256:52f36232af1aa0eded4cee08588230fd8d8a15c57d0aa327211493ca72535a71:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNDdlNThlZmIxNWVhMjQ3YmU2OTJkZDBmMzlkMTcwN2ZiZDM4YzEwZDdiNzdlZjlhOTRmMGUxNzA1ODVkNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxYjJiZWVhMDk2ZGY2YTM4ZjQ1NGNmMjI1MmJlOGMyZDBiZDM4MTgxYzVmYTJhY2VhNGEzYjk3YjJlYjVjYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMmFmMmE3Njg0NGQzZjAzMGRjNjE2MmUyODRkNWFmY2MwYTcwM2NiOGU3ZTIyYzBkNzczZDdmZDBkMGYzYWQifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/dispatcher.ts#L40-L80",
+          "version": "repo-lines-v1:sha256:6ba45552ea0654f2e885ab3106571b2b35f5215261a6f898c7fa73d74faf8301:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZTA0M2M3YmYzMWU5MTMyYzYyN2M0ODRhNzUwNjFmODVlNDc4OWQ0ZDVkNzU5OWI4MzIwNTBjNjllMTUwMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZjNmNzAyMWE0ODg4MjY3NDVkNjNmOTQ1MzlkOTM0NTU3YzNkMDZhZWE1MWU1ZTI3ZmY0NmQ0YmNlNWY1OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiYWZjZjk0NGMyYWE3MzE5YTlkYjA2MGUwMmU2YWZkZjNmODg1OTA3MzJjOTljMmM4NDYyZjY2MmQyMDExNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b25d118afe434632813a1cf8a1e8f652",
+      "statement": "Event-type publication stays human: agents may create and update unpublished drafts, and the capability engine allows publishing only to the actor who last saved the draft, so a reviewer must re-save reviewed wording before publishing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-types.ts#L1600-L1612",
+          "version": "repo-lines-v1:sha256:55a3a9be66518e99812ef6aedeffdc3546f70fb2b48caea7338e086135ce4aaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzVjNzBkOTQ2MzYyNWUxMDc5ZmQ4ZmM4ZWU2MmFkMmU5MmM0MmJlYWFiZmQ4NWI3OGQ4ZTBhNDk3OWI5NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3OTEwNjQwYTNkNDY5ZjBlYzQ4Njk2ZTYyMDc3YTE4MTc3NjU3ZGNhODc0Y2RmNDY0N2QxYzY1YjFiMTdhN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MmNkMDU0Njc2YTUwM2NiM2YyY2NmMzM4MTFjODYxNzk3MzJlNjIzMDA1ZmIxZTA4ZThmYjgwNGIxYWY1OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzZWQ0N2I4MTgxOGZmZWEwZTYxNjE2MDk0NzY5NDc2MDcwMjMyMTBjMzQyY2YxYmQ1ZjQ2MzJjMzIzNGYzM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b739ea068702470fb845d2cdef8ad55c",
+      "statement": "The MCP package is a thin client: it reads PSD_EOC_AGENT_API_KEY and PSD_EOC_AGENT_API_BASE_URL, calls the agent REST gateway for every tool, and enforces HTTPS for remote base URLs without credentials, query, or fragment.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/agent-client.ts#L100-L160",
+          "version": "repo-lines-v1:sha256:9dd629a66a4a1347f5aa17de9568c0d2d3e821c5105449fb6205277f849c4f55:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1YTZjZDkzY2U2ZTcyZWNmNjk0NWZmZjhkMzAxMDVkMmE2ZjdkMGQ3MDgzODlhNDA5ZjJlNjE5OTdjM2ZlMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MzJkMTY2Mzg3Y2IzMjMyNmU4NTg2NDQ1ZjFkMjRhODRiMWUyZDRiOTZjNWU3NjI4MDcwYTAyNzY5ZjM0YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZjhlOTVhYWZlNTMxNWQ1YjU2YWI5OWQ5ZTUzZmI4YTI5NWZiNzgwNmM5OWZmZjdkZmI0ZDZkN2JiMWI0ZDQifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/agent-client.ts#L200-L240",
+          "version": "repo-lines-v1:sha256:97041345a7a6f8325317591d34ab7c501b0b4e921466a8cf0d520f8141a81da5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNDhiZTkwMTZhY2JkNTFkNTY5NzJhODRjZGVlZDgxZmViNTk2NGUxNzM5YWM4NTBiN2RkMzBhZjExYTRhOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ZTQxYmQxOWZmYTIwMTVkYjE3ZGZhN2ZhNTRmY2M2M2IzY2E2OWNlZDVhN2QwMTRlY2Q2Y2QzNDM5OGJjYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZmE3MGE1M2IyNmJhNGFkNTgzOGQyZTFlMzRiYTIxOGUxOTFhNTdlN2E5Y2UzOWY4Mjg1ZjlmOWM0NDE3NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZmE3MGE1M2IyNmJhNGFkNTgzOGQyZTFlMzRiYTIxOGUxOTFhNTdlN2E5Y2UzOWY4Mjg1ZjlmOWM0NDE3NjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_942d8cc8f30b4bb397e2ef90f3c3b994",
+      "statement": "The MCP HTTP transport binds only to a loopback hostname, serves only the /mcp path as stateless POST JSON-RPC, and accepts an Origin header only from the configured allowlist or, when none is configured, from loopback origins.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/http.ts#L200-L225",
+          "version": "repo-lines-v1:sha256:bfdc72aad55c43d83f5799d957159e7f14b33416f20220c012025ba29d807d35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ODdkNGVmMDA2YWM2OWU4ZGU1MmM5ZmIxM2Q1Mjc0ZjdiNjZlOWI0ZTYyZTI5ZTc4YWZiOGNhYmI0MjAzYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYjg4MTFjM2Q3ZDI1ZWI3MDhlMTQ4NTg3ZmQyODFiM2EzNjFmNTcwNjZhNDMwMGFjNDFhMDUyOTFhYjlkMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1Zjc0NWI4OTQyYmY2MzkyZGZmODczYzE2NjdmOGI1N2M3NjU4ZDMzMzNlODgzNjRhZmRhYzc1MzYzZWE1OGQifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/http.ts#L290-L310",
+          "version": "repo-lines-v1:sha256:38eb46ca5a3a4fe2a02a1dcd33d6922ca6c8a0580744cc5a7a08614618b56266:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0MzBhMTRiNTU1ZDY2ZDY1MmYyZTgyMmRkYTFiNDkzNzRmZGYwNjJhOTA1NGU5YzgxMGUzYjM0MDBiN2RlMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZGYxZjg1Mzg2MzFiZjIwODk1YjZlMTNlNzQ1M2FjNjA5NWI3NDc5Zjg1NGUwMzhiMzg2ZWEwYWM5NGZjNmUifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/http.ts#L95-L115",
+          "version": "repo-lines-v1:sha256:104b323f35c7e0908cb744cea893b2a24ee03f1b6a698280c0b5bd2b68379103:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MmU1Yjg2MTIwZDc2YmJmNjU4ZTQ4NDQ5MjY4OThmNjIyYzBiOWVlZjM0NThiNTliOTAwOGM5ZWFlYzExZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YjM3ZWVkNjIyMzIyYzgwYjkwYmJmMmMxOTIyYTVlMzM4MDQxYzc5NmJlNzUwYjI0NmFiZTU0YzM2ODIwMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2YTYyMjQxZDNmZGVjMjhjNWRhYWUyZTA1N2FmNjMzMTNhOTFhYWM2M2I0NjlmOWMzZGYxNDZkYWJhMzJlYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNmYzNTYzYWY3MDhhMDg2ODkyYjgyMzFkZDA3ZGY3YzRhZjY0MjAyNmVmMWJmZGY1NjcxZDkzNjllZWI5NzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_115921d4a01b4cb49ec9bbffdcfb594b",
+      "statement": "MCP tool results for tools that can carry staff- or agent-written free text are prefixed in the text content with a fixed data notice, while structuredContent stays the exact contract-parsed result.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/manifest.ts#L225-L240",
+          "version": "repo-lines-v1:sha256:44b70d00414243a67b13bb497a376d9f9712b82052643781c657d42984c4d6d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljOTJiMDIyNGU1NzkyYWE4YzNiMGVhMWNjYzA0YTdiYzE4ZDdlMmMwNTNjZDRjNzQwZjhiMTAzYTYyM2ZkMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxZTg0ZTQ0NTY3MDIzNmIyYThkZjUzMTA4MGRmZmQyN2FmYzQxMmMwNzkyODZlMWU1NWQzNjAyZDQ4ZTk1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2ZDI2Yzg3ZTQ0YzgxZDM5MGViMWE1ZmRmZmZjZTU4ZTc3MGZmNGFjYjRiNzVlMmRmN2M3ZGFkMzZhYmRlOWYifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.ts#L420-L440",
+          "version": "repo-lines-v1:sha256:dcab2e1be3c0c048fa4777bf882e95ebabc632056c43a3151da955fd6111ca91:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxYmUwOTQyOGI3OWI1MDY2YzEzYTFhNDgzZmY4ZTUwMTY5M2Q5YjlmMjlmY2ExNjQ2MjJlYzJjZmQ0ZDBkMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZWQ3MzIyNzAzMDBhYjBjZDFhNzk3ZTgwMWU2YjI4YzczZmI3Zjc5NzIyYmU4MmRlMDAwYTllZmY4NTFjNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjOTNmYzRmNGNjMzY0YThlOTZjMzkzNWVkNmFiNjQ3MWE4N2MzODIzZWE2NmM0NDdmZTBhZGQ1NGMzOTEyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlZTlkYzBlODk3M2Q1NDc5OTA4NTI5OGI4ZDc3YWJlYTIwZjI2ZDI1MWY4MGE4MTBkMDZjZDhlZDk3ZGI4ZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a038582bc035453382378551255b32bb",
+      "statement": "MCP mutation calls derive their Idempotency-Key from a SHA-256 digest of the capability ID and canonical input, so a retried identical tool call replays the stored result instead of creating a second draft or prepared activation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/agent-client.ts#L110-L150",
+          "version": "repo-lines-v1:sha256:11394b7d5b1c760b0410d83a9c4cd289e822462d13273bcb80d0f6806b829234:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MTNjZTlhY2ZlMGM0MDFmZWM1NDdiOTdlYTMyNWNiMzBmZDgzYjAwNjZiYjU2ZmIyMGYwNjMwMTZlN2U3ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YTNjYjc5MWExMmE4MzA3NjBlYTNlYmRkMzg1YTUxNWQ4MTRhMGZjYTRiOGRjNWU1YzA4MTgzMzExN2Q3NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzOTM0Y2I3MGM0ZmY5NjE1Y2U3MmE5ZjAyZjY3NWMzYjJkZTUzYmI3ZjA5YmVlNTA5MTA0MTRlY2IzZWJkZWEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

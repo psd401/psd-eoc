@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7839980c02d51ba4d64a8b02011f7977ed9906d99f86e21236638496282d1252",
+  "claims": [
+    {
+      "id": "claim_0447a33ea426454dace2e672f7ee2381",
+      "statement": "The PsdEoc CDK stack is deployed only by a human's direct local `cdk deploy`: the infra `deploy` script sets PSD_EOC_ENFORCE_DEPLOYMENT_TARGET and no workflow, build, push, migrate or promote command deploys CDK, CloudFormation, App Runner or a container image.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://infra/package.json",
+          "version": "repo-file-v1:sha256:cb8740e6792288b584db90e93325f4b3e60290a512a4695df7c03f3855fdfecf"
+        }
+      ]
+    },
+    {
+      "id": "claim_6617a14df473439bbbcd4a02766ed5aa",
+      "statement": "Terraform applies run only from the CI apply job, which declares the GitHub `production` environment; the apply OIDC role's trust condition admits only the token subject for that environment, so pull requests and other branches cannot apply, and the only local apply is the one-time state-bootstrap run by the product owner.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/roles.tf",
+          "version": "repo-file-v1:sha256:750b4dd3156f4b5264ea78295e2fbf1793b3a7cf1cde7c5dcded50bfeb5bbe09"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl",
+          "version": "repo-file-v1:sha256:0a364e430f12a9adb181bd7f7c511347c7a130540f412fd5a6255327bed34cc2"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d44219855e64908ac977cec3862d733",
+      "statement": "The Terraform workflow plans infra/terraform/stateful only on main, gives pull requests no AWS credentials, encrypts the saved plan, and applies that saved plan only after the production approval, so the reviewed plan is the applied plan.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+        }
+      ]
+    },
+    {
+      "id": "claim_1681e864a8fd45bea99b9b005806b55a",
+      "statement": "Partner user pool access is enabled only when all three PartnerUserPool* parameters (pool id, app-client id, client-secret ARN) are supplied; a partial set fails the PartnerUserPoolSelectionIsComplete rule, and supplying them without ProvisionApplication=true fails PartnerUserPoolRequiresLiveApplication.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L611-L680",
+          "version": "repo-lines-v1:sha256:7a1172a0036e0ae0b6adeb9b2e8bdd35096832ae0a2f1f38f1a4efee7cac9c77:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OTM2YTRlMDI4ZjcwZjU2MTU1ZWUxMDNlNGIyMDc3ZTVhYjJjNmFkYWI3YmUwNWFjZDI4MzAyOTc2ZTU4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMGYxNWFlMDVlYTRkM2FkZGMxMzU2YTc5MjUzNGM3ZTA5NTYzZjc5ODBhMTE4ZDAwNjlkZTY0OGRiOTM2MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMzRkNDEyZGEyMGM0ODRjMmIzOTk4ZTY4NmVhZjg5ZjA0NmQ3NTQ5OTYwOTdmNGMwMjBkN2QyOWJkNGIxZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZTAyZTNiYzdiYThiYTExNzc0Njc5ZTRkM2JhMjdiNzYyODA1NDIwZTZlYzRjMTJlYjViMGQ4ZWFjMmNhMzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1bee30f5049430794dbf172cb62d065",
+      "statement": "The stateful Terraform root's only handoff output is stack_parameters, keyed by the stack's PartnerUserPool* parameter names, and the stateful partner pool allows EMAIL_OTP and WEB_AUTHN as sign-in methods, with PASSWORD listed only because CreateUserPool requires it.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/stateful/main.tf#L200-L220",
+          "version": "repo-lines-v1:sha256:d5fb15e27b46460364dcf92860508415529c9f42e96f7de161b5cbae709ac99d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YjQ3N2RjYzE3ZTU2NGJiZmE0NGE2NGFiN2NhYmFiN2UwMDVlYTIyYTBmYmU2OTZiNWEyNmUwNzIyZjYyMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0OWEzOTQ4N2M5ZWMxYTdiNjRlMmVkNjhiN2FhYmQ3YjAyNmQ0ZDc2NGM1NTUzZTQwZTQ5YTFjMmJjMzRhOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMDg4MzA5ZWQ5MWFhZjQ3NjdiMGM1MGM5Yjc4NWE1ZTM4YjVhZmYxODk1NjYwNjlmYWUxOGEyMjZiMGY5YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNjg4OTM3MDM5ZDFlZjYyNzUyM2Q5MmQ4Nzk4NTAwMmFiNTMwZGU4ODYwYThhMzJlOTU4NWI1NWE0NzUyNjEifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/stateful/tests/partner_user_pool.tftest.hcl#L35-L45",
+          "version": "repo-lines-v1:sha256:b9d1f0e8c6538c1b18037f3384534671c76d0444cadbeaf3340f446127abd43f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYTZkMjQ1MGYyNzE2YjExODMyMGYyMjgwNGU0OWJiZWM5NjQwZjI2YTZlNmEzNmYzNWRkNmUwYTk1MTkwZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTgwZTNjNDA2YTkyZmM2NmFkNjk0NjRhNmFhNDRkYjRjNWEzMTk3OGU2NzljZjBkYzIyOWQ0NTJhMmRmNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MTkyNDJmYTlmMTY3N2MyNGRlYjAwZGQ0M2I3NDZiMTk3NWYxODVhZDJkOGFhYWY0YzE0NmVhODcwMjAxZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4882859df7c43acadca698fe174a459",
+      "statement": "The stateful root writes the partner app-client secret into a Secrets Manager version and therefore into Terraform state, a deliberate departure from the migration plan's no-secret-version rule, so the state bucket must be treated as secret-bearing.",
+      "evidence": [
+        {
+          "resource": "repo://docs/terraform-migration-plan.md",
+          "version": "repo-file-v1:sha256:6dd78b0276a58f562dfb04ddf8d9e8fb53b7ba813e586ea33856ba642e54ea5f"
+        },
+        {
+          "resource": "repo://infra/terraform/stateful/main.tf",
+          "version": "repo-file-v1:sha256:8851a4551d1f8cf3cd25fd4e2c22e0e0f81237d6a85426c94be37d6e0971ec4a"
+        }
+      ]
+    },
+    {
+      "id": "claim_9072606ce1e64e7e97a75c6ba799e25b",
+      "statement": "The partner pool sends email through the district SES identity in ses_region and its creation is refused by a precondition unless that identity is verified for sending, so the root cannot create a pool that cannot send one-time codes.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/stateful/main.tf#L250-L260",
+          "version": "repo-lines-v1:sha256:e6880aed11dbc63d7127225b4d53d78536237a1a1a2e631ca8e81fa6a54d38ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjQ4Zjc3ZmQ1YTljNjNiM2NkZDBhZjQ5ZGFhMTI5OTIyMGI3NTQxZTg4Y2ExN2VmZTFhNmExMTRiOWZmMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwZmI0MjU2N2UxZDExZDQ5NjFkOWNmZDczNmFmODJjMzgxYzBiODQ4NDgwMzdhOTk2NTg4NDFiMjU3YzZlNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxODdhYzdhYjhmOTc0OTQ2MGViMDQ0OWE1NWQ4NDlkZmVjMjU0MzE2MjNiOTkzZjI1Y2FiZGY3NmY2ZDQ0ZTcifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/stateful/tests/partner_user_pool.tftest.hcl",
+          "version": "repo-file-v1:sha256:24f564b3fe6349530e4fd18830db2ea5b6f0b79eea0fca83b07312308c964ad3"
+        }
+      ]
+    },
+    {
+      "id": "claim_acf0249dcc1f4011b877a6af61d5e820",
+      "statement": "The stateful root forgets the Cognito email service-linked role with a removed block using destroy = false, so Terraform never deletes the account-wide role that every SES-backed user pool depends on.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/stateful/main.tf#L161-L175",
+          "version": "repo-lines-v1:sha256:0f73cd6c6f96dacacff0f5db7e997bb523db71fb5911da9c2098c97ea120c926:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYzQ4NThlMjJjYzJjOTY3YjQyMTUwZmE1NTA1NjJhMmM4MzljMmNlYmNhYWI5MWNhYmRmNmY0ZGEwMjAwMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYzQ2ZmRkNTZmNTQ3NGM4Y2MzMWU4YjI2ZDk0Y2ViMDQ5NmJkYTAyYWNkOTU5YTBkYWI0NWIxMDQ3YTllYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliOTY0N2FiYTIwYTM5OGZlYWYyMzJlOTg4OTdkZGY0N2ZjMGVkZWQzZDM4ODRiYzMzMzc2ZDUwNWQ3YzFiZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxOGJkNGEwMGNmMWUzM2Y0YTFlYjdlZjYxMWQ4YTY2MDg3MTJjNTVjYmNiNjE2MTNjOWEwNmFkNDAxODE3YjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2330120ea3c49a2b18c3fe6f81eaaeb",
+      "statement": "Partner account mail names its own SES configuration set psd-eoc-production-partner and never the shared psd-eoc-transactional set; the stack creates a partner configuration set whose owner-alert destination (BOUNCE, COMPLAINT, REJECT) publishes to a partner events topic and a second destination publishes send, delivery, bounce, complaint and reject events to the signed EmailEventsTopic.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/config.ts#L13-L13",
+          "version": "repo-lines-v1:sha256:dfc2c68dc2bb8406eabc0df33ac89ed960ff220e3e6afa8da0e46e16465ce3a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjMmM2OGRjMmJiODQwNmVhYmMwZGYzM2FjODllZDk2MGZmMjIwZTNlNmFmYThkYTBlNDZlMTY0NjVjZTNhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjMmM2OGRjMmJiODQwNmVhYmMwZGYzM2FjODllZDk2MGZmMjIwZTNlNmFmYThkYTBlNDZlMTY0NjVjZTNhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJkYzZiZDRjZjMyM2Y5YTRmNjZmNzYyNWI2MzA1OTVlMDg2MGRlMTNhZTE3MzBiMzk4NWMwMDk3ZjMyNWRlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU5NGIxOTdkNzQ1MWEyZjQyMjIwMTJkYWZkMTFiZGQxNDQxY2I0MDZhYzRiZWM3OTE4YTVmYTI3NzMxOGZkOCJ9"
+        },
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1835-L1880",
+          "version": "repo-lines-v1:sha256:0948cb5ba6550f7a23472c32962787eb5b6cd40620c94ca040edae5af10a7fe4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzUwNmE0NmVjNWQwMzRkOTdjZDU3YjZhYzE2YzcyNTIyNWQ2NTFhNDAxMDUyOGMyNjI1ZDZjMzJkNmI3NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YTYwNGI0N2E5MGQzYzBjYWIwYTFlZGFjMzY2YmQ5ZGNjNTkzZTgwNDI5MTAwYmJiODQ3NWFlOGU1ZWVjZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYWNmNGNjMzQ3MzI0ZThmMjEyZDFiMjkyNWM3NmY1OTFiNzBlMjc0YWRmNjg0MjY1ODYxNjQyNTIyNWM4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d84088812cc41b4b0f5769ce14e4bdf",
+      "statement": "The partner owner-alert events are routed by monitoring to the alarm-mailer on a mail-only route, so they reach the operations mailbox as email and are never sent as text messages.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/monitoring.ts#L2026-L2040",
+          "version": "repo-lines-v1:sha256:255768c1c862d76a654fe19649ace2ab6a09533b6386a3c61772780a49684800:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkY2VkMmQ3OGQ4M2Y5MzM2ZTAwNzc0MWQzNDg3NDlmMThhZWIxZGFjNmNjMTQwMDMzOGM5YTgzYzY5ZWI1MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZWE2YmRhNWU1Mzc0MmRkZmU4NWMwOWRhZTBmYTgzNjhlMTFjYmRmZDlmMzE2ZjIyYjZiN2QwMWM0Zjc2NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMGQxMTQwNmY2ZWQyNTQ5ODIyMDczMjY2MjFjYTM4NGI2MzYyMGFkZmQzZmI4NzEzOWQxZjc1YmQ3MzNjZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlOGUwYzBlODEzYWY5ZDk4ZjY4Mzg2MDg5NjZiNTA4NTNiNzI0ZTYyNjEwYWZiNGZlMzZhM2JiZWY0MDJkZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6a558165684444f8b3bb420bb0041b7",
+      "statement": "Live monitoring is configured through configureInfrastructureMonitoring, which the stack calls; configureMonitoring, which adds the canary and metrics collector, is defined but not called by the stack, so its canary and collector are not deployed live.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/monitoring.ts#L2037-L2100",
+          "version": "repo-lines-v1:sha256:eb466f4df2419805e8f40d70a035ea38877b6a2da9cf886b9dab01f7fd958f8b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTE3OWE3Y2I2NWRhMTg5ZDhlNzQ2NDRlNWU2OGVkOTkwMmU3MDY5ZWJiODI5OTllMTQ2Y2Q4OWQzZTJiZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NGMzOWNjMjg4OTNhMzZjZTFhNTI0ODgwZjA2ZmI3M2VkZGJmMzRmNjIzZTIwYTUzYjJhNjdjYmNhMzI4YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NjAwZDY1ODAwMjRkMDhhMzg1ZjQxYTcwYjhkMmQ3MWFhOWQyZjdkOGQwYTlkMGI1OTM1ZGUyZDU5NmNlZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNjRlNDhkNTRhYjhjODg1NWY0MDJmM2ViMjg2M2IwZDNjZTE1MmZlNDc2YmRjNTYwZjlhMTk2MmM5M2VjNzAifQ"
+        },
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L4168-L4168",
+          "version": "repo-lines-v1:sha256:a656fa1725895203f1e6a92eae860136f93afd9d2d044cdae08a559e91a6a8bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY1NmZhMTcyNTg5NTIwM2YxZTZhOTJlYWU4NjAxMzZmOTNhZmQ5ZDJkMDQ0Y2RhZTA4YTU1OWU5MWE2YThiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY1NmZhMTcyNTg5NTIwM2YxZTZhOTJlYWU4NjAxMzZmOTNhZmQ5ZDJkMDQ0Y2RhZTA4YTU1OWU5MWE2YThiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQzNDk0ODk3Mzc1YzVmNjA5ZTJhZTM0ZDVlNjBkMTI5YmQzODRiYmMxZTNhNTExYzFmOWQxNmIxZTE2MDNiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjVmOWMzZjBhMDZjMzdiOTk2YTE0MzAxNzFiNzI3MmY5YmE1NDZiNzVmOGY2M2Q5YTQ4NWI1N2FmM2JmZTJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1243892669a9448f92024532b27fc2a1",
+      "statement": "Tenant identity stays out of source: readTenantContext merges the committed infra/cdk.json with the git-ignored cdk.local.json, which carries the account and tenant values.",
+      "evidence": [
+        {
+          "resource": "repo://infra/cdk.local.example.json",
+          "version": "repo-file-v1:sha256:86aab62d4812a135133e664323c480bc067e911817dd5f49b9ed1cc185254609"
+        },
+        {
+          "resource": "repo://infra/src/tenant-context.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:2561ce5c75455c462c7fcd178170384a27c05946a7ed3ffe26d259f658754b16:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOGU2NTQwYmIwMWJjODEwYTg4NmU2YzQ3MDI4MTllZjNkZmY2NGJhZTM2ZDc3MWRjN2YwNjFkMThkOGJiZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYmM4NTA5NWNiZTI3MTY0ZGU2YmUwMTA1ZTAwMWViNzQ1NzY2NTc4ODBmMDRkYzU4MWQ2MjA1YWZmYjRjM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMDJhNDJlMTRjNGQ3NzI1MGZlNWNlYWJmY2Y1Y2UxNGQ1OGFlZWE5OWMxMDc2MzFiNDk4ZDZmZWExODY4MzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2c774a225a24cb78f2a0377491c72eb",
+      "statement": "The repository hosts no failure-drill stack, deployment workflow or fault-injection runtime; the drill terms in infrastructure code refer to synthetic TEST drill-template events and canaries, not failure exercises.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://infra/src/monitoring.ts#L1068-L1068",
+          "version": "repo-lines-v1:sha256:22ba21269db99b8b3c603d32e2585d0b3fe22f21994e9a84980109e6b4fd9774:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJiYTIxMjY5ZGI5OWI4YjNjNjAzZDMyZTI1ODVkMGIzZmUyMmYyMTk5NGU5YTg0OTgwMTA5ZTZiNGZkOTc3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJiYTIxMjY5ZGI5OWI4YjNjNjAzZDMyZTI1ODVkMGIzZmUyMmYyMTk5NGU5YTg0OTgwMTA5ZTZiNGZkOTc3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZiN2NkZGQwYTczMmQ1Yzk2YWM0YzQwNmY0NmE5MzMzNTIzZWYyYjcwOTk2ZmZhY2E0MjkyZTljNzgwN2I2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRmYmE5ZmZiZGQyOWJlNTBhZmZjZDZjYzk4NjEzMjg5YWM4OGIzMjQ3Mzc0MDM0M2MzYzI5NjlmZDQ0ZmU2MyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

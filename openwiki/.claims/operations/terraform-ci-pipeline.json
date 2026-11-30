@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3acc36fd78165b55974a36aed18c4a439d9b6d6dbd777c4ba59d76fe37d1011e",
+  "claims": [
+    {
+      "id": "claim_cd4c9276816e49158f5295d7c3eef403",
+      "statement": "Terraform applies only from CI: a GitHub production-environment approval gates the apply, which runs through an OIDC role pinned to that environment; nobody applies Terraform locally, and the one exception is the product owner's one-time apply of infra/terraform/state-bootstrap. Agents prepare plans and commands but never run apply, deploy, or import against a real account.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L118-L140",
+          "version": "repo-lines-v1:sha256:ae2dcc0edb4de65bdac7e0792c56bb03f7d503d73dd93439d9cb36e5758dcd07:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyODk2MDkyYmE5ZGRkZWVmNDRiMzZhYWNmNDY1ZGFiNjUxZjg0M2NhYzBmNjA5YjU0N2QxMDU2ZmFmODFjOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyOTI4ZjczMjg5NTIwMjU0MDg4MDE0ODljNGJiOTBhODA4NjEzOGEyZmYwNjcwNjIzYmFmNzk5NjZhNWRhYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNmVkZTI1ZjE4MTQ3MGJjMWU0Yzg1YTIxNTNiN2FkOTI4ZGI5YjEwNjA2ZDQ2NDg0M2RmYzY2ZTI1OWZhMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NWRhYmQ2YWQ4ZGRmNWRhNmRlODU0NDQ2NGNhMzAzMzRhMDNhNzhmYjVhMmExZjEyZDNmMjRmZmY3ZjExMGEifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa4f56dd4dcc4396b800b24028ffd2d8",
+      "statement": "The state-bootstrap root uses a local Terraform backend on purpose, because it creates the bucket every other AWS root uses for state; its state file is meant to stay outside the repository and holds no secret.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/versions.tf#L1-L18",
+          "version": "repo-lines-v1:sha256:b0b41ed2b2eafc7a1a1fb0b5bf2e82bccfd49929a683bbbe7a8e7d73cc9f635c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNjE2MWZiZmU1YjM2ZTA4MGFhOThlMGI4MDQzNGIyZjUzNDczN2EzMzEyYmVhYWNkYjkxMjU5OGYxZDUwZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c23e90daeaa482bba17cefbaf042a54",
+      "statement": "The plan role trusts only the GitHub OIDC subject ending in ref:refs/heads/main with audience sts.amazonaws.com, so pull requests cannot assume it; the test plan_role_trusts_main_only pins this.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/roles.tf#L22-L56",
+          "version": "repo-lines-v1:sha256:b630fb997384e02ebbb64019e4ef40501de76040ebf8e2a7cda0607af416f6a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMTlkNmM4NjdjZTFmOGZiNWYwMTdiYmZiYTRiZjNjOGQ4MDY4ZDQ0NzlmZDRjNDdkNGUyODRlZTkyNzMwYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3Y2Y4YWYzZTZlYWI1ZGQzZmRiYTBjNmU3NGNiOGU5OTcwMGRhNjZkMzE5MzdjMmY3YTEzMDgzZmQzOGRkN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ZGUzYmZmOWMyZTQ1ZmQ3MTNhZmMwYmRhOTg0YTJkZmM5MzIyYWI4NDZkZGJkMzM5MmM2NWNlNWI3MjE1NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzYzRlNTBkYThjOGY2MzUyZmFiZWM5NTZhODg5MmI2YTAxNzgyOTRhMmE2Y2U2MDc4OWU0NjI3YzBlNDg1MGUifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl#L53-L64",
+          "version": "repo-lines-v1:sha256:ff01a4921a8b73e7d8954dab55341f95a169458a85cd15a0af1ca726966befc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NjljMDMzYTkyOGYyNWNmOWQ1MzJiN2FmYTBmMzBhNzg2YThlNzRkOWI0MjQwZGY4NzYwZjY0NzM3M2U1ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NjljMDMzYTkyOGYyNWNmOWQ1MzJiN2FmYTBmMzBhNzg2YThlNzRkOWI0MjQwZGY4NzYwZjY0NzM3M2U1ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ODc0OThjNWYxOTFkNTc1ZTliNDdhNzhmODQ4ZjFlNjQ4M2I2NWNhNGZkYjY0NDVmZmQ5NWRmZTI1MmI3ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkYzI4ZTg3NDVlMmRiMWYxOTRjYWE5ZWVjM2MwZGM5YTYwNWI2MGM4NWQ3YzZhZDNlMDM3MDYxMDkzYTk4ZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9aa9167d4f954911ad10506060a82364",
+      "statement": "The apply role trusts only the GitHub OIDC subject ending in environment:production, so only jobs in the production environment (which requires reviewer approval) can assume it; the test apply_role_trusts_only_the_production_environment pins this.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/roles.tf#L58-L80",
+          "version": "repo-lines-v1:sha256:d175033091ba1d2141459bef3ce145402a231fa89ac0e96a87511bfb5c481b73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ODE3NTFlYzY2MDVlNTBmYzk1ZjE1ZjY1NDFiOGY0Yjc4NWMyOWNlMDUxMGJlMGFmMmE3ZjE1YzcwNGQ2NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxYWEwMDkzMjZlYjA1MzY0ZGM5YzhjMGM4Nzg2M2IzMmM0MjljMjcwNzZkZWUzMTllMTBiOTNmOTAxNzUyNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2ZTQ5Mzg2NzkxOGUxMGY5ZjU5YWQ3NDMwMzc3MDk4ZWQyMTgxYmE2ODJlYWE4OGQxNjNkNjUwOTdmMDg5M2QifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl#L35-L51",
+          "version": "repo-lines-v1:sha256:3c665f9ee4ba97065fd6fb21748f72d0cd914852284defd5b15fb04848f10361:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MDM3ZDllMzc5MDUwNzVlMWEwZTBkNjliYjAwM2U4NzZjYzU0MjkyYTFlOTE1ZTYzYWI4MDA2MjA4Njg3MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmZjA5NTc2Zjg3YWQ0YzI0NjVjNjhlMjc0MzczODRiOWNkOGU5Y2U5NmQ2ZjE4Y2NmNGZlNDA2NmJjOGFmYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cb35cbf36534841bfa4e373d024f397",
+      "statement": "The github_subject_prefix variable must be in GitHub's immutable form repo:<owner>@<id>/<repo>@<id>, so a recycled repository or owner name cannot match the trust subject.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/variables.tf#L40-L58",
+          "version": "repo-lines-v1:sha256:271e8a2df77553a333f5bd0d6b7b228213e0381ef4a3b42c398eebae2efcf689:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViY2U2MzJjYjNhNGY2N2U2ZTczNzZiYTZiNTE4MzBlMzRhOWYwY2M3YWQ3NWMyN2EzYzU3N2FlYTNlMGFiNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YTE3MzA3MDFiYjBmNmVkMWJmNzM4NDcxM2EwNTY1MTM5MmIyYTJjYjk1NTM3YmU1N2M5NGVmOGFmYmUzZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YjE4YmQ3ZjE1NGM1YjkyYmE4MDRhNGRhZDE4ZWY0YTZhODQ2ZTc1OTZlMGViYTZjMTUzYTNhYjBiZWJhMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MDE3OGY1ODhmMjI3ZDM3YzNjNDFmNGY3ODFmOWMzNDMyNjdmYTBmMTgzYzFhODUwMjE3ZGFhNzFiYWJhNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39c993c715394092aeec46d9989822d7",
+      "statement": "Both CI roles carry the permissions boundary psd-eoc-<env>-terraform-boundary and a maximum session duration of 3600 seconds; the test both_roles_carry_the_boundary_and_short_sessions pins this.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/roles.tf#L84-L100",
+          "version": "repo-lines-v1:sha256:10e5935cb7c1f9471a20ed93f87e012c44570075652b3d55d2cac4fa34731b8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZjNhMzNmZDNkNWFjNjRkOTNhODgyMmM3ZjYzNWQ3NWE4MmFmYzRkYzYxYjgwYTU0NThjZGNiOTQzYzlhYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZWRmOGMwODI0ZWRjNWE4OWVkNDQ0ZTE5NjllNjc0NTI4ZWY3MmUzMzQ2YmUzMzljZGJkODk1YmVlNzc4YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2ZTQ5Mzg2NzkxOGUxMGY5ZjU5YWQ3NDMwMzc3MDk4ZWQyMTgxYmE2ODJlYWE4OGQxNjNkNjUwOTdmMDg5M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZDNjZTIyYjI5Yjc3MWI1NzQzNjg5YzUzYTFkMDJlYjU4ZDY5YzJlYTJhOWM4ZWY0MTZmZGVmYjM1YzUwZjcifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl#L86-L100",
+          "version": "repo-lines-v1:sha256:2cb8780f0793a78940d799f4334c641226b8e8ed51b43a866c8264df1c4be17f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZWFmOTA1ZTA5YTgzNTM0ZTAwZDQ3NjE4NGQ1YThjYTkyNjg1ODhlNTM5ZTgyNDFjMWEzMWIxOWJlYmYxZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNzQzYmU1MjQ3Yzk2MWI2MjQxZjNmMWU4Yzg3M2RmMWY5YmNiZDRmZjBhNDcyZmZiYTIyODYzNDk3NjAxYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MmZlMmM5YTI1NTk1ZDZiZjg5MWZkNzE1MDEwYWI4MWMwNmZlNjk4OWE0NjY5Yjc1NmI2MTU0YzcxY2E2NTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1766292720b04c0cb1a3d86363b06796",
+      "statement": "The plan role has only the read policy (aws_iam_policy.read); only the apply role also gets the write policy (aws_iam_policy.apply). The read policy allows reads such as s3:GetObject and ListBucket on the state, kms:Decrypt on the state key by alias, Cognito describe and list actions, SES and SNS reads, and secretsmanager:GetSecretValue on the partner client secret path; the test plan_role_only_reads checks that only read actions are granted.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/permissions.tf#L1-L20",
+          "version": "repo-lines-v1:sha256:56ea4b06d98bc82d1c511d8e1039c21955f13e8b232cc03203c1e4ea4dd647cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZTZhYzJiNmZlNGU5OGNmMjcwMzJlMDY1YzkyOTk1ODM3NTc3YTA1ZGYxMmZlZDUxNTI0MjIwZDY5MmRlYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiZjc4MmIxYWQ5NjI2OTM3NGE4NjYzMGFlMmUwYTMyYjJhMmM1MzRjMjIzZGQyOTJjYjM1ZjViMzdiNGYzMDUifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/permissions.tf#L22-L86",
+          "version": "repo-lines-v1:sha256:d2967e12fd7f8c934c13d58eb703768d3d501534e0e4e08ffb0f4c95d25acba8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZWQ0NmMwZWZhZmQ5MThjNWNkZmU1MTNmZjFlMzA5ODZlOWUxMGQ4N2Y1OTg4OTIwMTg5YzU1NDNiY2IwNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZTFmOTFlNmE3YWMzNjdiMTY2YjMzOTE4YTAzMmUxMTUwMWY1Y2JmNzhlZWZlZjdjODg3OWVmNWQ4ZDczZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjODVkMzM2Mzk5MGMwODE1N2VhZDk4MDNkNjZmZDQxYWU5YzQwNWQyZDk2MDU2ZjA1OTY3NDBkMzQ2MThmMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjNDgxMDBiNDZkMTg3ZTQ1MTAxZTA3YjIyNzI3N2NmODJhYzRiNzcyOGQzMDY4OTYzOTk1MDBkZTc5MTUxOTgifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/roles.tf#L102-L117",
+          "version": "repo-lines-v1:sha256:e523bba9e60cd84b9e4b4aef6e69c989de8d42326f40770940e537637914d748:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2YTdiOWRjOTI5ZmI0ODBiNWVlNGU4OTFiZGFiNzViMWZlZTY5Yjg2NWMyY2MzYzA4ZTI3YzkzMTBmODc5Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl#L102-L125",
+          "version": "repo-lines-v1:sha256:f17c8b1b9f25ea4629e58e73fa03caf7ec2d5717dee6e9450f9066104cee02ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNWFmZjNhMmIzMGUxZWU0Yzg2MDIyNTU0NWRiNDVhYTI5NmRlZWViYjVmMDdjNDdkMWIwOWRmMmY3Y2NkODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NTc4ODQ2YTM2NmY5ZmJkMzE1NGVmMGFkYzBlMDNjYzg4ODA3NTEzZGI3MGMxYmYyYzE5ZDQ0ZDFhNzVkOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkZGFjNTBiZjRkZjNiNTVkNTA1NGNmMTYxZWVkNzZiODE1ZDdkMDQyZWY4NDRkYjJiNDY3Y2ZjNmY4MDBkMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f81e58035004d75b9f54aea314dba12",
+      "statement": "The apply policy's only IAM creation is Cognito's email service-linked role, conditioned on iam:AWSServiceName equal to email.cognito-idp.amazonaws.com; the apply policy has no iam:TagRole grant, and the 2026-10-24 production run failed for that reason.",
+      "evidence": [
+        {
+          "resource": "repo://docs/INTEGRATIONS.md#L235-L235",
+          "version": "repo-lines-v1:sha256:92b8429d0414ee472753d055137deaf04fd8e6887af9cd6dc7987f43c725dd3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiODQyOWQwNDE0ZWU0NzI3NTNkMDU1MTM3ZGVhZjA0ZmQ4ZTY4ODdhZjljZDZkYzc5ODdmNDNjNzI1ZGQzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiODQyOWQwNDE0ZWU0NzI3NTNkMDU1MTM3ZGVhZjA0ZmQ4ZTY4ODdhZjljZDZkYzc5ODdmNDNjNzI1ZGQzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNkZDk1YmE5OTE5MGExNTIwMjAyMjExZjAwMWQ5NzJjMGRmMTRhNmU0ZWQ0ZGM0OThlOWIwM2QwMjE4YTU4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFjMGNjNzMyYzkzZjZiNTU4OTZkOTE1YmQwYzBmNzgwNTU0MTg0MzIyZmEyMTU0MTVmYTYxYTZmYmMwZTE1ZCJ9"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/permissions.tf#L140-L160",
+          "version": "repo-lines-v1:sha256:b18fbb0865cab966fb62424d01c3af2aee8b6911194b98c7c07f2707035782da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjOGQ2NjNhMWQzZmI0NzIwNDhhMmY2NDc5OTAwNDMwZjFjNWQ2NTdhYWJhYzM3ODBlYzMzZjg0YWQyNmUyOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjNDgxMDBiNDZkMTg3ZTQ1MTAxZTA3YjIyNzI3N2NmODJhYzRiNzcyOGQzMDY4OTYzOTk1MDBkZTc5MTUxOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZTdkM2U5NjQ1OGY2ZWUyNWJmNDEyMjIzMWM4OWMwNGNhMTZhNmFiZTA5ZDhjYjNiZTVjNjhhOWYzNWYxOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54da911a8eb444cca469279b6a07a9bf",
+      "statement": "The permissions boundary is a ceiling that denies IAM user and access-key creation, audit and config stops, organization and account actions, role and policy creation or attachment, changes to the two CI roles and their policies, changes to the state alias, bucket and key policy, and requests outside aws_region and ses_region (IAM, STS and Support are exempt).",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/boundary.tf#L1-L107",
+          "version": "repo-lines-v1:sha256:2c26161e82b6c32ede9032e817d1c876b0ee822ace6b87b3c1ab20d814b037d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMDAwM2Y0NDBmN2JmYmRlZDRjMDgwNGVkYjY5OTc2YjFmNmZiNjlhNTAxMmI4MWFlMTg1NzAzZGZhYWU4OWU5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl#L127-L150",
+          "version": "repo-lines-v1:sha256:856191dc0e83217fc87b344cc88df0a88a675ebbc6bb277dc3534bcba4af7db0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NjljMDMzYTkyOGYyNWNmOWQ1MzJiN2FmYTBmMzBhNzg2YThlNzRkOWI0MjQwZGY4NzYwZjY0NzM3M2U1ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTJjZGMzNjk1YzlhODFiZjk1YjUzMzEyM2IyOGM4YWYwMjIwMGVkZDg2OWM4ZDJkYzM0MGU3MWJlMmIwYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ZjVlOWM1OTgyMzJmZjU0OWUxMzgxZDVkZDNjOTY0ZjAzYmIyNTlmODlmZGNjMzk3YjZlZTM5ZjkzYmNjNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3be0907564dc4c518742bf7f5b28be05",
+      "statement": "Only the apply role and the configured break-glass role ARNs may write the stateful state object or its .tflock file: the bucket policy denies PutObject, DeleteObject and DeleteObjectVersion on those keys for every other principal, and the plan role plans with -lock=false so it needs no write.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L88-L98",
+          "version": "repo-lines-v1:sha256:c6be781de4c3437081ef684c2ac67655f6928da57dd0a3f5a4480eea0025661e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhN2JlNDQzZjdkOWFmMzg0ODFhMjhhYWQ4OTRmOTdjY2NmZGMwOTZlMzA0ZDc3NGU5YzM5ZmIzZTFkMDQ1NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ODE5Y2YxNjdiOWRiMjFiMWY2YWU3ZTRmZDQ5NjgzMmM4Y2Y2NWUwNGI2ZjllYzA2YjI4ZDQyZTI2M2UxODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZTczNjIxMTdlMGRhNjdlZTQzYzc1NDQ1NTQ2NzNkNzI4NDMyNDA2YmQzYzY3OTEwNTEzZjNkMDZmNDhjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YTQxOGViYzdhODFmNDQ5YmEwN2Q0YzYxZTE4MDkzOGFjNTQ5MjliNGNlYzQ2OGEzODYxNGMyMjQ5N2M5NGMifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/state.tf#L120-L150",
+          "version": "repo-lines-v1:sha256:00d1368e46111ae2a84b3c30b0be2b6f92a3c9b158835af2fb64a7cb65d523d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NjE1OWQ2NzFjNzI5NGI2YjU5MDM2M2EyZjdmZGFkMDc0Y2Q1OTdiMjM0Yzc3NDIyNmQ4ZjEzNTg4ZjgyYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNzY1ZDlmNjM3NTczYTAwYTQxMjAzMTIwYzE1MzdiNjY5MzgwNDkzYjI0NTQyNmUxNzFmYjE5NjBlNDcxMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNDZkMjliMzNkMTEzMzFjZDQyMWNiZWY1OGMxZmEyOGJmMGJjY2JjN2M2ZTlkMzhlMTYyY2ZjNjk0ZTQ1ODEifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl#L152-L173",
+          "version": "repo-lines-v1:sha256:e70b562f06f109f2fa4fc780353e3ffeb6072b881c2816b379abf3971796c9b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljYjM2ZDRjMjAyZTZkMTc0YTdjNGYxNTE1YTdiOTdlMTcyMmJkOTFiMzlmYmI2MmFlYWJhZTIwOTQwYjI5ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd082416f02749069c14439c6401fb49",
+      "statement": "The state bucket psd-eoc-tfstate-<account> is versioned, encrypted with SSE-KMS through a rotating KMS key with prevent_destroy, public-access blocked, BucketOwnerEnforced, denies non-TLS access, and expires noncurrent versions after 365 days.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/state.tf#L1-L120",
+          "version": "repo-lines-v1:sha256:9348c5653c7e6cdaa60fe3ceb28449d5c08956b77e60e35f36e711db0492ce64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiMjEwNjc2N2YzODRkYmMxNWRhYTlhODA0OTY2ODMxMjFmYzk1NTRkZDFjYWQzYzkxNDlmMzhjZmU4MTM5NGMyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlOTYxNTlkNjcxYzcyOTRiNmI1OTAzNjNhMmY3ZmRhZDA3NGNkNTk3YjIzNGM3NzQyMjZkOGYxMzU4OGY4MmMzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NmY4ZjVhZDk1MDUwYjg3YTdmZWJjNjk3ZGVmOTc3MDIwNWYzY2FlN2QzNTZmNjk4YzQxNGEzMDkzOTFhMzkwIn0"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/state.tf#L150-L170",
+          "version": "repo-lines-v1:sha256:59a10e38df67183c56e91874fbf9ac8665195537863552d1074ad55cb6c4f421:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiNGY4YTRkOTFjMDBlMzVhNjIzNGYxMmUxMjM5MTY1MWUyNjU4Yjk5ZTBiZWY4NTY4MWY3MjY3ODNjNjlkYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl#L138-L152",
+          "version": "repo-lines-v1:sha256:cd232946eb1069c75bbd59ceaeb5e42def55b6d7cb09f34e7bf448e4da384b7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NzgwMDkwMThjN2RhYzU4OGU5YTA3ZGY1NWIxMjE3ZjBmY2YzMTFmYzRkYjUwNWU3OTcxMmJkMDdmZTQ4ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YjBiYmU4NDM5NjA1NzVjODVmY2QyNDE4NDJiYzU0MmE0Y2RlNTg1YTU5YmNjY2Y3MTc2M2Y2OWVmMDAyNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a41408e432314569a0f1fa0285ac642b",
+      "statement": "The terraform.yml workflow runs on push to main only for changes under infra/terraform/stateful, the workflow file, or .github/scripts/terraform-*.sh, and on workflow_dispatch; it has no pull_request trigger, so pull requests get no AWS credentials.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L21-L31",
+          "version": "repo-lines-v1:sha256:7327a6fd20f6aae51ab6913549684aec48d53bafa4b1bef6c695813f84a9c5ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjUyMWE2NDE0Yzk0ZTU4ZDg3NmMwYzdiOGMxNzg2MjAwODRkZWVlNjljNjQ4N2MzNGYxOWMwMWIwYzAxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMWQ3MGQ3MmJhZDIzMWQ0M2M1NzVhY2VmNjk0NjU4MGU0MzljODc5Nzk0ZWQyZWExZjRhNDAzNDAyNDUxNzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc354dce175e42f2836f7f2fe876364f",
+      "statement": "Terraform workflow runs use the concurrency group terraform-stateful with cancel-in-progress false, so runs queue and a saved plan is never applied after the state has moved on.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L34-L40",
+          "version": "repo-lines-v1:sha256:bd8a4dfc2517ec52d87a58bdcc508a6d7a9ea54afc761c359131e90239f8f68c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNiMzhjZWRmMjJhYjc1MmVjZmUzNWQzMmQwNDdlOGQ2NTA2MjZmNmMwZDUxYzI0ZjUyZGFhYzFjNDEyNGU0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b73ec3a4d14a49979e3fc854e3e412f2",
+      "statement": "The plan job runs only for refs/heads/main, assumes the plan role, runs terraform plan with -lock=false and -detailed-exitcode, treats exit code 2 as changes, and fails on other nonzero codes.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L46-L100",
+          "version": "repo-lines-v1:sha256:73cefec114541ae7e618489bd3eda0636fd64a3b7a650cd8a0eba536edb253d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3OWEwM2QzZWVhNTVhNGZjYjBjOTEzZDJmOGIyNTg3MmRhOGMyOWFkYjZiMzZlNDczNjFiYTg2NDc4YTg4OTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNDQ1YWZlZTA4MmM5NGFjZjZhMmU4ODNjZTEzOTJmMDNmMjVmZWI5ZDBkOTdjNjFjOGJkMjc5YjgxZjUyZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMWI1OTc0MGUxYzIxZTU2NTdhMzZjMjM2YmYyMjUyOWYzY2MxM2ExY2NiZGY5MjFiM2UxMWEwOTFmMjUzZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e97b26dd082244348c3691ff0fe3f17a",
+      "statement": "terraform-tenant.sh writes the backend and tfvars from repository secrets into the runner temp directory, masks each quoted string and 12-digit account id of four or more characters with ::add-mask:: before printing, and exports STATE_REGION from the backend region line, failing if none is present.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/terraform-tenant.sh#L1-L35",
+          "version": "repo-lines-v1:sha256:919b9a538d79ce26b6eba88e91a227e67686eedd79c56b55fd3361a06583d2b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NjY3YzRjM2Q2MDBiNWYyNWRlYzBjMjFjMWY5NjQxMWZhYmJlOWE4MWUxZmZjNDgyODc3NDE4MjUzYWI2YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84da4d2c34d7400e9438e1a820ae5fdd",
+      "statement": "terraform-plan-summary.sh prints a Markdown table of each changed resource's address and actions from plan.json without values, and warns that human approval is needed when any resource would be deleted or replaced.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/terraform-plan-summary.sh#L1-L31",
+          "version": "repo-lines-v1:sha256:c8ed68935d00058133efcca3ed192bc9941326db9281c529ac79c660619f1882:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MmJhZjk5YWIzZmI4OGQzNTk2NmM0MDViZWM5MGQxNzJkYzA5MWM3NTJhMDI0N2ExODI5M2FiZWVkZWJjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f167d01714f84c4e8900cb748ffb67a4",
+      "statement": "When the plan has changes, the workflow encrypts the plan with symmetric gpg AES256 using the TERRAFORM_PLAN_PASSPHRASE secret and uploads it as artifact tfplan-stateful with one-day retention; the apply job decrypts that file and runs terraform apply on the saved plan.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L118-L147",
+          "version": "repo-lines-v1:sha256:0bd157995d8ae96d9038836312b399edb1c8daaf2d9238680477a2eb447a5009:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyODk2MDkyYmE5ZGRkZWVmNDRiMzZhYWNmNDY1ZGFiNjUxZjg0M2NhYzBmNjA5YjU0N2QxMDU2ZmFmODFjOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYWMxOWU0ZDA0N2I2NDM0N2FmMmM4OGZlYmZjMTQ3NjJlNzc0ZDgxZTIxNjMwZTkwMGNhY2VmNzIxNDQyZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNmVkZTI1ZjE4MTQ3MGJjMWU0Yzg1YTIxNTNiN2FkOTI4ZGI5YjEwNjA2ZDQ2NDg0M2RmYzY2ZTI1OWZhMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMGM5MGVmMzgyODY1MDNmYTAzOGM1Mzk4NTUyYTRlMjBhMTUyYzVkNDYzZTFlOWViZDE0ZDYwMGVmMTI5MjEifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L178-L190",
+          "version": "repo-lines-v1:sha256:4f8c0605344155a9863ce1263ee0dc8ce9927ad1cef5e2b7505aa24ed79e93f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NTQ4ZDMzN2IwMzgxODMwMDVjYjdhZjI4NjlmOTY1MTdjZTZlZjhlZjVhYmI5NjRhZjIxMmZkODc0NDhmOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMTgzNTlmYWI0YzVjNWZlMjMxM2EwMGY0Yzk1MjFkYjFmNDcxYTUyZDA3ZjFhNmUwYWUwMjIzZmE1NmQ4ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNmE5ODAyNjgzNzMzNTY1NTgzYmVhNGFiZDhkN2UzYWU1ZGI3OTk3MjVjZWE4OWQ5YWY2NDFhOGMzNjViYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17cbb621b1b74a4abf2f1ee5ce6c03c9",
+      "statement": "The apply job depends on plan, runs only on main when the plan reported changes, waits on the production environment, and assumes the apply role; the workflow comments require the environment to allow deployments from main only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L136-L150",
+          "version": "repo-lines-v1:sha256:cb5d036546a14759c2f429d71499ca34f1b9e81448d92964537aad2645aa8aad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NDhiMDdkMWY4MWZmNDYzMDRiOWZhMDYzNzUzYjJhOGE3ZmUzMWRjODU3ZGZhMGQ4NDI5ZjlkODk5MjVjYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYxMDA4MGMzNjZmZTFjMmFlNjFiMzJmZWY4MjM1M2U1NmY4MTIyNzBmYTIzMTNjOWI0M2Q4YmYyNWY3ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzNDU1MGI1YzkwZDZlMmZjMDVkODljN2Y0OTM1NzNmMzI5MTMzOTMzYjI1OGZhZGQzNDMzODFlMTU4M2YwZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3N2ZjZWQxMjlmZmVhNWE0OWRkNzFmNjVjZjhlMmY2MjJlYWM1MmZmODZjMTY5MGZlYjhmNGJiYjcxMGVlOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a590ffd7d52f45bd942ebb49dbe77771",
+      "statement": "Because the repository is public, workflow logs and artifacts are public; tenant values are masked only as far as the masking script can see, and AWS-assigned identifiers such as pool, client and key ids and ARNs are printed, so the encryption of the saved plan is the protection for the plan itself.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/terraform-tenant.sh#L1-L8",
+          "version": "repo-lines-v1:sha256:8eefcb7cf9d0f1a7d97f39fa6a6a4a07d11e8d8b1972b1469201eae33efec965:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FhYjhmOWQyOWZmYjdlYmM1ZWNiNGE2YTI0OGI5M2I3NmE0ZTYzZDA4ZTIwNjdhNTU2YzMwMDVkNzFhOTY5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI2ZTgxZmMyYzg2NWJiODFmOGQyYmUxMmQzMjI0ZWRkMTk5OGU3MzkzZjAzOGFlOGY1ZTVjMzYwNDhiNTE4MSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L12-L19",
+          "version": "repo-lines-v1:sha256:cccf13f123136a46e80016b95082e88c2d8c5272d2f91659b7ce99edfe63937c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkOTllODEwM2RkYjUxMWFmODBjMDgzMGQyZTE2Zjk0MDM2OTE1NWRmNjMxZDhmMGE4NTUyNWZiMzI1ZmYyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE1MmZkM2VhZmM2YjlkYzY5NzYxNjdjZjAxNjk3YzliZjUyZWFhNmJiMWUyZTM2YzYzMjA0ZmQyY2YyZWFkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA2OTkxNTIzMWZhNTNlM2EzODIwZDNhNDliNjU4ZmJjOTNhMGVhN2NmNzEzOWQwNGEyZDk3MzI3OTI3Y2YzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFkMjM2NTk2YmY5NDU4NjNkNTdmZDI4ZTdiOThkNTBlYTliYWVhNzQxYzFiNzhjMzBlZDQ1OWM3MTMwZGEwYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_43c7f21f94f24c1ca7d7571389afc3c3",
+      "statement": "bun run verify:terraform is credential-free: for each AWS root it runs terraform init -backend=false, fmt -check, validate and test, using a local Terraform of the pinned minor line or the matching hashicorp/terraform Docker image; providers are mocked and no backend is initialized.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L62-L62",
+          "version": "repo-lines-v1:sha256:1acc380e1c30e2167e1a17a0dcf4ab168b60781aab54270b5d82f74ae6a8fccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjYzM4MGUxYzMwZTIxNjdlMWExN2EwZGNmNGFiMTY4YjYwNzgxYWFiNTQyNzBiNWQ4MmY3NGFlNmE4ZmNjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjYzM4MGUxYzMwZTIxNjdlMWExN2EwZGNmNGFiMTY4YjYwNzgxYWFiNTQyNzBiNWQ4MmY3NGFlNmE4ZmNjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgxYTRkMDMwOWEwN2ExZTFjZWY2ZDYzOGY0MzlmYTMxYmQ3Mjg1ZjE1MmFjZDRlNmI4M2YyZTAxOTViMWM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FmY2VmZTQyZDRjNzUxYmU4MTgwYjQ2N2RhNTcxODZkNzY3M2Y2MzM0MWNhYTNhYmVjOWMxZjRjODhkZGUyNCJ9"
+        },
+        {
+          "resource": "repo://scripts/verify-terraform.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:59ce70c43480d66d2d684e8df4d457bc73991c5c09237c33c6c00e3fe4c4edae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYTllZDcxNTI0YjU5Njg4MzRjODliYzE4NjNmYjc5YTc3NGQzZjRkZjEwODBhMWJiNzljMGM1MDE4MWJlZWYifQ"
+        },
+        {
+          "resource": "repo://scripts/verify-terraform.ts#L80-L125",
+          "version": "repo-lines-v1:sha256:a63bf00dd943f61481215e400872b4f46c68f1254883f5a27be9b20d2746dda8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNjBjM2MyMjNhNGJlYzdiMTM0YTk2YTQxZGY0NTZjYTVhZDA2ZTRhNDEzZTBkZGQ1MDAzYzdhZWE5OGViODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MGUwYjZlOGMxOTQxZTU2MTQzNGUyNGExZGRiNjk3ODg1ZTU4ODc5MTMzZDRkYWVkZmM4OTkxNjYxOGM3Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzY2MxYTljNjIxNzY3YmY4NWE1YjBjNDUzZGZhMGEyMWJhZmUyNzU5Y2YxM2NjNzU3N2U2NjBiN2YzMjExYjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3f09a14f3574b28a4ddc8d1488fc4f6",
+      "statement": "No unit test exercises the terraform.yml jobs or the two helper scripts; the workflow is guarded by actionlint in the CI workflows job when workflow files change and by the scripts/verify-documentation.test.ts test that forbids workflows deploying the CDK stack or its images.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L230-L245",
+          "version": "repo-lines-v1:sha256:0739c4d3c2b8504d6a7a0c4246a3d40ec5b5c516c515cefca53b889b3e1fc8c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNDg0MDBlZGQyMjllNGY1MGQwNThjNDJjNGViZmE2YTkxYWE0MDY3MDMyNWJkZmJhMTYzM2Q2NzU3OTliZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZjdjZmJkZTA5MGIwZDg3ZWFkNTczZjM1MTNiN2EwNTMyMDhmMmMwNmVlN2M3NWYyNDYwNmM4NGY2ZTA0OTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlZTQ1MmM1ZGNmYTU3M2I0NjZjNTdjNDRkNmY4YmRmNDk3ZjZlYTYwNjE4ZTRmYzAzYmRkNTdlYjc1MTVlZDAifQ"
+        },
+        {
+          "resource": "repo://scripts/verify-documentation.test.ts#L120-L140",
+          "version": "repo-lines-v1:sha256:c10c990226ba46f9bd4663373527e66a4ff277aab868eab86ba60ac49aa2d05e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MzJlZTZmNjgyMjE1ZDI1OTkwZDEzNjRkNDFlMzJhZGJkNDJjMDBjOTc3MzkwZjk5OTgwZjk4MGZjZDRkOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhODA0NGM0OWQxNjI1ZmZjYjk4Njg1MDNhNWNmYjcxYjVjMTFiOTBkZjE4NzVmNjg2ZTMwYTg2MDAwYjY3ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmNzIzOTVlMDQzOTI0MGJkNjI3Nzg0ZTFkZGYwNDhlODZmNWYyODJhZDA4ZjBiZWQ2YjdhNzg5YjJiMGQ1YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f36b417fdcb494a9215c21d1ea39a50",
+      "statement": "The ci.yml change classifier treats .github/* as non-code, so a pull request that touches only .github/scripts/terraform-*.sh skips the code gate that runs verify:terraform.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L58-L75",
+          "version": "repo-lines-v1:sha256:bb3fe88f4efa252e3e1f3412d6b3d09a9378d76f27121f3667ee25def71ddb1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxN2ExMmU4ZGM5M2E1OGJkMzE3OTBjOWJjY2FkZmRiN2E2YjExMWQ0ZGEyZTE0MjAzOGFmZDU2NDJlNDFiNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmOGExOGE4ZmJlMjIyMzdlMTg1OGRkZWNiODc3NzI2NWYwYTgwYzlhN2RiYTY4Y2Y5Y2Q1NjMwMjZkMGM2OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzNmUyNDgzYWU3YmEyNDBjZmE1MmMwMTc1NjYyMWIyNDdiZDRkMjlkNzZmZjc3M2ViNTIxOWRjYTI2MDJlNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZjIzYTE0MjU3NmZiNWFlZDdjMzYyNGNhZGRhMmJhNDFkNWE0YTkxODY1YTQ1ZTc1YTc5YmU5YjI2ZjgzOWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3cb12193d5c6488f9787ace5fc1b6b9c",
+      "statement": "The readiness register records the live Terraform history: the product-owner state-bootstrap apply; a 2026-10-24 partial production run blocked by the apply role lacking iam:TagRole; an approved 2026-11-01 run that created the partner user pool after a CreateUserPool first-factor fix; and a 2026-11-17 run that replaced the owner mail subscription. Older never-run statements in the register conflict with these dated runs.",
+      "evidence": [
+        {
+          "resource": "repo://docs/INTEGRATIONS.md#L235-L243",
+          "version": "repo-lines-v1:sha256:3e34a40528f299fb789e89772b5d660017fe4e2ce2c38b8f7379c418ddeebd81:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiODQyOWQwNDE0ZWU0NzI3NTNkMDU1MTM3ZGVhZjA0ZmQ4ZTY4ODdhZjljZDZkYzc5ODdmNDNjNzI1ZGQzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE4Y2Q5MTRmYzNmNzEwYzY2NzNhYzA5OWUxMmY4ZjY3MGUyMzY4YzgxNmI0YjljYTE3OGE3YWM0NWU0NWFhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNkZDk1YmE5OTE5MGExNTIwMjAyMjExZjAwMWQ5NzJjMGRmMTRhNmU0ZWQ0ZGM0OThlOWIwM2QwMjE4YTU4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhlODU0MTI5ODI0MWI5YjM2NDNhNDJiZjAzZTk1OWFkY2Q4NWIwM2MyMWM3MmQyMWE3OTUzNDQ0MTQyMzQyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_71b98340130046789d6e5e3d6f5897a7",
+      "statement": "The workflow needs the repository secrets AWS_TERRAFORM_PLAN_ROLE_ARN, AWS_TERRAFORM_APPLY_ROLE_ARN, TERRAFORM_STATEFUL_BACKEND_HCL, TERRAFORM_STATEFUL_TFVARS and TERRAFORM_PLAN_PASSPHRASE, and the first apply needs no code change because workflow_dispatch runs from main.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L21-L31",
+          "version": "repo-lines-v1:sha256:7327a6fd20f6aae51ab6913549684aec48d53bafa4b1bef6c695813f84a9c5ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjUyMWE2NDE0Yzk0ZTU4ZDg3NmMwYzdiOGMxNzg2MjAwODRkZWVlNjljNjQ4N2MzNGYxOWMwMWIwYzAxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMWQ3MGQ3MmJhZDIzMWQ0M2M1NzVhY2VmNjk0NjU4MGU0MzljODc5Nzk0ZWQyZWExZjRhNDAzNDAyNDUxNzIifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L60-L70",
+          "version": "repo-lines-v1:sha256:29a63eab7f5497d9b6fcdeacccf015ed18679c20fc70b585020fe073155f90c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZDZjZjdkNDI4Y2E4MTE1ZmM0YmFiYjY4MDczOTAyMzMyN2E3YTlkOTE2M2Y3MDZhMjc2ODdkZDUxNmYzOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkM2Q4ZjBjMTJlNTUxMjVjNzgxNjI3NjRlNmRiZjIwMzA4MDIyODhmYjNlYzdiYTE1YWYyZmI0NGYwM2IxNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMzFlNzdhYjhmMWMxYjNlMGViN2I5YTY3Y2E0ZjUzOWExODUxNjY4NjMxMDVjYjRiNDE4ZWE0MzQzMDBmMjAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c12aae2b865c1ff78e0f4463783ffb63ba0e0dc3e28f47ef3e7fed5f1bbe0c6d",
+  "claims": [
+    {
+      "id": "claim_c76142a918d7419dacf68f29f01052c6",
+      "statement": "Event status changes only along the five actions in EVENT_STATUS_TRANSITIONS (activate draft to active, all-clear active to all-clear, reactivate all-clear to active, close all-clear to closed, reopen-as-correction closed to draft); transitionEventStatus refuses any other move with a typed EVENT_TRANSITION_NOT_ALLOWED error, and an illegal close or join is refused with a 409 and no domain write.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L1681-L1731",
+          "version": "repo-lines-v1:sha256:9a8e6c535bcd0178dfc10f2c423fc6d6e238b754b216336ab9ce632fad9e48e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NzkwNDEwZGU0YzkxN2RkZGIzZDE4YTUwMGVkOTM0YmYxZTRlNmRhYzk2MDFiNjY3YmEzNDVkZDBlOWEwY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMGZjOWU2N2RiMDdlZDIzOWJiM2FkMjMxMmVhYWI5YTcwZTFmNmZiYTAxMjg4YjBiYTZlNjFkN2Y4ZWU3ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZTZiMTZhYTkyMDFmOGQ2ZGNjYTk0Y2EzN2RmZDk3NTgwYzc0NDhhYjg2NzU3OWE4ZjJhNDg5ZTE4ODUzNWUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/events/state-machine.ts#L1-L49",
+          "version": "repo-lines-v1:sha256:f500ec064fb1304e30a04b012f2069b8bc3078d8cb6d117fa6c6b11e5571ab98:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZjIzMTQyMDhjMzZlMTJkMTFlNmNkZTczYzJmMzY1MjFhMTAwNTcwZWIzMjIxNmYyM2YyMmUyM2ZiZWZlYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75409ed2ea444f1ea3fb80b9bb6ddf99",
+      "statement": "Reopening a closed event creates a new, distinct correction event in draft that references the source through correctionOfEventId and correctionReason; the closed source is not rewritten, and the transition schema refuses a correction that reuses the source event ID.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L1340-L1420",
+          "version": "repo-lines-v1:sha256:7e3f126b003d797ffc5adda46746920732a6de02dcdd2af6000c1755c50be4a3:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZGE1NmUzYzM2OTFmNWMyYWFmZDczNDE1NTQxYzA2ZjU2ZDc5MDJmMDgwMzRiZDYwMmUxMjRiYmNmY2NmY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNjI4ZDMwOWRmYTY1NWU1MmY2ZDgxYzEyODM5YjcwZmI4NTA4MjhkZGVmZjUzNjIxZjY5YzI1MjUzMDUwZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5N2E0ZDczNmQ2MzNjOTc1MzcyYjUwMjBmMjA0ODRkMzNlNmVlODRkOGE4MjY3NGIwNzk5MmE1YmIyOGVlNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMjM5MDViZmM3Mzk2MDFkNDEwYWU1NzJhYjg1Yjc1NzlhNjFiNTE2MzZhMjJhMjk1MTk0ZjYyNjU3Y2MzYzgifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.ts#L1262-L1365",
+          "version": "repo-lines-v1:sha256:7c3306f579d3719fb3e70f92bfb74f6886e10ee531fb382ff20ec4d5ca93a736:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwZjBhZWY5N2ViNjljYzAxY2E4NjNhMDFlNDdkODU0NjFkMTViZjBiYmZmZWJiZmM0ZWI0NDUwMzk0ZjYzMmZlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNjE3ZjQzZmIwOGRiNTNiMzk0NTBlN2VkNWVmYWJlYTBmMTA2M2YzNjI5MDI4YjA3OTQ5NGJkY2FlNDkzYzNjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwMWYyM2VmOWM2NTkyZmRkMGMxNzJlNjc4OWFlYmI4NjUzZGFmMzMyYzBiNWIxODM0NDBlMDk2Mzg5NjJiMjVjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac90933c3d8e4471953720265cacd49e",
+      "statement": "Activation is preview-then-confirm: the server builds a digest-bound ActivationPreview with per-channel endpoint counts and a sendReadiness of ready or blocked, and at activation a preview that is not ready, expired, or not yet current is refused; the preview lives at most 15 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:f79901039eb89d5455cae6c39ff5466489df40197d62113ecd8aeecb82bdb624:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYmQzZTgyYTAwZWJjNDY5OGMyZTQzODY3YTAxOTg3YTNkYjcxN2NkMTFmNzhhMTE5ZTJlZjBkMjY0ZmRlNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MzU1MmFiNTcxNDk0YjM5OWIxODE5OTYyMmRiZTNiMzgyNmViNjFmY2QxZjc0Y2ZiMTJhYmNmODhlNGY3MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZjJkYWFhMTFjYzI1OTBhMGZkMzU0YzU5NzMxM2Y4YTQ3MzI5Y2E2ZGI0NjE0YzRjZjlhNTJhMDA0NTJiYmEifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.ts#L246-L285",
+          "version": "repo-lines-v1:sha256:51b957de85e70b3369e50aa40617cbfdfa98d8a4296d7d57d09052e104af40fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NzY1MzcxYWVhMWNjN2Q0NmVjNmVmY2NiYmU5ZTllNzNjOTE4OTRmMGQwNmM3MWYxMjVhYzhiZTI1NWI3YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYjdlNWFjNjIxYjU2MDlmNzAyNGZjOGNjNDNkZmI4NjYxNmRmNDdhODliYTdkM2M1NmJkZWI3ODFhNzRmMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjOWJiZTM3MzEzNmEwNjkzNWE0ZWVkMWRhOTg2NDBhNDI5ZGMxOTFiMTFlOGU5YzZjZThjNWUxYmJkMWM3ZGIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/start-preview.ts#L132-L300",
+          "version": "repo-lines-v1:sha256:e62cd3609716edd846641ff04196dc9674fbca5a2a4e91979ab6ef47ef87aae5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiYjhhNWNiNDU3ZGQyNzU0M2U2YzMyMDA1ODNlODBlNWJmZjA0OTg4NzlhOWEwYTdhYjZlYzRlZWQyMGU3ZWY4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiNDU1MTczZDU1NjEwYTY4ODQzMzNkYjY1ODEyZWRjZGZhYzM4NDQ4MGUwYjQ5Nzc3NjYyZjExZGI2ZjI4ZWViIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZmEzNmQyN2NlMjAyM2NmYThkNWY5ODliMzMxZWEyNDQzYTI1MDNiZWJhNzNmYjI0ZDZiNGY1YzRkZGM4YjZkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhNTBjMGVhOTMyNmFmNTBjYzcxNTc0MTY2MmEzZTJjMzU1NjYxZDc5NDRhZDA0NzMyNDBjNjE5MjJhOGI4NWY0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_053362d2856e4abfbee2883a011f7036",
+      "statement": "A staff-targeting activation requires a single-use human confirmation bound to the reviewed consequence digest, whose lifetime is at most five minutes, and records human-confirmed authorization; a synthetic drill or test records synthetic-training authorization and claims no human confirmation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability.ts#L706-L712",
+          "version": "repo-lines-v1:sha256:0ce5ecadb69da1cdea287775ebac2ac69254b3e4c4bde422ececdd14a6160c80:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQzMmQ3NmMzY2NjZWIwZDZiZjkxMTFmMDM5ZDUwNzA3NDEzYTAwZmFmYTkxOTUzYWFmM2NjNjNjNmQ1MmU3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmUzODVkMDJiYTkzYTMyZWI5MzdjZDI3NWM5NzFjMGZkZmU0N2RhZWMzMmUxZDc5ZmY1ZGZiMjliYmY4YWFjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZkODQ5MGExMWZlYzk1MTVlZTY2NzU4ZWY1OGM5OWY0YWU1NzEzMzk1M2YwOWFhN2E3ZWFkYTljNmZhMjEwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTg3NzU0OWJiZjYzMzgzYTVlODE5MDBiNjUwZGI4ZDY0ZmE4YmVlN2U3NDZjNjE4ZTJjNTNhZGZmMjQxNWFiMCJ9"
+        },
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L1330-L1420",
+          "version": "repo-lines-v1:sha256:5d710e22b4620efda5d392e0a1c3ca995f9987852aedfd36f520fd45c0793ca5:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NGY2ZmExZTdlZjhmZGNjMjcyZjI2ZDU1YjlkMmM5MzMxYmI5MWViMWQxMWQxZjkwNTMyOTQyNzg5NjBhOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNjI4ZDMwOWRmYTY1NWU1MmY2ZDgxYzEyODM5YjcwZmI4NTA4MjhkZGVmZjUzNjIxZjY5YzI1MjUzMDUwZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MzI0YjI4NDljMzU0ZDMwMmQ2ZmFiN2Q1NTA1MTViODVkZDE2NDgzMDMzNTg1ZDI0ZmE2YTE5Y2FlNWU5MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMjM5MDViZmM3Mzk2MDFkNDEwYWU1NzJhYjg1Yjc1NzlhNjFiNTE2MzZhMjJhMjk1MTk0ZjYyNjU3Y2MzYzgifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.ts#L731-L800",
+          "version": "repo-lines-v1:sha256:075ffe4512bc812ea71b1f6584837fb4ca993505555c3b026923a9a23db17c97:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNGRlYjY4NjcwMzQ3MzUxOWQ1ODgxN2UwNjgxNDI4YTkwMzU2MzRlNzFiMjQ5OTQ5NDVjNjUzNDZmZDg3ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2Zjc5MTY4MTg2NzllMzYyZDM3NWI2MzU3Njc0ZjAzODJiMDE5NjRiNjJjN2Y4YWYyYTIyMzhmMjg0YzI3MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMDUwYmFmMDVkMWY2YWFlYTc5NjMzYTgxM2QxOWIxMTkyYTg4ZThmYTE5YmVmY2VlYTU0NWYzOTY1ZDhiYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4212aa3265764678ab586d42cfdcdd2f",
+      "statement": "A start-event commit writes the event, transition sequence 1, the system journal entries, the notification intent, the outbox row and the audit record in one lifecycle transaction, and a failure while persisting rolls back every staged activation record.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L1048-L1110",
+          "version": "repo-lines-v1:sha256:122dcd3f1943c4a3e4ba694df4a5f3718180f4a387a4e7cd0474add59764e128:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MGIwYmQ0ZjRkYTM2MmIwOWQ2ZDMwZTA3ZTA1ZWI4MzA0ODgxZDAxNTBhYTY4YWEyNjdjNjEyYjE2NmMzNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNTAyZGRmN2IxOTQxNjY3MzkzYmM0ODU2YTRmMThiNjE1N2M4YzNmNTczZjNlODVkMTc4YTZjMGU3OWFiMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZGZjYjNlZjFiYzhhZmY1NDFmN2VlNjZmNTJhOWJlOGQwNDBhODVjODU5OTFjNjczNjk4YmUzMzYwODRlMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZGZlNGQ3ZDcyMDM0ZjRmNzYzNDZhOTlmOTMyMGMxMjU5Y2MzZDkxNDdjYWUxNzdhN2Q1NDQyMDRhMzA2MTEifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L1110-L1157",
+          "version": "repo-lines-v1:sha256:676ac72ced1fb3d6a56a1292b9b34c0a15c5cdf188bac76006bab293b6218672:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNTAyZGRmN2IxOTQxNjY3MzkzYmM0ODU2YTRmMThiNjE1N2M4YzNmNTczZjNlODVkMTc4YTZjMGU3OWFiMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZGJmMmE1NDcxNDIzNWI1N2ViNjg2YjI4NDhjYTk0MjU0YjhmZmE1ZjhkZDIzMjUwZTcyYzIxOTc0ZjE3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNjBmNDVjNTFiYTA5Y2E3ODE4Y2Q1MjNiODIxZTQ4ZWQxNmMxZGI3MmExM2ZhMzgxZWJhMTZhN2YyNjAwZjIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.ts#L731-L800",
+          "version": "repo-lines-v1:sha256:075ffe4512bc812ea71b1f6584837fb4ca993505555c3b026923a9a23db17c97:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNGRlYjY4NjcwMzQ3MzUxOWQ1ODgxN2UwNjgxNDI4YTkwMzU2MzRlNzFiMjQ5OTQ5NDVjNjUzNDZmZDg3ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2Zjc5MTY4MTg2NzllMzYyZDM3NWI2MzU3Njc0ZjAzODJiMDE5NjRiNjJjN2Y4YWYyYTIyMzhmMjg0YzI3MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMDUwYmFmMDVkMWY2YWFlYTc5NjMzYTgxM2QxOWIxMTkyYTg4ZThmYTE5YmVmY2VlYTU0NWYzOTY1ZDhiYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e30d152f640436eb189f37f1f5a2d31",
+      "statement": "After a committed result that carries a notification intent, the runtime polls up to 10 outbox rows; any failure in that hand-off is swallowed and leaves the rows pending, so the committed activation is never failed by delivery, and join, close and correction results do not trigger a dispatch.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L2149-L2213",
+          "version": "repo-lines-v1:sha256:9df9a954d9b5d73c3b2fc569e0ba13676807ce4244f4c26f31a371c38597d7bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZmU1Y2I4NTkzMzFmNmQyNGVkZTg2Yjc3YWUwZDEyNGJkMTEyY2NiMzE3MjUyMDRjNTNmMTE5MDJkZGExYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZjUwZWM3MjE5NzViNzFhMmJiNzI2YzFjMTNkOGFkZDU0YzgzZWUwNjNhNDJlYTk0YmYzYTRkMTc3NGI5OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.ts#L2880-L2960",
+          "version": "repo-lines-v1:sha256:23a4e6594697c9c323d8e912828fc9ac5c5005c34a635d49a681eb28fa6008f2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYjJkYzc0YWRlNTZlMmE0ZWRjZjhlMTMzZTMwMDkzYTVhZDM3OTJmYWIyZjI4ZDE3ZGM5MDlmNmMyOWY2ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNjg3ZGQ3OWRhYzQ0NjJlN2QzNWJmMDhmODQ4ZGFlYWJhMzM4MzJhYTU1YTk5ZGRjY2E5NTU3N2EzZmI5OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNmVmZmRlNmUwNTkyMjYzNWZmMzZkYzkyM2JiZTFkZWM1MjQ0ZGYzMDgwMDI1NTk0MzgzMzU0MzAyYWE2MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaf9f4b00acd43b0a0657b9fb44536f5",
+      "statement": "Starting an event requires an explicit join-existing or start-new decision against the active events the operator saw, and a start-new decision is refused when the locked active-event set differs from the reviewed preview.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L1200-L1225",
+          "version": "repo-lines-v1:sha256:9fa097373ee22e7b110e10e2a7c6b3125364e3ed808f2216407662a9ea291ee8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YzlkZDgyZjQ1Nzc5NGM0M2Y4NDNkMDdiYWMxYzdkYzIyMjBkMTNjNTMyZDY2NDY1ZmI0NzhjYTQxOGY0YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ZmJhZWI0NTgyMWJlMTE5NDcwNWU3ZDc5MzFlOTBkN2MyN2MxMTM3Mzc4YmVjNDI5NmQyODcwNWUzZWZiYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMTg5MjYxMmZjOTcxZDEyYTJkYzRmNTMzZmIwMGJmZWE1Y2EzNmU1NTEwN2YyNDUzYWY5ZWY5NjIyYmUyMWEifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L1245-L1353",
+          "version": "repo-lines-v1:sha256:a9994b5b50b20f6cb6643dd76fa150a0c2166b61fa4c928e394a20e7afa54597:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1ZGE2ZDY2ZWMzNzEwOTdjZjAxMDI4MmU5N2UxOGY5MThjNDZlYTZhNDJhYzViZmQ4YTk3MjQ2YzZkYTRmMjQ0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzYzY3NzViNjVhYWZmODg2NjYyZTUxYmM5NzcxM2JiZjU3NDc1NDcwZmVmOTczYzI5ZmFmZThlNTk5NzhmNzYyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMDdjZjcyOTQ5ZmE4NzNmYTc2NGVmYjA0MjhiZGRmZGY3ZWNmYWRjNTM3NDcwZTczMDYyYTA4ZWY5OGExZTA3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhN2MwY2Q4NGFjMzQ3ODk0MmZlNmQ2ZjM5MmExNGJkM2U5MzNkMmI2OTE3NGJlZmM1MmQxOGI5ZGY1ZTU5Njg5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_907c040e735f455094880360bbd2ab05",
+      "statement": "Under the central human-only derivation, a staff-roster start, reactivation, all-clear or close requires the matching protected action IDs (start-real-incident only for an incident, send-real-notification for every staff send, all-clear for an all-clear, close-real-event only for an incident close), while every synthetic-roster lifecycle action requires none.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts#L2270-L2330",
+          "version": "repo-lines-v1:sha256:e4c16d0935296a9ca86d2bac0945fc324bca64c783a57d459b1aa62266332d17:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGZkMjdhZmM3ZDE3NTgzNDE3MTllMGVkNmJhNGJlMTNmZDMzODY5ODNlNWJmNTdmZTJjMzM4MzVmMmNmOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZWM5MmY5NGM5NWM5YjdmOTdjZGFlNDRhYTlkNDJlM2IwZGYzYTY0MTdhYTAxODFjN2FhYTZjMGQwYzk0OWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkZTAwZDY5MDZiMjE3Zjk5ZGYwMWYzNmYyZjY5ZDM2YjQ2NDg4NTcxMzM2Mjc1ZWFmYjBjYTJiY2JkY2YwYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMDI2Y2ZjNGJkN2RjNzA0OWM0MzEwMTcwODhhOWUzZWQyYjhmMWUxYTZhM2IxMzUxMTczZmMwNGI0MDExMWYifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts#L2330-L2370",
+          "version": "repo-lines-v1:sha256:6aadf7832b89fd7022ebab16e8b22f41d3c1a07699473767edc9227236835a37:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZWM5MmY5NGM5NWM5YjdmOTdjZGFlNDRhYTlkNDJlM2IwZGYzYTY0MTdhYTAxODFjN2FhYTZjMGQwYzk0OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwY2YyODZmMGFlNDhiNzE0YjI0ZjcxN2Y1ZmM1YzFjMzdmZDBhZTY0NTQ0OGExMDJmNWI3NGE0YzcxNDA5ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwZDhmOTg5YTZlYzhiMTRmYzYwN2FlZDhhMGU0MDZiYTU5MTAxMDg1NjMzMTZjMDYxOTRjM2Y5YzQyZDllMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNTJhMDk4NDZlYWE5NDUyOGE4Njk2MTcyZTkxYTFjMTczMDI1NjVlOTc1ZDlkMGJkYTJiMGJhM2VkOThmZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ce7bb6aaea44af2b81b60199e2d3cf4",
+      "statement": "The four human-only action IDs are the immutable registry HUMAN_ONLY_ACTION_IDS in packages/contracts/src/human-only.ts, and the server enforces them for every invocation: an agent or system actor attempting a staff-protected lifecycle action is refused with HUMAN_ONLY_REQUIRED and the handler never runs, and the refusal is audited as a human-only-rejection naming the protected action.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/human-only.ts#L1-L31",
+          "version": "repo-lines-v1:sha256:fba187e217f782c1a52fbec7021e71d0b31a0a67b2b24fb8ff457196b1dd08a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYmQzZTgyYTAwZWJjNDY5OGMyZTQzODY3YTAxOTg3YTNkYjcxN2NkMTFmNzhhMTE5ZTJlZjBkMjY0ZmRlNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.test.ts#L1457-L1520",
+          "version": "repo-lines-v1:sha256:31fd7e65c954f9d4da1837460ffc7d39f0bcd3bc2aaca907534ce74bdd00ae59:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYjlhYWEzMjUwNjRjMzdkMGZmNWIxYWU1ZTk0YWNkMTZkMjE3NjJhYTg5Mzg1NzU5MWY0MWNlZGI3ODczZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzY2RiZGQzZWFlZDg0NGRkNThjMWE1MDkxMjM3MTUxMDNjODc4OWVhMzdiN2JiMjMyZGU5MzY5NjU1NDg5MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhOGFiNmZmNjM0YzdhMzU5NDk5YTM1NTc0MjYxZjY2MTY5NjUzOWJmMzc1MGY1NzIwMGZkMzc5N2MwYzNhMDQifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L840-L880",
+          "version": "repo-lines-v1:sha256:d93fed1b674758aa7396cf697b92dc972a1a4fe322f1babba160610c91aafada:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YTNjNzlkZjI5OTI2ZDAwMWZhM2QxOTIwZjVkNDhmZjMxODVjN2QyOWYzNTMyYjRkM2UyZTY0MTgyYzJlYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNzdiZDY1MjhhYjMyNmYyY2Y2MzE5YTIwYjQxZjdjN2U2MTBmMWEwNzY4YTY0ZjM0MWQ0MmJjZTExOWJhMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwNjE1YTFhOGY5YTA2ZTZjMzljODM3NDI3NzYwNmRjZjBhNTk1YWEzMzhjMTk1NmM0ZjYyZjU2NGZmMzUzNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMjViODk4OGZlYTQ1YTNlNDU1MTQ1MDlkNTc2ZjJiNzUzNWE4OGJkZGYyN2NmYWFiZjMyMGRlOTJlNTgzMWMifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L1816-L1846",
+          "version": "repo-lines-v1:sha256:717f8f29e72e66b3ee1215f48da4f3340ac328857b2b62611c5637a96244f0da:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYmI0YWE2YzI1MDU3NTRhNjYyNDZlZDFmODk4ZmVlOTNmMDk0Y2Q0MzQyNDFiMjQzYjcyNGI0ZjI5NTg0ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMGZjOWU2N2RiMDdlZDIzOWJiM2FkMjMxMmVhYWI5YTcwZTFmNmZiYTAxMjg4YjBiYTZlNjFkN2Y4ZWU3ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0YWE2ZTg0OWMzMjY3OGU2MDMwNWNiNWNlOWJmMDI0ZDE3NDM0YTA0M2ZiYjU4ZjE2MWZkMDY3NWVjZmYyZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27b0b2770fa14d088a00d71990e7cd31",
+      "statement": "Lifecycle transition evidence refuses non-human actors on any staff-protected transition, and refuses a synthetic authorization attached to a staff transition, so agents can prepare activations but can start, clear, or close only synthetic targets.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/contracts.test.ts#L1155-L1182",
+          "version": "repo-lines-v1:sha256:900c42ae8577f9d2821dfbe96c4fe812edc4af20eeeeaa584777c16ea29e9e94:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkOGM3NDEyMDdiMjIxMjIyZThmNDZlNzFkMDY4Y2ZjYzRiMTQ2NDQ3MjJmMjk3YWQwMDQxZmIyZTU5OGM1ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NjZmY2E3NmFhZDE3MDU4YWJlNThmNDg3ODdjZTlkMzZmNjQzY2Y3YTE3NDBhN2NjNzA4ZjZmYzhlZThjYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0MDc2OWRkN2ZjNWE5NmZmMmUyMjcwYjc4NzZhMjBlNzUwN2FjNWUwYTE3YTAwNjc2MDNjZmY0NjJlYThkZGEifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/contracts.test.ts#L1306-L1360",
+          "version": "repo-lines-v1:sha256:dd82d16b10b71158fe84266393c1e7f48c1fd2245f4e430fc236a9be35f39bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNzQzNTY0ZGI0ZGMyYzhmZWZkZTRjMWZlNzFmOGUwMmQyMmI4ODBiYWU5OWE0NmUxZWU2YzViNTAzYTE3NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDY0NTVjOWI2ZWJmZDIyMjE0YzFjM2ZiNmEyZTI0MjZmNmJiMTM5ZjZkMjdjYzg3MWUwYjdhZDRkNTEwZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMGEwY2NiN2QyNWI1NmVlNzdjYTQzZjAxOTBkMDVhZjhhOTUyYzNjNWVjNDQ2Y2ZlZThjMzY5NDc1YzliMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4NjUyNGQxNjVlMGQzMGEzNzk4YmU2OWI5Y2FiYTI0ODcyM2I3ZjQ2ZmZhZGJjMmE1MjFkNzMyYjllNjIwMWYifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L1340-L1470",
+          "version": "repo-lines-v1:sha256:a0ed5b5fbcf1e004654b9f3b60abe702b5f7851eea309dfc3c6e20b01f022b27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYWRhNTZlM2MzNjkxZjVjMmFhZmQ3MzQxNTU0MWMwNmY1NmQ3OTAyZjA4MDM0YmQ2MDJlMTI0YmJjZmNjZmNhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwNjE5ZTE2YTJiNWRiZTFhODRhNGM0MzdjOGY1YjhhYTBjZWU4YWY2YzFhZDRjOGU3MWFmMTYzMDBlZDg0ZWRjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0OTdhNGQ3MzZkNjMzYzk3NTM3MmI1MDIwZjIwNDg0ZDMzZTZlZTg0ZDhhODI2NzRiMDc5OTJhNWJiMjhlZTU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzOTYzNjEyNjk4MmE2ZWVmYTZmZTBkNTFlNGZkM2M1MGM3YzljMWMyYjk5MGFjNTQ4YjQ5Zjk3ZTcyYTRiNjI0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ea85ba231a44602bbbfee979993b59e",
+      "statement": "Real and drill classification is a structural pair: only incident with real, drill with drill, and test with drill are valid, the roster population is constrained by kind (a test is never on the staff roster, and an agent cannot create a staff incident or staff drill), and each event's fixed label, icon and colour come from EVENT_CLASSIFICATION_PRESENTATIONS.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/contracts.test.ts#L1108-L1154",
+          "version": "repo-lines-v1:sha256:1f748668b1be7ffa7dd4c46bf09b61030893c3baea24b951a90fcc3c85fef673:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNWE4NGRmOGM3OTdmMDg2ZWJmZTdmMWFiOTY5ZTk5ZmNlN2Y4ZmExNzFlY2YzNDI3NTc0ZWYxYTJkN2IzOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NjZmY2E3NmFhZDE3MDU4YWJlNThmNDg3ODdjZTlkMzZmNjQzY2Y3YTE3NDBhN2NjNzA4ZjZmYzhlZThjYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1MGVkYTU1YmU1MjFkMDE3NWZjOTk3N2Q3OWNiZWJjMmM5NGUwNWI0NWRlMDU0NDA0Nzc0Yzk0Yjg0NmRmNjIifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/contracts.test.ts#L631-L670",
+          "version": "repo-lines-v1:sha256:f64fa75ac97ea25d43b2dd0e3dd226c256373c9146d548234155d335db86f859:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZGIyODNhMjA4NTQ1NzRhZjViMDA2YWVjMGNmZTUxZGQ1NDk0MmFmNWE0YmVlM2YwOTI2NmM3ZGVjYzU1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYWZhZDllMzY0N2Y0MzNjZTljN2E5MTliZDEzNmM2MjgxZTMwYTY5OTFmOWQ3YWY3ZjI0MmYzNGMzN2UwMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMjQ1MTIxYjc0ZmI5NjI5ODRjZGFmMWMzYThhN2QxNDg4MjkzOTQ2OTQ5YWVkYTIyNDc0MzIyZDUwYjAwOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxZTJmY2FkMTc2N2QxNzM2NGZkZTNjMTY4NWQ1YWU4MGI5NjI4MjRhYzk0NWEzNTRiMzM1ZDAzZDk1NGE5MDYifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L170-L230",
+          "version": "repo-lines-v1:sha256:a37bd66bceb7ab0328f209cf6cda8f1fab59ba1a1ee9243152d22eca4b0b8930:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiODgyNmI0N2U1NmMxMWY4ZjdkZDUxZWRhYTIzNjc3ZjMyZDQ2MjI1Y2VlNzgzZDUyNzJkNmJiNDM3ZjkyYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMmQ1M2UwOWQxNzQ3NmQzOTk3N2NlZmQwMDYzNzU4YWMyMWVkYmY4ZTZjOGU0YmViYzVjNjdmZTEzNjg1MzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOTdiOTI1YjVjMDI5YzQ1OTkzNTk4MzNlNzJjNGVkNWNmODIyZjAwZjIxOTUyNDM4N2U0OTE0YmUxMmI4OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMjI4NTM1NzNlY2U0ZGJlM2I3OWJmYmIyODYyYTFkNjMyNjZlYjc4YmVkZWY2YzRiNmExNDgzM2E1YmZjZTgifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/event.ts#L60-L170",
+          "version": "repo-lines-v1:sha256:d49d015d033c35121585b91bc00961cd86ab6417269bd0c9addda73d25d970fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhODM1NTJhYjU3MTQ5NGIzOTliMTgxOTk2MjJkYmUzYjM4MjZlYjYxZmNkMWY3NGNmYjEyYWJjZjg4ZTRmNzI2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkYjg4MjZiNDdlNTZjMTFmOGY3ZGQ1MWVkYWEyMzY3N2YzMmQ0NjIyNWNlZTc4M2Q1MjcyZDZiYjQzN2Y5MmIwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5ZGU5OWM2ZjAyNWM4M2EyZTJhNWE4ODc1OWM2YjFhOTdhZDc3ZjMyYjk1NjI1N2E0YWM1YTgwMWQ1NjU3NGRiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkYTk0ZGViN2M1OTdiNTkxM2IxNGM1ZTI1YzU5MTU5MmFkMTZlYjZkMTg0MDZiMzcwOTBlZWJmZDY0MTUxMGI5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbb75275d6f747d4abe9a38d7818474e",
+      "statement": "A drill never renders as a real incident: the notification renderer derives the classification marker from the event kind (INCIDENT only for an incident, DRILL otherwise), drill catalogs differ from real catalogs only in mode and marker, and a template whose mode or marker is inconsistent with its event is refused by the contract.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/contracts.test.ts#L700-L720",
+          "version": "repo-lines-v1:sha256:ea6eee32ccca451ea6c06169e8ef98ef673322eb09c8826656596261d5ea5185:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNDYyNWI3ZGRhYjBmZWJmZjUxMmJkZjAxZWNjYjM3OTI0OGQwYjY3ZDU3Y2Y5NjZhNDY5YjM0ZWI1ZWUxM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViZTEwNjAzMTkwNTQwYzI3ZjEzNGNiN2YxNWQzNDY1MWQ1MzIwYWM2ZjEzOGY3Zjk5ZTdmYTllNTY0ODgyNzkifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/default-templates.test.ts#L20-L45",
+          "version": "repo-lines-v1:sha256:c9e829d888576a296eeab281863ce0d146736e66a836de5580adae1ecb6e7888:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMjNlZDQxNzkxOGMyM2RmYjI0MmU5YWM3MzdlYWRhMTBhZDkyZmI3NjY0MWViNGY3Y2YzODcyYzRiOTE1YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczOTBmYTYzZjU1MmVmODc4OTBjMGZkYzA4ZmQ2MzE3M2JkMTlmNDQzNzY0ZjY1NGFiNWYwYTM3MTI2ODU3ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNTBjMmE3MmIxMzk0NTA5YzhmOTNiOWY5NWJhN2Y5Zjc1NzNkYjY3Y2NhYmE1NjFlMjkzYzQ4ZGRiNjhmNTgifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/render.ts#L280-L300",
+          "version": "repo-lines-v1:sha256:81e6290be93a48ab607b303ac245be0cff2fa89624c3d139b5f15fa737bd038c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNjFmOGU4YjhjYWRhZTFlOTkyYzUyZTlmNDVmMGY0OWQ4OTMxM2E3YWYxNjc5Njg4YmVmNWMwZDRlZGI0N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNDliMDBhYzQ2NWE3MDdlMzUwOTgzMjQ2NTA5NzEyNTk2NWZhZWQ2YzczOWFhMGEzOWE1OTVmZTVlOWIyYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMmU1MDVkMzYyMzBjNjE0MGQ5YmQ3NjgzYWZlNTM4MjMwZjNiN2M4ZTI0MjUyZTZhZmRhN2FhN2RkOGU2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNjRmZDgzZTU0YTljODJiN2I1ZmMwYmEwMjUxYjFmMzUxMWEyNDcwYWJkMjliY2M5ODdmNTIwMmQ5YTRhYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_558f0170d32f456490b065605f2d2f33",
+      "statement": "Real-versus-drill mismatches fail closed at every boundary: a real event built with a drill template, or a drill event built with a real template, is rejected by the activation preview schema and by the start capability, which writes no event, transition, journal, intent, outbox or idempotency record; the records, PDF, CSV and drill-export paths each repeat the classification check.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L1732-L1815",
+          "version": "repo-lines-v1:sha256:27a60478ccf4c343884b524f62f79936b06d8f74b2ee871694b18414801bf652:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYmE5Zjc1OTgyOTRhOWMxZWE3MjNlNTQwNzlmNDQxMzg0Mjk3NTgzZmQzNjlhNjBhNjIxMjk5Mzg1MWNkMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMzA2YzE5ZDhjOTBhZGRmNGUxNTY3MTUwN2FkN2RmNDMwMWEzNWFjODE5OGRkYjgzODkwYzlhOWM1MTNhYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZDY0ZWFlMmE2OWFmYTNhNWRjY2EwNmQwZjMzNGE2NjljMDU3NTUxY2NlOTNlMmU2NDczYjcwOTM4MDNjOTYifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records.test.ts#L217-L260",
+          "version": "repo-lines-v1:sha256:086b99aae468253f762f08d838f8115ef8148eeec618d4ec35b95529188e7e03:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiODZhMWJlZGU0ZmNiOTYwNzBkOWNmYTFiOWJhYmI1YTY5Y2NmMzk5ODJiZWRmZTViYTNkNjRhNDk3NTUxYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZjczYWM3M2FlN2I3NDE3YzE2NjBjNzZlNWU5MTVjMWFmYmRkMTQyZmFkYWMyNDc5NTVlYjAwZWJjNTNlM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1ODkzYjQ4Yzg2Yjc0YmFiYzkxOTIwMWMzMDEzM2FkZTcxN2U4ZTlkMzdiOThjNjg3OGVmM2Q1Zjg1MjAzN2QifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/csv.test.ts#L138-L145",
+          "version": "repo-lines-v1:sha256:6e8da9feb7fc97ade61cd749e0f0d34fa10c9b92de3e4f315636ecd58e415b4e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk4MmExY2VmNmMwY2M5NmY3YjI0NWJjYTI5NWI5NTE2ZGMxZTRiOTRlZWU2NTg5MjUzNGUyNmJjYzRkMDY1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg1NWFkM2IyYzc3MGUxOTBmMThiYjBiZWE5NGRiNzdmZDBjOTIxNDVlOWMxNDk3NGMxNjM4NTY0NDQ3NDQ3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVmZDQ4OGUyZWQxM2RhYmZkNjBkMmQ3MzM1NDhiYTc4MTJhYWYxZjk0ZWFiNWY3YWUzMzhhOTkyOWM0MmUyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYyN2M5NDg0ODA5YTA1Mzc0MzRmZTg1ZGM5ZTA2OGQzNGU1NGVmYzUyN2NmMTA2ZmMwOTVjZjkyNGMwNzJhMCJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.test.ts#L430-L440",
+          "version": "repo-lines-v1:sha256:0576b012c21c926ff1970761aa9a4350836882cf54a512fa761af44fe0f55529:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNDAxMGQyMDA2MTNmZDIwMzg5MDE2YzQ4OWYwNzhmYWE5MDgyNGY1ZTJmMjg4ZTNkZjRhYzM1OTliMDQ3ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYjJlYzI3ZGIyODJhNmUyZGUzNmVlMGIwZDI3ZmEzYTYwYTU5ZmY4YjBhZjBiYWVkYzA5ZWFmNDI5ODdlZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzMGM1OGE5MTcwNWFhODYzZTdmZDIzOTJkZGE0ZGNhYzM0YjQwODQ0ZjQ2NzgxZGNjOWI2M2VlYTM3ZmRjMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMjNiODhjOGZhMDYzNWIzMGRlMWM0ZTk5ZDhjNDAxNTExNWQ3NzVlNzYzYmZmYjBkYjZjNGQ5MzFjZWI5OWUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/snapshot.ts#L139-L170",
+          "version": "repo-lines-v1:sha256:d0def5b0e3992ac72b6f96906c7f3dd899833005e6ee3b3b3e61a81624be7233:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOGRlZDYyYzE4OTU1MGVkYjVmYWZlZjFkMzM5YjQxNGM5YmQ3MGZhN2IwMGRiMzEzMjc4YjY5NDMzNjY1YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NWM1ZjhhZTM4NjJlNmQ5YzRiNDFhZTg3ZjBjNzJhY2NmODhmMDQwYThlZDg1YmY3OTc2ZDg2NTg0YzEyNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmOWJhNWQ2OTliN2M1OGQ3MWU1MmIzY2FjM2E3Y2MwZjExMDA2NmNhZDlmZGUwMjE4YWZlOTgxMWNjNTNiYzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_21a0a6ea5de64df189b496bcb15723d8",
+      "statement": "Drill and test events never reach partners: a drill preview carrying a partner count is rejected by the schema, and a drill at an isolated facility is invisible to partner sessions.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-room.database.test.ts#L1019-L1040",
+          "version": "repo-lines-v1:sha256:eec499ce1e51334a0c2db420a23cb964549fc794427e0e06d26c5bf04525e8b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4YTEzMjhjYTE1OTI1NDA1ZDU0ZGI2ZGM1ZGE3NjlhNTc4ZDFiOGZhMDBiYTJkZWFiZjQ5MDk2NDEwYzgyMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MDUyNDRmNzFjZGFkYjg0ODI2Y2ExNzJiMTlhODMxNGRlODg4MDJiZTk4YzEwYjg2NDM0OWMyMDdjNzAwNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMWZjM2E0NmYwY2RhMTY1ZDY0NmRmNTk3Y2Y2ODQ3YWFiOTNhNjJkYzQ3NDc3ZDQ2Yzc2ZjJhODc1NjE1NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0YjVjMGNlNGU5ODA1NGMwYjdkMTM2ZTZlZWIzMWQ0ODgwMTU1NmRkMWU0YTViYWU5NjRiMTRlOWNjMTNlYjQifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L2105-L2113",
+          "version": "repo-lines-v1:sha256:14562ea48f603403a5dfdc0fdc0427f24bce483e9bf45d5d63d67911cb896120:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQxMWU3MWI3NzFkOTJhODY0YmU3YzZhYWEzNmY3MmM0Mjg1YTQxNzY0N2EyNThhYmE0M2RkNjQzMTQyYjUxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI4OTA5M2Y2YTQzZjc4ZTE5ZGY1YzlkYWQ4ZDg5MzMxYzBmNjU1Mzg5NTE3ZTA2ZTAyOTI1N2I1ZGM1NzIwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Y0MWU0ZGQxZGFmYWQyZjQ2NTdiZWI0YjhmYzdiNjEyYTdiZjE0MGMyMzMxOThiM2RjMTg0YmQwZTU3ZmI4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb88ebf39759480b82253e87844d569c",
+      "statement": "The journal is append-only: the ordinary append input schema refuses any supersedes value, corrections and redactions are new entries that carry correction or redaction provenance, system lifecycle facts cannot be superseded, posts are refused on draft events, and ordinary posts are refused on closed events.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts#L456-L510",
+          "version": "repo-lines-v1:sha256:b47c387888af0713985054b84107f670733ca7a5441c226c32a99bc7d9cc7b05:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZDNkNTE4ZmQ0NzNhODBlYWFlMzIxOTY0ZjRlOWZiMDg2OTFmZTg4Y2UwZjc3Y2QzOGE0MDA4OGM5ZTMxNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZDRkYmI0NTQ0ZTRlNDUzYWJjMGQ0NmQyMjc5ZTFjZDEwMWU1MjExM2I2YWY2NGM2YjYzNjhjYmUzNTJkZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZWFiY2QxMjE4Nzc0NzM1ZTBmMGNkMmVhYjM0NzRmZWFhZGYzNzNkNmU2M2M3MzA1MzMzNzZjNGFiOTM4MDMifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/journal.ts#L871-L935",
+          "version": "repo-lines-v1:sha256:2b576efcb5ae76651b6649759a73cce73afc7ba5073cab6e4a270bd4a41353ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwYmNiYTM4NzUyZTBlZDA5ZDQxZjY5MWE0ZTQxMDkyYWRjYjRmNTA1ZDQ5YmY2MjFhNmY5YzM3MWY1YjUxOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMDlhOWI2ODA2NGU1NzZjYzU0NDYwM2ZkMTBmMzk2MjIxOGY5M2U3NjQyYjVmYTk5MzQ3NzA3MmQ5ZWNlNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZjk0YTBiNGZjN2EyYTE2N2RlMzdkMGVmZmY5OGI3MmMxN2FjZmI3ZjU3MDAzZGRjM2FkY2I3MWFiMGUyYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExYWViZGEwN2EwNjlhNzVhYzRhYWMwN2MyNjExOTFiNzk4NGYyZjZiOTY2NTNlYWEzY2JmNjU1OTg5YjRmMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cab8b0c9e33f4015afa54865ca8817d6",
+      "statement": "The event room header reports viewerManagesLifecycle, which is false for campus participants and partners, so partner sessions may follow, join and post in the room but the engine refuses them every start, all-clear, reactivation, close and correction capability.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-room.database.test.ts#L978-L1018",
+          "version": "repo-lines-v1:sha256:c024a66e783ba176d4f4189d7e5e1f8619d04451d6765b9688ee8dd6d1e23a99:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjVkYmQyMzgzMjI5YTcyZmRiZGE1M2UzM2RmODQ4YWRmMjM4YzdkNDBkMTc2ZDcxZTZkNWI1NTMwNDI0MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NzdkMWNiMjE2OGRjNTM3YWNjNzBmYzIzYWQwNzFjNmZmZjRiMDY1MmRmNDZkNzlkNWNjYjI3YTgzOGM5ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5OWEwODAyNDA3OTc3MDFmZjFmZDBlNzAwYWM4ODdmMDlhMjFmNGI4M2ZkZTIwMWY2MjhkM2RiYTBjYTRjZmYifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-room.ts#L439-L470",
+          "version": "repo-lines-v1:sha256:f9741dde23f7fa1e268285a38480af799080ce1e83a623e8ac203f47a1405e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMmRmODExYTA4M2YyNjk2NDY2YmI3ODJjMmY0YmZiNTAxODY3NDk1MGZmNGM1MDk0OGNhZTFjZmViODBkOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0YmI2YjZkM2JmNmYxM2Y5ODE3NmFjODhhZTA5ZWUyMWU4OWUwNWQyNjQ0MTZjZmE0ZDA4MjdhYTAyM2M1ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMmFhZGY4Y2E2NWUyNmFhODMxYjJiMGRiMzNhYTIyYzEwMDk5NjFiYjQ1MmJiNDdhNGM4N2UzNGVmZDYxNTAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

@@ -1,17 +1,48 @@
 ---
 type: Quickstart
 title: PSD EOC wiki quickstart
-description: Entry point to the OpenWiki knowledge base for psd-eoc, an open-source school-district emergency notification platform. Gives a product and architecture overview, a task-routing table from change intent to wiki page, source entry points, focused tests and validation commands, plus links to every major section.
+description: Entry point to the OpenWiki knowledge base for psd-eoc, an open-source school-district emergency notification platform. Gives a product and architecture overview, the two safety rules, a task-routing table from change intent to wiki page, source entry points, focused tests and validation commands, working conventions, and links to every major section.
 tags: [quickstart, navigation, psd-eoc]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:00.380Z
+sources:
+  - id: openwiki-source-312c98635de59af0c05a08b2
+    resource: repo://.claude/rules/mobile.md
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-48b66d532319d4a443905cb3
+    resource: repo://.github/workflows/terraform.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-14419246c775fb65c85c445e
+    resource: repo://docs/CONFIGURATION.md
+  - id: openwiki-source-a44d362c55971b591e98557a
+    resource: repo://docs/INTEGRATIONS.md
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
+  - id: openwiki-source-5cc19039a2a3fd12c19a62a0
+    resource: repo://packages/contracts/src/human-only.ts
+  - id: openwiki-source-e9ba3ba5d386919c0f0cf2bc
+    resource: repo://packages/server/lib/capabilities/engine.ts
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+  - id: openwiki-source-9acb7c1bc2aa9e7635fcbb57
+    resource: repo://scripts/test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
 ---
 
 # PSD EOC wiki quickstart
 
-PSD EOC is an open-source emergency notification and operations platform for school districts. Authenticated staff activate an incident or drill, the system notifies staff over push, email and SMS, staff collaborate in a live event room, and everything lands in append-only records. It documents and notifies; it never contacts emergency services (call 911 first). Any district runs it on its own AWS account and Google Workspace, so district identity is configuration, never source.
+PSD EOC is an open-source emergency notification and operations platform for school districts. Authenticated staff activate an incident or drill, the system notifies staff over push, email and SMS, staff collaborate in a live event room, and everything lands in append-only records. It is staff-only: it holds no student data. It documents and notifies; it never contacts emergency services (call 911 first). Any district runs it on its own AWS account and Google Workspace, so district identity is configuration, never source.
 
 Two rules shape every change (details in [architecture overview](architecture/overview.md)): automation may never start a real incident, send a real notification, issue a real all-clear or close a real event (`packages/contracts/src/human-only.ts`), and real versus drill must never blur. Source and tests outrank this wiki; the repo's own docs (`AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/CONFIGURATION.md`, `docs/INTEGRATIONS.md`) remain authoritative for policy.
 
 ## Map of the wiki
+
+The map follows the hierarchy: architecture, domain, integrations, operations, and testing. Start with the architecture overview, then go to the section that owns your change.
 
 | Section | Page | Covers |
 | --- | --- | --- |
@@ -32,9 +63,9 @@ Two rules shape every change (details in [architecture overview](architecture/ov
 | Integrations | [Channel workers](integrations/channel-workers.md) | Email, SMS and push workers, retries, provider adapters |
 | Integrations | [Agent API and MCP](integrations/agent-api-and-mcp.md) | Agent keys, REST gateway, rate limits, MCP server |
 | Integrations | [Mobile app](integrations/mobile-app.md) | Expo app, secure session, partner agency sign-in with its device passkey, event room title, push registration, E2E |
+| Operations | [Configuration and readiness](operations/configuration-and-readiness.md) | Tenant manifest, env, readiness register, runbooks, doc drift |
 | Operations | [Infrastructure](operations/infrastructure.md) | CDK stack, Lambdas, monitoring, GCP, deploy rules, partner responder Cognito pool (Terraform), Terraform migration plan |
 | Operations | [Terraform state bootstrap and CI](operations/terraform-ci-pipeline.md) | `state-bootstrap` root (state bucket, plan and apply OIDC roles, permissions boundary), the `terraform.yml` plan-on-main and production-approved apply workflow |
-| Operations | [Configuration and readiness](operations/configuration-and-readiness.md) | Tenant manifest, env, readiness register, runbooks, doc drift |
 | Testing | [Verification and testing](testing/verification-and-testing.md) | `bun run check`, sharded tests, database tests, CI jobs |
 
 ## Task routing
@@ -71,20 +102,36 @@ Run commands from the repository root with Bun. Tests ending in `.database.test.
 | Partner responder user pool (Terraform stateful root) and its three `PartnerUserPool*` stack parameters | [Infrastructure](operations/infrastructure.md#partner-first-responder-directory-terraform-stateful-root) | `infra/terraform/stateful/main.tf`, `infra/terraform/stateful/outputs.tf`, `infra/src/stack/psd-eoc-stack.ts` | `aws_cognito_user_pool.partner` (DEVELOPER SES `email_configuration`), `aws_sesv2_configuration_set.cognito`, `aws_cognito_user_pool_client.server`, `ses_identity_domain`, `ses_region`, `partner_email_from_address`, `stack_parameters`, `ShouldUsePartnerUserPool` | `infra/terraform/stateful/tests/partner_user_pool.tftest.hcl` (runs `partner_pool_plan`, `unverified_ses_identity_is_refused`, `from_address_outside_identity_is_refused`, `owner_requires_a_dotted_domain`), `infra/test/stack/psd-eoc-stack.test.ts` (`partner user pool boundary`) | `bun run verify:terraform` (credential-free; plus the stack test above) |
 | Partner account mail (invitation, expiry notice, quarterly review), its SES configuration set, and its bounce routing | [Partner access](domain/partner-access.md#partner-mail) | `packages/server/lib/partners/providers.ts`, `infra/src/config.ts`, `infra/src/stack/psd-eoc-stack.ts` | `SesPartnerMailer`, `resolvePartnerProviders`, `SES_PARTNER_CONFIGURATION_SET_NAME`, `PartnerEmailConfigurationSet`, `PartnerEmailEventsTopic` | `packages/server/lib/partners/providers.test.ts`, `infra/test/stack/psd-eoc-stack.test.ts` (`configured-unverified provider readiness boundary`; the SES destination ordering is in `enables the SES configuration set and wires encrypted signed evidence`) | `bun test packages/server/lib/partners/providers.test.ts` (add the stack test for stack or IAM changes) |
 | SES sending readiness (identity, DKIM, MAIL FROM `bounce.<domain>`, the `psd-eoc-transactional` and `psd-eoc-production-partner` sets), SES test send | [Infrastructure](operations/infrastructure.md#ses-readiness-check) | `infra/src/ops/ses-verification.ts`, `infra/src/ops/ses-common.ts`, `scripts/ops/ses-verification.ts` | `verificationMain`, `CHECKED_CONFIGURATION_SET_NAMES`, `configurationSetFailures`, `sourceIdentityFailures`, `SES_REQUIRED_EVENT_TYPES`, `SES_MAIL_FROM_DOMAIN`, `SES_PARTNER_CONFIGURATION_SET_NAME`, `getConfigurationSet` | `infra/test/ses-operations.test.ts` | `bun test infra/test/ses-operations.test.ts` (read-only; never run `--send-test` to validate) |
-| Tenant config, env vars, readiness register, runbooks | [Configuration and readiness](operations/configuration-and-readiness.md) | `infra/cdk.local.example.json`, `packages/server/lib/config/deployment.ts`, `docs/CONFIGURATION.md` | `readTenantContext`, `applicationOrigin` | `scripts/verify-documentation.test.ts`, `infra/test/tenant-context.test.ts` | `bun run verify:docs` and `bun run verify:config` |
+| Tenant config, env vars, readiness register, runbooks | [Configuration and readiness](operations/configuration-and-readiness.md) | `infra/cdk.local.example.json`, `infra/src/tenant-context.ts`, `packages/server/lib/config/deployment.ts`, `docs/CONFIGURATION.md` | `readTenantContext`, `applicationOrigin` | `scripts/verify-documentation.test.ts`, `infra/test/tenant-context.test.ts` | `bun run verify:docs` and `bun run verify:config` |
 | Test harness, CI gate, synthetic database | [Verification and testing](testing/verification-and-testing.md) | `scripts/test.ts`, `scripts/test-database.ts`, `.github/workflows/ci.yml` | `discoverTestFiles`, `balanceShards`, `selectTestFiles` | `scripts/test.test.ts`, `scripts/test-database.test.ts` | `bun test scripts/test.test.ts scripts/test-database.test.ts` |
 
-Typecheck one workspace with `bun run --cwd packages/server typecheck` (or `packages/contracts`, `packages/mcp`, `packages/mobile`, `workers`, `infra`). The complete gate is `bun run check`; it is expensive (needs Docker, a synthetic PostgreSQL and Poppler) and is warranted only for cross-package or pre-merge verification.
+Typecheck one workspace with `bun run --cwd packages/server typecheck` (or `packages/contracts`, `packages/mcp`, `packages/mobile`, `workers`, `infra`).
+
+## Validation commands
+
+Use the narrowest command from the table that proves your change, then widen before merge. The repository's own commands are the reference ([AGENTS.md](../AGENTS.md#commands) in the repo root):
+
+```sh
+bun install --frozen-lockfile
+bun run test:db:start   # export the TEST_DATABASE_URL it prints
+bun run test:db:migrate
+bun run test:db:seed
+bun run check           # the complete gate
+bun run test:db:stop
+```
+
+`bun run check` runs formatting, lint with zero warnings, `verify:config`, `verify:docs`, `verify:terraform`, every workspace typecheck, the server build, and the full test gate. It needs Docker, a synthetic PostgreSQL and Poppler's `pdftotext`, and is warranted for cross-package or pre-merge verification. `bun run test:unit` is a database-free diagnostic subset; it is not a substitute for `bun run check`. `bun run test:web` starts a dev server for manual use, never exits, and asserts nothing.
 
 ## Working conventions
 
-- Contracts first: change `packages/contracts` (Zod) before consumers; there is one capability layer shared by web, REST, MCP and mobile ([capability engine](architecture/capability-engine.md)).
-- Never edit an applied migration or run a down migration; journals, audit and delivery evidence are append-only ([data model](domain/data-model.md)).
-- No district literals in `.ts` source; tenant values live in git-ignored `infra/cdk.local.json` ([configuration and readiness](operations/configuration-and-readiness.md)).
-- Deployment follows psd-dev-standards 08: the CDK stack deploys only by a human's local `cdk deploy`, and no workflow deploys it. Terraform applies only from CI behind the GitHub `production` environment approval; that pipeline is built and the readiness register records its production applies, including a partial one (2026-10-24) and a 2026-11-01 apply that created the partner user pool after an earlier failure. The one local Terraform apply is the product owner's one-time `state-bootstrap` run ([infrastructure](operations/infrastructure.md#deploy-model-and-ordering), [Terraform state bootstrap and CI](operations/terraform-ci-pipeline.md)).
+- Contracts first: change `packages/contracts` (Zod) before consumers; there is one capability layer shared by web, REST, MCP and mobile ([capability engine](architecture/capability-engine.md)). Never add a side-door mutation path.
+- Bun only: use `bun install`, `bun run` and `bun test`; do not use npm, npx or node. Fix the thing you were sent for, and any adjacent bug you find, in the same change.
+- Never edit an applied migration or run a down migration; journals, audit and delivery evidence are append-only, and corrections are superseding entries ([data model](domain/data-model.md)).
+- Tenant configuration: district names, domains, addresses, Google Group addresses, AWS account IDs, regions, bundle identifiers, store IDs, OAuth client IDs and stack names are configuration (environment variables, deployment parameters or database rows), never literals in source. The AWS account ID, the SMS support phone and the Google Cloud billing account live only in git-ignored `infra/cdk.local.json` (shape: `infra/cdk.local.example.json`; see [configuration and readiness](operations/configuration-and-readiness.md)). The remaining literals are deliberate (the mobile bundle identifier and keychain service names, applied migrations, and leak-detector assertions); do not add to them. Test fixtures use invented districts, schools and people.
+- Deployment follows psd-dev-standards 08. Terraform applies only from CI, behind the GitHub `production` environment approval (`.github/workflows/terraform.yml`). The CDK stack deploys only by a human's locally authenticated, short-lived `cdk deploy`; no workflow deploys it. The one local Terraform apply is the product owner's one-time `state-bootstrap` run. Agents never run `apply`, `deploy` or `import` against a real account; they prepare the change and the exact command, and verify afterwards ([infrastructure](operations/infrastructure.md#deploy-model-and-ordering), [Terraform state bootstrap and CI](operations/terraform-ci-pipeline.md)). The readiness register ([operational readiness](../docs/INTEGRATIONS.md)) records the production applies, including the 2026-10-24 partner-pool apply that failed and the approved 2026-11-01 apply that created the partner user pool after those failures.
 - GitHub Actions `uses:` references are pinned to full commit SHAs with a version comment; keep new or bumped actions pinned the same way ([verification and testing](testing/verification-and-testing.md#ci-githubworkflowsciyml)).
 - Mobile changes must land and be verified on both iOS and Android; platform-conditional code needs a stated reason (committed agent rule `.claude/rules/mobile.md`; see [mobile app](integrations/mobile-app.md#change-guidance)).
-- Do not hand-edit this wiki's generated pages; the OpenWiki workflow (`.github/workflows/openwiki-update.yml`) regenerates them.
+- OpenWiki retrieval: query the wiki just in time, when a task needs unfamiliar architecture or a source reading leaves a real question, not as startup reading. Source and tests are authoritative. Do not hand-edit this wiki's generated pages; the OpenWiki workflow (`.github/workflows/openwiki-update.yml`) regenerates them.
 
 ## Backlog
 

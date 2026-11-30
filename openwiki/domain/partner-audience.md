@@ -3,7 +3,6 @@ type: Domain Concept
 title: "Partner audience: planning, pinning, and the partner notification slice"
 description: "How a live incident's activation preview resolves the admitted partners it would alert, pins that set, and writes a partner notification slice beside the staff send, and how each channel reaches that set at send time."
 tags: [partner-access, notifications, audience, activation, population]
-timestamp: 2026-10-26T15:24:18-07:00
 openwiki:
   roles: [domain, workflow, architecture]
   change_kinds: [lifecycle, persistence, population, integration]
@@ -47,6 +46,43 @@ openwiki:
     - At send time each channel reaches only pinned partners whose admission, account, device or consent is still live; a partner bounce never suppresses a staff address.
   validation_commands:
     - bun test packages/server/lib/capabilities/events.test.ts packages/server/lib/notify/email-runtime-store.test.ts
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:00.380Z
+sources:
+  - id: openwiki-source-a4006ab2ccb729c11f8ebecb
+    resource: repo://packages/contracts/src/event.ts
+  - id: openwiki-source-93861ec35c61071b2e56e3b7
+    resource: repo://packages/contracts/src/roster.ts
+  - id: openwiki-source-4b18ec80b70406acd9cdd24f
+    resource: repo://packages/server/app/api/webhooks/ses/runtime.ts
+  - id: openwiki-source-d29c10dba6d36129f246e174
+    resource: repo://packages/server/db/schema/roster.ts
+  - id: openwiki-source-936c38f4cc13f6d12cdd7c48
+    resource: repo://packages/server/e2e/partner-access.flow.ts
+  - id: openwiki-source-e28b3a6d681ec3d89e1aa9bf
+    resource: repo://packages/server/lib/capabilities/devices.ts
+  - id: openwiki-source-de1bde246bafeeed5ea06e1e
+    resource: repo://packages/server/lib/capabilities/events.test.ts
+  - id: openwiki-source-d85794b7dd28b47496319ae9
+    resource: repo://packages/server/lib/capabilities/events.ts
+  - id: openwiki-source-c6a2ed6fbf57ab8ae5ebe82c
+    resource: repo://packages/server/lib/capabilities/journal.ts
+  - id: openwiki-source-9622a1a44be976c82f61e1e2
+    resource: repo://packages/server/lib/capabilities/start-preview.ts
+  - id: openwiki-source-b748a32da326b791e17f7dde
+    resource: repo://packages/server/lib/notify/email-runtime-store.ts
+  - id: openwiki-source-fb13e22d752b763d8be4b420
+    resource: repo://packages/server/lib/notify/sms-policy.ts
+  - id: openwiki-source-8d0ef3a58ddaf92f02a49f1d
+    resource: repo://packages/server/lib/partners/audience.ts
+  - id: openwiki-source-10cbd546f1016edbe902acd9
+    resource: repo://packages/server/lib/partners/delivery.database.test.ts
+  - id: openwiki-source-74670995e455da61fbfc0c35
+    resource: repo://packages/server/lib/partners/delivery.ts
+  - id: openwiki-source-7217cf91f1ce70787df8ae7c
+    resource: repo://workers/email/ses-events.ts
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
 ---
 
 # Partner audience: planning, pinning, and the partner notification slice
@@ -97,7 +133,7 @@ All-clear and reactivation do not re-resolve partners. `journal.ts` copies `part
 
 ## Delivery: reaching the pinned partners at send time
 
-`packages/server/lib/partners/delivery.ts` resolves a partner batch; each runtime store routes a batch whose population is `partner` there instead of through a roster snapshot (`isRosteredDispatchBatch` decides the route).
+`packages/server/lib/partners/delivery.ts` resolves a partner batch. Each runtime store sends a batch that names no roster snapshot there instead of through a roster snapshot: push and SMS test `isRosteredDispatchBatch` (`packages/contracts/src/notification.ts`), and the email store tests `rosterPopulation === 'partner'` directly.
 
 | Channel | Endpoint | Planned count | Source |
 | --- | --- | --- | --- |
@@ -105,15 +141,17 @@ All-clear and reactivation do not re-resolve partners. `journal.ts` copies `part
 | Push | The partner's own live device registrations, one per device | 0 (more than planned is allowed, as for staff) | `resolvePartnerPushEndpoints` |
 | SMS | The partner's own active consent, newest per partner | 0 (exact-count equality applies to staff batches only) | `resolvePartnerSmsEndpoints` |
 
-Each endpoint is recorded once as a `partner_endpoints` row, and every attempt binds to it through `partner_endpoint_id`. Nobody is sent to whose admission ended or expired after activation, whose account is disabled, whose device was revoked, unregistered or re-enrolled, whose consent was withdrawn, or whose address is suppressed; they stay in the paging list so later pages do not shift. Push eligibility re-checks the admission and device ownership on the database clock: `/api/devices/internal/push-endpoint-eligibility` answers a partner endpoint through `loadDrizzlePartnerPushEndpointSendEligibility` (`packages/server/lib/capabilities/devices.ts`) instead of null, and a latest partner endpoint status (an invalidation) overrides it. A partner's invalidated push token is retired and cannot be re-registered as live.
+Each endpoint is recorded once as a `partner_endpoints` row, and every attempt binds to it through `partner_endpoint_id`. Nobody is sent to whose admission ended or expired after activation, whose account is disabled, whose device was revoked, unregistered or re-enrolled, whose consent was withdrawn, or whose address is suppressed; they stay in the paging list so later pages do not shift. Push eligibility re-checks the admission and device ownership on the database clock: `/api/devices/internal/push-endpoint-eligibility` answers a partner endpoint through `loadDrizzlePartnerPushEndpointSendEligibility` (`packages/server/lib/capabilities/devices.ts`) instead of null, and a latest partner endpoint status (an invalidation) overrides it.
 
 Partner alerts are sent under the partner SES set (`SES_PARTNER_CONFIGURATION_SET_NAME`), so their SES facts reach the signed callback. `workers/email/ses-events.ts` accepts a correlated event from either set and reports which one as `configurationSetName`. Account mail on the partner set (invitations, expiry notices, access reviews) carries no alert tags and raises `UNTRACKED_MAIL`, which the callback acknowledges with 204 and records nothing for. The callback also requires an event's set to match its attempt's population, so a partner bounce, complaint or reject records an endpoint status for the partner endpoint only, and a staff address is never suppressed by it. Partner suppression reads partner facts only. See [partner access](partner-access.md#partner-mail) for account mail and [notification pipeline](notification-pipeline.md) for the callback.
+
+Two gates hold a partner slice to a live incident and to a human decision. `assertPartnerBatch` refuses any partner batch whose population is not `partner`, whose channel is not the channel being resolved, or whose event is not an `incident` in `real` mode, so a drill batch that somehow named partners fails with `PARTNER_BATCH_INVALID`. The slice also inherits the staff intent's human authorization (`authorization: staff.authorization` in `events.test.ts`), and the email store's `assertEmailBatch` accepts only `human-confirmed` or `human-confirmed-lifecycle` batches. Automation cannot create a partner slice: the slice exists only inside a human-confirmed capability request (see [architecture overview](../architecture/overview.md#automation-never-does)).
 
 ## Status and known gaps
 
 - **Settings are read at planning** and decide the pinned set; the confirmed send, all-clear and reactivation reach exactly that set.
 - **More than 1,200 admitted partners** pins the first 1,200 in admission order and logs the overflow; it never blocks the staff activation.
-- **Partner STOP is recorded locally (#637).** A partner's STOP is written against their partner endpoint as a disabled `SMS_OPTED_OUT` lifecycle fact, when the provider refuses a send to the number or when the scheduled reconciliation finds it on the provider's opt-out list. Opt-outs are read by number across staff and partner facts (`loadSmsPhoneOptOuts` with `includePartnerEndpoints`), so the next partner text batch leaves the partner out without a provider call, and a provider-verified START restores them. Two partners sharing one number opt out together. The partner access page shows this as the Text alerts column ([partner access](partner-access.md#provider-state-on-the-access-page)).
+- **Partner STOP is recorded locally.** A partner's STOP is written against their partner endpoint as a disabled `SMS_OPTED_OUT` lifecycle fact, when the provider refuses a send to the number or when the scheduled reconciliation finds it on the provider's opt-out list. Opt-outs are read by number across staff and partner facts (`loadSmsPhoneOptOuts` with `includePartnerEndpoints`), so the next partner text batch leaves the partner out without a provider call, and a provider-verified START restores them. Two partners sharing one number opt out together. The partner access page shows this as the Text alerts column ([partner access](partner-access.md#provider-state-on-the-access-page)). The behavior is covered by `delivery.database.test.ts` (`a partner’s STOP is recorded locally, so the next batch leaves them out without a provider call`) and by the browser flow `packages/server/e2e/partner-access.flow.ts` (`a partner who replied STOP shows as opted out of texts`, which the seeding in `e2e/run.ts` sets up).
 - **Summary PDF** labels a partner intent `(partners)` in its notification-intent heading (`packages/server/lib/capabilities/records/pdf.ts`); partner push and text attempts are left out of the plan comparison, like late-enrolled staff devices ([media, records and audit](media-records-and-audit.md)).
 
 ## Change navigation
@@ -139,6 +177,8 @@ Partner alerts are sent under the partner SES set (`SES_PARTNER_CONFIGURATION_SE
 | Partner target to provider fact per channel; bounce suppresses partner mail only; liveness | `packages/server/lib/partners/delivery.database.test.ts` | `a live lockdown queues a partner slice for every channel`, `email reaches each admitted partner under the partner set, and a bounce suppresses partner mail only`, `text reaches a partner at their own consented number until they withdraw`, `push reaches a partner’s own live device, and eligibility follows the admission` |
 | Database: slice beside staff in one request; one intent per population; attempts and endpoint status bind only their own endpoint; partner never in roster or event; append-only | `packages/server/drizzle/migration-0063.integration.test.ts` | `a live incident records a partner slice beside its staff intent in one request`, `one request still holds only one intent per population`, `a partner attempt binds only a partner endpoint of its admission`, `partner never enters the roster or an event`, `partner endpoints are append-only` |
 | Browser: lockdown lists partner recipients; drill shows none | `packages/server/e2e/partner-audience.flow.ts` | `lockdown activation lists partner recipients` |
+| Browser: a partner who replied STOP shows as opted out of texts | `packages/server/e2e/partner-access.flow.ts` | `a partner who replied STOP shows as opted out of texts` |
+| Email store accepts a live incident partner slice as a confirmed batch | `packages/server/lib/notify/email-runtime-store.test.ts` | `sends a live incident partner slice like any confirmed batch` |
 
 ## Validation
 
@@ -167,4 +207,3 @@ Schema or migration changes add `bun test packages/server/drizzle/migration-chai
 ## Related
 
 [Partner access](partner-access.md) (who is admitted), [partner alert settings](partner-alert-settings.md) (which real events alert partners), [event lifecycle and activation](event-lifecycle-and-activation.md) (the preview, confirm, and lifecycle paths that carry the slice), [notification pipeline](notification-pipeline.md) (dispatch and the refusals), [roster and audience](roster-and-audience.md) (the staff population that partners are kept out of), and [data model](data-model.md) (the tables and append-only rules).
-

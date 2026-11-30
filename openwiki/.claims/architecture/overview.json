@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:595d52f5793c19f73b1284c0d0eec428166e773933f57f279a29d2512c386c0c",
+  "claims": [
+    {
+      "id": "claim_0ddeb1017ffc4a2a9cc466dcd880b981",
+      "statement": "Every mutation from web pages, mobile REST calls, and agent REST (which MCP wraps) enters the single server capability engine; executeAuditedCapabilityTransaction owns authorization, idempotency, the domain transaction, and append-only audit for normal mutations.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://docs/ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L1187-L1230",
+          "version": "repo-lines-v1:sha256:ebbcd429bfabcb97abadb4e74bfa814a18821c2890e301c89fa7f72f9c6001c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNmNjMTViZmZmZWQ0MWE3ZTM5ZjgyOTA1NmJkZGI0NTEwOTY4NjIwNjg2M2VlNmYzZWE2NTIzNTU3YWUwMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NTlkOTNiYzNlNmU3Y2VmNTBkODhkMzIwNWFiM2NkYTNlNWIxODFkNWM1ZGQ4YmZlZjZjMDJlMzI0NTNjMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2OWJhYjk1YzFjMDA2NzMwNTE3ZDk3OGM3N2JhMzlmZmIwMjgxZjE2OThhNDBhZDI3MzRkZTkwOGE4NjQ5MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMTliNWI2MGQzMDBiNTVhYTJiMWI4M2NmMGYyOWQ2YjFmZTViNGI3ZmVjMzY2MzlkYTNmNzcwZTExNGM1ZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a3dcb9b916a4e3bbe4b04117a75ef73",
+      "statement": "invokeAuthorizedCapabilityHandler is an internal primitive that owns no database transaction, idempotency record, or audit append, and production may import it only at the enumerated source-tested boundaries (audited engine, delivery-state reconciliation, scheduled roster sync, SES webhook ingestion, notification dispatch/reconciliation/SMS policy, and the access-membership sync script).",
+      "evidence": [
+        {
+          "resource": "repo://docs/ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
+        }
+      ]
+    },
+    {
+      "id": "claim_63a1a2ae02f641b3993fb3f7e718780c",
+      "statement": "The capability engine denies by default: before any handler runs it refuses a principal whose kind or request source is not in the capability's invocation policy, and it refuses a partner-scoped session for any capability outside the partner allowlist, using the same generic CAPABILITY_INVOCATION_DENIED refusal.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L420-L444",
+          "version": "repo-lines-v1:sha256:b986d1bf17d227564c8a2ca4020636503610b065d737d41578734289f46eb0b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZTgyMTA5NGM5YWZlYzZhYTM1MDRiOGYyNjAyMjVlNGFkNmIzYjgyZTAxNWY2MmNkYzViNzA3YTc0ZTI4MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxNDEwOTcwOTdlMzE0ZTVhMmIwYzk1ODQ0MTQ4Nzc4YzZlMGNkNDkzOTMxYmQ4OGU4Y2NjYzc4ZjRhZWI2OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0OTE5ZjBhY2UzNTljMmQ2ZjcyMDMyZDRkYmUzNDYwOWE2MTYxNjg4YjM5NWM0ZTlhMjVjZmMxNjBjMWUyMzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58403a9e01f649f78b13055c47cf289e",
+      "statement": "Facility scope is enforced server-side per invocation: a resolved facility outside the authenticated scope is refused with CAPABILITY_SCOPE_DENIED before the handler executes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L886-L910",
+          "version": "repo-lines-v1:sha256:55638f1be7af91e0cbd5f0f49867d6ce9c7965b6fe540f9831e00d3b5c867767:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNWZmNTlhODRlZDczYTJjZDQ2OWFhNGI3N2I5NTg1ZDk3ZGRhMDZiYjEwNzhlMmYwMGQyNDc0YzQ4ZDU3MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyOWI2MzNjMGE4YWQ4NWU3MjdlZjZmNmJlOWE3Nzc1N2UyOGU2ZWYzMDM3MzMwMGZhZjVhZTUwYWRhM2YyNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzOWIyMDcxNTQ3MzU5ZGQ3MjNmNWQ3ZGMzMmE0MGQ5OWFlMmE5ODU4NzJmZDg2MGYxMTk3ZGU2YTU5ODY3YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09083e68a5fd42ab833493dbdc1fd0e0",
+      "statement": "The immutable human-only registry contains exactly four action IDs: start-real-incident, send-real-notification, all-clear, and close-real-event; the registry is a const tuple with a Zod enum and is the single source for protected-action checks.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/human-only.ts#L1-L31",
+          "version": "repo-lines-v1:sha256:fba187e217f782c1a52fbec7021e71d0b31a0a67b2b24fb8ff457196b1dd08a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYmQzZTgyYTAwZWJjNDY5OGMyZTQzODY3YTAxOTg3YTNkYjcxN2NkMTFmNzhhMTE5ZTJlZjBkMjY0ZmRlNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_376da07b07c844d9a1fe16da21368209",
+      "statement": "deriveHumanOnlyActionIds maps lifecycle effects on the staff roster to protected actions (start-event on staff requires send-real-notification plus start-real-incident for incidents; all-clear-event on staff requires all-clear and send-real-notification; close-event on a staff-roster incident requires close-real-event) and derives no protected action for a synthetic roster.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts#L2269-L2305",
+          "version": "repo-lines-v1:sha256:73560300c1752d836a4f6e2d76c73f78b8717605c1c18aa4911474a71747214c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2OTFjYmEyMTA3NjA1OTc3ZmI2NzkyOGYxNGMxZWEyOTI3Nzc3MzU5NTFjZDFjMThjNTY2ODUyNzFlOWRmOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWM5NTU0NDExYjg3NjAzMmVhNmY4MWZhMmM2MTA0OGFiZGE3YTJjMDU2OThmMDJmN2U0MmM4MTM1M2QyYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNDAxMDYxYzk2Y2U0N2RlMzJkMGNlM2NiODc5NGUxOGU1NDNmMDhkZTg3YTk4MGM1ZTEwZDBiMzQwYzcxYWMifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/capability.ts#L1320-L1352",
+          "version": "repo-lines-v1:sha256:185360aa5e34f99cdbe68330aea3b7414c6445fc3336304a4c954c6ed21040ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzI4ODNmNTFlYjVkMzMyMzAwYTMyMDE0Y2ZjZmNhZjhkNWEzNjg0YmNiMTc2ZWZiYjQ5OWYxOWY5YWJlMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4N2JiZDBmOTNiY2Y1ZmE4ODAwYjFlYTkxMTJjZDIxNWQ1ZTk4YmYyY2VlZTBkMWEzMTlmNGM1ZTI5MzViMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNmFkNWFkOThkY2RiMDJjYjdkYWU0OWVjNzE2ZDU3MjcwNTU3ZDkwYjczZTIxZTY4MTE2ZWIwNjcwNDA4ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxYWU5YzU1ZjI1NGRkMGJlODE2OGNkYWE0NTYyNWQzYjQ4N2UxOTcxMGVkMDA2OTU4OWZiYTRkZjE4NGNmOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d28ffe7a139491e897c6ee48e02c775",
+      "statement": "resolveHumanActionRequirement refuses any non-human actor for a lifecycle capability targeting the staff roster, so automation cannot run a staff-roster activation, all-clear, or close even when the particular transition is not itself a named protected action.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts#L2305-L2352",
+          "version": "repo-lines-v1:sha256:dd2fa17358bcda5a568866d7a31cda6dd43ff7c7abb29086f50889c77da6b0b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkZTFlODc0YTU1MmM0YzJmM2U2MzFjMTI1MWJlYzNkOTQzYWRlN2RhMTllNGFlZTQ3YzM0ZmRkNzIwY2U2YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZjcwNzFmYzEwMGY3NzNkMGM1ZTMzNWJhZWU3YmExODllNDMyZmM5M2RmMGQ3NTMwNTFjZjcwNTRmMTY1MzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2df081c0d9ae40e4a62b4e6e5287db54",
+      "statement": "authorizeExecution refuses a non-human actor with HUMAN_ONLY_REQUIRED whenever the derived requirement names a protected action, requires a current human confirmation, and consumes that confirmation exactly once; a reused confirmation is refused with CONFIRMATION_ALREADY_USED.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L886-L960",
+          "version": "repo-lines-v1:sha256:1816a206fe7c35438b148eaa8543a797697fb534893fb42b4af751b822ab7ea0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNWZmNTlhODRlZDczYTJjZDQ2OWFhNGI3N2I5NTg1ZDk3ZGRhMDZiYjEwNzhlMmYwMGQyNDc0YzQ4ZDU3MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4M2VkNmFiZmJkMGU4NWYzNjNiZDljMjkzZTM1MGNjMGIyODMyODAyNTYyMzQwY2E1NzBlYTJiOTQ4NGIxOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzOWIyMDcxNTQ3MzU5ZGQ3MjNmNWQ3ZGMzMmE0MGQ5OWFlMmE5ODU4NzJmZDg2MGYxMTk3ZGU2YTU5ODY3YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYTAxN2E3NzE0NjEzMmZhOWY0YmE4MTVmNDQ0MjRlMmE5NTY5M2I2NGUyNTVlN2Y0ODBmYTBiMTRiZjg4ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d48fe8f638f34cfa861ee02219c5f191",
+      "statement": "The agent REST gateway routes every protected action to its underlying capability so the attempt reaches the engine and is refused there; an unauthenticated attempt on a protected action is audited as human-only-rejection rather than dropped.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/agents/gateway.ts#L166-L200",
+          "version": "repo-lines-v1:sha256:d322d90d88251ba3e18630941f7fb3468372b171c25e1f40bffd91a72e993a5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNWU1Mzg1NWRiZTc3YzM2NWVkN2JmNjU3MDdkMmIwYTk0Njk3MTZiNWVkNzc1OGNlZTdjZmNmZTQzYzFhYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYzQ5MjZmM2U5ZTQ0MGY4ZGViM2Y0ZjljZTMyYzk4MmRkYzMyYzQxZjIzMTg2NmExZDJlNjBjMmUwMWFkNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMmEwNDdlMjEzMDJhZDExNWFhMDMzNWQ2YWY5NGJhOWY1ZDNjMjA5YTZkZDg2NjkwNTQ5NjNkZTcyNWIzZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/human-only.test.ts#L1-L80",
+          "version": "repo-lines-v1:sha256:eb881ae280ae75ea548317a3ff49df2f5db3d93f4d2ad170db5ef7ce44e8e0d5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMGVkYzhmOTA1MTA4YzQzNTQ0YjY5YzZlMDVjYzM5MTA0YzE1NDg2MDFjOGUzOTA1NTRjNzgwMzE0MjU1MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNTQ4NDg0NjI5YmZlMDAwNmU0NzhjZmEyOTFkNGI2NjVmYzhkMTk0ZDg1Y2E2NDE2YzIwZWE1NjE2MTc4MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YjI2ZWQ0YjdjYTE4NWFjY2NlNTg1MTliMmVkMDBiMjhlM2MwNjRhN2VjYzYxYTQwMWQwNDQyY2Y1ZjU1OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2159b2262714c449948f31e73bb6516",
+      "statement": "The MCP tool manifest throws at load time if a protected action is exposed as an MCP tool or appears in a tool input schema, and the MCP agent client refuses protected action IDs locally before building any request.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/agent-client.ts#L351-L372",
+          "version": "repo-lines-v1:sha256:b10103a6c3e7e1bcfa7479745b3c7573970bc88fc328be8aa9cca54999e7b0b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MzUwMjBmZDcyY2ViMzNjYzZlMzljYjVmMjc0MDMxZDA4ODI5NDNkMWUxOTc5MmU1NWM5OGQyZmU0OTQ4ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMWVkYmI3N2UxMDY4Njc5NDdhMjEzMjc2ZjJhZmJhNGQ1OWQzZjBhYjEyNzJkNmIxMDYxZjJhOWFmYjE4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzYmRlNDU0NTczMTJiYTgzZTRlNTZjMTcxNGZjYzEyZDk4OGZiN2E0NThlNWQ4NzMzY2RjODAxNmUzOWUwMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjYTYyZjljNThmM2E3ZGE5OWJjMDhiMmM1ZDI3OGUyN2UyNzVlNTkxOTQ4Mjk0MTY2MzY0ZjlmZTQyOGZkOWQifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/manifest.ts#L131-L180",
+          "version": "repo-lines-v1:sha256:c6d92cd4b6d04d8544c39ce98d4580c21f82f3604b672a726f9e6de24059109f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MTgxNjQ4NDNmYjU4YTJmMDhmZjM0MzVkMjY5NjAwMDBhNzE2YzQ5OTNlNGZjNzBhYmVlMDc1Zjk5Nzc2NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMWNiN2RlOGQxM2VhY2FlMmU5MDNjMTU0OTYyMDUzZmNkNTI2YjczYzg4OTcyZmVlYjBlMjZjMDdmMTIxZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhMDEzNTkwYWYxZDZhY2FmNzY1M2Y3ZDdiY2JhODJmYzVjMGVjM2UyNDE5Njk5NTk3YTZmYzg5N2ZhN2U1NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNGEzYWU0NjJlYzM4MzM2NmU3MDU3YWJkNzk2ZGJkNzBhNTQ2OTZmMzEwMGNkNTdmODQxMmYzYWU2NjlhNzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4708fe9d1954e3dace221ffec824bc6",
+      "statement": "Starting an activation writes the event, its transition, its journal entry, its notification intent, and its outbox row in one database transaction, so an intent and its outbox row cannot disagree.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.test.ts#L1048-L1090",
+          "version": "repo-lines-v1:sha256:883f553bc18615bbada03ff899994d8aa4a916b2767ff65119852b27f8190234:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MGIwYmQ0ZjRkYTM2MmIwOWQ2ZDMwZTA3ZTA1ZWI4MzA0ODgxZDAxNTBhYTY4YWEyNjdjNjEyYjE2NmMzNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYTIyOWIzZDA3MzcxMzgxNmI5YzJiMGI2Y2Y1MDdkYTZlZDYxMGM0ZWM4MTBmYjM2MWUyNzQ5MGE0OWQ1NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZGZjYjNlZjFiYzhhZmY1NDFmN2VlNjZmNTJhOWJlOGQwNDBhODVjODU5OTFjNjczNjk4YmUzMzYwODRlMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMmEzNGIzNGFkY2YxZjhjZjE2NTRmNzlmMzk0ZDNiZmRlY2RlYzMyY2FhMjFlN2Y1ZGRiNTkxOTRiODYxMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59cac451012844e1abf5596c1d92be23",
+      "statement": "After an event capability commits a notification intent, the event runtime polls the outbox as a best-effort post-commit step; that hook never rolls back the committed event or throws, and a row it misses stays pending for a later poll.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/events.ts#L2881-L2960",
+          "version": "repo-lines-v1:sha256:3ab8ccbf52ca319b730bc62bb22a7e0d47fcbc88ab0fd218d1d4b8b0d9eaceb6:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwZDJkZTZiZjQzYzJkZjdjNjIyNDhiOGI3OGJkOGI3ZmNkNGRmMDdlZDFkMTRhNmQxNDE4YzFjNmRmY2RkYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNmVmZmRlNmUwNTkyMjYzNWZmMzZkYzkyM2JiZTFkZWM1MjQ0ZGYzMDgwMDI1NTk0MzgzMzU0MzAyYWE2MjQifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/dispatcher.ts#L2650-L2700",
+          "version": "repo-lines-v1:sha256:7c22ec07578d02a754d778f05f49f08b8d86ef2b551cefa4526fffe31b248672:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZDY1MTI0ZTliMWE0N2QxNDk1MWYwOTBkMjFiNzNlNzFhZWUwMWU5Y2Y1NWMzZjBmM2Y1YTJkN2JmMzRhNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMWM3NzNmMTg1OWIxYmZjNDI5MGFiMWM2MTUzNGFhYTI3ODJjYTUxYWMwODRiZjY4OWViOTZmZjJlNDZkZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYTRkYTQ3NGM0MDE0NGUyOTA1ODY4MDIxM2Q5OThhOWU3N2E4ZDU0Mjg3ZmYyNzQ3N2U5NWZjZWZkZGQ4N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f2fc0a20cab4b5c9f4b6d930c98d0a7",
+      "statement": "dispatchOutbox claims one outbox row, hands its batches to SQS outside any database transaction, and finalizes under a lease fence; a failed handoff is recorded as retryable or terminal, and an unknown handoff outcome is recorded as unknown rather than treated as sent.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/dispatcher.ts#L2457-L2520",
+          "version": "repo-lines-v1:sha256:8260f9050624f923a4cfd219ba3c354bce63dbc7788ab38a1915e89af7816779:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNDViZDZjYzcwM2JjMzBlNDUwNDYzYTUxNjViYjk5NDI3NjM0MmFiMGEyZGQzMmFhZjlhMWY0Yjg5ZGMyZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MDczNTkyYWJhY2ZhMTkzMTBkZjhjYzUyMGFhZjUxZGNiZmE1MzE3MThjYTc4OTQ3NzViNGYxMDVhN2YzMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4Yzk3MWFjOTZkYTAxYjk3ODdlNDBlZjIzZTBiODVjZGFhMTJlMzkwMjYyODgyMGY5MzhkNGE2Zjk1YjI2ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNDY4ZDU5N2M4MzU2OTJlMjFmZjQ3NzE5ZGRkZDg1NjJmZjllOTg2MTllZGM3ODE3MmY1YWViODUzYzE0ODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d187630c43c9486bb7a380413d9876c8",
+      "statement": "The delivery-router Lambda reads only the channel field of each message, forwards the body unchanged to the email, push, or SMS queue, and reports failures per message so one unroutable batch does not retry its siblings.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lambda/delivery-router/index.mjs#L1-L116",
+          "version": "repo-lines-v1:sha256:323adfec8165b547046c7380e5623fd4207cc242bd89ce26f70dc151d807bacd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3dbe942460024f258f37bc4f3b0911ab",
+      "statement": "The CDK stack wires the delivery queue to the delivery-router Lambda with reserved concurrency 5, batch size 10, and reportBatchItemFailures enabled, and grants it send rights only to the email, push, and SMS queues.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1544-L1600",
+          "version": "repo-lines-v1:sha256:6a6566a3a3540a706afd566f95ad4e09e5b9daedac9467e347daf275ad156697:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNjQ3YmQ2MjZlOTlhZmUwNDRmMDg3ZDBlNDAxNGU4MmRhN2MzMGQwYTU0ZjU4OWU3NGVmMDBhNTQyNmU3NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMjc4NGQ1MDAwOWJiMjg4ZTUyMzIzMTJiNTkwZmUyYzYwMDFhMGJiZDMwNGJiYWM1NjVlNTMwNGMxYjFlOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZTdjYzRjMTU1NzM4NmNlMzJjYWY1NDZjZGZkOWU0MDRjNTJjNzA2NzU4YTViMTI2NTMxOWM3OWFiMjViYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNGUwYzNhMWYyOTczNmFkZTliYWNiNTYyZjg1OGZlNjJiNGFmZjZjYTk3ODcxMDhmNGVjNWViZDYwZTllMmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f392e12dfb7a4664b9d78e1514c23734",
+      "statement": "The CDK stack defines an Aurora database cluster, a delivery queue plus per-channel queue pairs (SMS, SMS receipt, push, email) each with a dead-letter queue, SQS-managed encryption, enforced SSL, and removal policy RETAIN, and an App Runner service that serves the application.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1260-L1262",
+          "version": "repo-lines-v1:sha256:8d539f44f4c997f1101913a51a14d0762cdf58335a399e47e6cbc5e7eb3ce5f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWEwMGEwMWY2ODhlYzk4ZGEyYmVlNzgxYjgzOTlkNDJlZWM2MjIxMjQzN2UxZTM4ODRiODRlMDgyMmNjOWRmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjOTc3MjY1NTAxZjkxODRjYTVmYzkwYjcxZWRlNjg0ZTBlNDdlYTY1ZmQyYTUzNWYxYWNiMTQxYzIyYWM5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg2NzY5NWVkNjUyODM0YjcyNTE3Y2U0Nzk5ZDRhNjQ2OGY0MWUwMjA1YjBkOThlYjBkMWE3MDZlNmU1M2Y5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI0ODgxOWQ0ZTBkODA4NTIyYTViMzIyOGYzNTU5N2ZlMmRhMDYwYjMyZjg4NTg5ODBmYmViMWNhNzVhMDI5YiJ9"
+        },
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1296-L1400",
+          "version": "repo-lines-v1:sha256:061a95a7a76e1303046f188d31c8a466e107a7b238b9c109d8cdcc0d81571f1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZGFmZmU3OGUzYjFhMmQwN2I0NDBkODI5ZWQ0YmJkMmZmNDFiNmQwYzBhMzJmZTUwNWQ0ZDg1MGQyZWE1YWUzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0OTViOGM1YmY4NjM3NDM2NzFkZWYzZjYzMGViMjMyZDU5YTdhNjM0YTA3MGZjNDM2ZWVjMzdhODY3NGU2YzMwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3YzVjZDdhOGFkZjRlZmZkMDVmYTE3ZDQ5OGQzOGU4Y2FjOGFhNzA5MTAzNDUzMTdkOGM0YmFjMzIyZDhiYzE3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjNmRkOThkMTNiNmQzZjE4Yjc3ZDIyNzNkY2ZjOThhN2JkMzkwOTQxYjNmODU4ZGIxZGFkNzhlYWY2Y2QyZDMyIn0"
+        },
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L3643-L3650",
+          "version": "repo-lines-v1:sha256:38d56a2f5591da33e47b109c3e929901a37f48adc6bd80bd4a8e5643f3b20fda:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ4OTJhMzI5OTc4MzRkYzVhOTk2ZWJlYzIzZDBmYWI0MmY1MGUzNTAxMTZiYmNlODE4NzFhZDI2YzMzZmZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdiMDI4ZTEyYWM3NzcxODlmNWFjMWIwNDFlZmUzOTMyNjcxYjk1YzFkNjVmZGM1MDJhNGIwMDgwMmY1ZGZmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRhYmU5ZDI2YTIxMzYwYzNhMzk3ZDhlMmM4MDU2YzVjNDUwMWZkOWJmNjVmMGQ4NGQ3ODQwZmUyMzk0OTRiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVjYTgxMjIxNmJmYzlmOGQwNjgxODg5MTkxZTc0Y2Y5ZjM4YTNkZjBhZTdjYWI3MzEzMWZiYjRiYTM2MDE3ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bcd6939400a443e92253f457c7df939",
+      "statement": "The database check constraint notification_intents_classification pairs an incident with real template mode and a staff or partner roster, a drill with drill mode and a staff or synthetic roster, and a test with drill mode and a synthetic roster, so real and drill classification is enforced in storage.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/db/schema/delivery.ts#L146-L160",
+          "version": "repo-lines-v1:sha256:d3a6afacca2553985c4e54cca085d6642fabe96a769bc407eaadcb317225161a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MmRhNjdjOTYyMDg5MmYyMzE3YmZlNmFjODk3YTkwMzM1ZjE0OThjMjYyMjEwOGZmYWZjZWFiMjdkY2RlNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYjIyODQ4MDlmNmU0YjcxYmRmYTA1NTUxYjQ0MDJhYmQ1YWEzYTk2NjIyMDIxNWZhYzNmMmM3YTQ0ODAxNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2YjNiN2Y1YmEyOGM1NzIxMmFiN2ZjYzVlZGI1ZTEwNDZmN2UzMDkzMWZlMTU5N2NlNmQ1MjBjZjEyYTVmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNWUzMjkwYjdiYWYwNzBlNGQwMDA0ZDE2ZGExNjk5YjRjZjU1MDUwYjhhNmI2OWNiMzMwNjFjMDk4NGE1MzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68f8611613a0420c94e75847dcf7b67f",
+      "statement": "Rendered event-type messages carry the marker [INCIDENT] for real traffic and [DRILL] for drill traffic, and the contract rejects a message whose marker does not match its mode or that contains the opposite marker.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/event-type.ts#L495-L520",
+          "version": "repo-lines-v1:sha256:244dc2b0b018092931e9c77114b1a66b80d9d5f78a1d03975e9d1e035898ec09:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNGVhYTUzODJiMjZlMzBmNmM5NmVkMjExZTU4NzU5ZGNjYzlmMzI2YThiOTc4ZTI5MWYzZDM1OGNiYzk1MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZTlhNDc5ZDQxMmI2ZmQyZTNiNzQyMmMwZGM5OWU4NTIzNjU2NDYwMTNjMzk1ODlkZDgzZWNlYWFlZWU4YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNmFmYjc1YWNhYmExMzc0OWJjZDg3Zjc2Mjc2YjYyMjg0NWFhMDQyNjRmZGU2NmU4MWM5YWQxZjk3ZjU5YWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_35198b3dd042481ca14c537b191e1418",
+      "statement": "A database trigger guards event identity and real/drill classification: any change outside status, roster pinning, activation/all-clear/reactivation/closed timestamps, and activation authorization is rejected, and an activated event cannot change its pinned roster.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L1822-L1850",
+          "version": "repo-lines-v1:sha256:4f6facca0aeccd34392f74eb74334ab186a833872a96bf5161ce4bace3a570d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZTliNTMzMDVkMjIwMmQyYjRiODE1MDY0ODE0ZjM3MWE5MTdkOTA1N2YyNmY1Y2FhMGVmMjUyOTIzM2U3NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOGUyNjhhMTA2YTNhMzZlMWZhNDQ0ZGIzMGQwMGQ4MTFlYzZmNjVmZDRjNzViYmJkZTRiYzE1Y2FkNjc5M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3NTg1ZDA0Y2I5NWRiMGRjYTc4ODk4NTZhOWVhMmY4Njg3OGY5OTlmOGZhMjBkNDU0OWRlNDM1NmQxMDNmMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0Y2FjYzhlMDY3YjAxMGM5MmZmMTQwOTNkMTFlNzc2OWQ0N2JmODNkYTMzNzQ1ODIyY2E5NzJmODEzOGFhYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d84b028121f4a54baf41ada127b16c2",
+      "statement": "The initial migration attaches a BEFORE DELETE guard (psd_eoc_reject_delete, which raises an exception) to every public table, so rows in retained tables cannot be deleted.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L1796-L1806",
+          "version": "repo-lines-v1:sha256:92cdd591ebb2b7b18c389e02df4db541c274e609349c9a0ca90fb9621c5f1d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MDBhM2I1NmI2ZjE1YWVhYTAwYmY4YTYwYTcyZmZkYWJjNWRjNDljZDgwNTRkZTJjZTkyZWQwZWY1NTEyMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYTE3MWJlMmIwMTQ0ODY5NTdkZDBhMDg0Y2VhNDkwOTg2M2U4YzMzMDRhMWFiZDJhZGI2ZjI1ZmU4OTVhYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxYmFlNjEwZWJkZTI5M2MxMjYzMDNmY2YxYjVlOGIxYzNlOTI1YWY3Y2NjYTU2MjdjZTczNzNmZDlhM2EwY2EifQ"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L2040-L2056",
+          "version": "repo-lines-v1:sha256:ed08835d66ba71a5281604d5e7ee3dd34d33ace733d4f0e26e074d34f6fff65d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NjAyMTdiMmM3Y2FlYTI3OGIzYmExZmZjMzkzMDA5N2E1MzM1NmJmMTM0OTY4ZTZjYjEzMGVkMzhiMTNjOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkODFlOTk5OWQ0NWQ5OTAwM2U2ZDBlNTZmYjVhMjU4YzA1NTZjYjhjMGU1YzczNzc1ZTg0YTM4MWM2M2QyOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYmEyOTBkNzcyMjEyZmFmYzZmZjM4NTFiNDFlZjdiOTAxMjA3MjQ4OGE1ZmVmZGI4OTZmMjFkN2ViMDY0OWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fe93891dd3243c793abefa28237c345",
+      "statement": "Records are retained and append-only by policy: event journals, audit records, delivery attempts, and evidence are never rewritten, applied migrations are never edited, and no down migration is run; corrections are superseding entries.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://docs/ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b0f40d2c988413e81456d9bdd5a9501",
+      "statement": "The records-retention policy prohibits automated disposition, deletion, purge, retention timers, lifecycle rules, and down migrations, and keeps every event, journal entry, audit fact, delivery fact, drill record, roster snapshot, media object, and export until a separately approved disposition design exists.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6dfec82af6f84096bc278d197e491a5b",
+      "statement": "Channel workers are an at-least-once boundary for already authorized notifications: they may record delivery attempts and hand rendered copy to one provider, may never start, reactivate, all-clear, close, or otherwise mutate an event, and append delivery evidence only through the internal delivery-state route.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/internal/delivery-state/route.ts",
+          "version": "repo-file-v1:sha256:3a363980d622e6fc09f906847b18327d6b2a722809a8f53bddc1e8a9660d17ce"
+        },
+        {
+          "resource": "repo://workers/README.md",
+          "version": "repo-file-v1:sha256:f4c18ab1cfb550c118f3382c27066d9a9d02a81174e2ee9dfc2ebf895e2b4bd7"
+        }
+      ]
+    },
+    {
+      "id": "claim_26d33b6078624351a2eb0806399d91ea",
+      "statement": "Provider acceptance, delivery, and human receipt are separate states: provider-accepted is never recorded as delivered without the contract's delivery proof, ambiguous outcomes are recorded as unknown and not resent, and raw provider responses are never persisted.",
+      "evidence": [
+        {
+          "resource": "repo://workers/README.md",
+          "version": "repo-file-v1:sha256:f4c18ab1cfb550c118f3382c27066d9a9d02a81174e2ee9dfc2ebf895e2b4bd7"
+        }
+      ]
+    },
+    {
+      "id": "claim_16f51c65d2d547b0b098fe577738e5a9",
+      "statement": "The MCP adapter offers stdio and Streamable HTTP transports, calls only the scoped agent REST API with a bearer API key, and has no direct database or provider access.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/agent-client.ts#L380-L395",
+          "version": "repo-lines-v1:sha256:b18632231ffc1573d3e7d33e70fa5acb482a64faa9c54c10d79dd2f2f6761e24:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjN2NmYWYyOGY3ZmQ5ZTZjNTNhMGIxOTIyMGIwYzI5MjlkZThiMTFlY2E3NTIyNTM3M2MyOGExMDkxNjRiZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxM2ZlNzU3ZmM2MjYwZmZmNmYzODNlM2I5MTE5OWUwMjc1N2Y3MTBkYzM0NjA3Y2Y2ZDcwYmZkODk1MGIwNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxODY2NWVkYTkzZmQ0NjNlNjJkYzQ3NzIzMWEzMjA5YmVmZmY2ZGVkMjJjZTM2N2E2NTcyYjY4ZTZmMjhjOTcifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/http.ts#L194-L200",
+          "version": "repo-lines-v1:sha256:e89a3d7a179c7e7f88a10777548b03f781145df383b37897203c5b861154ba01:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUwNTczNzU0ZTIzMzA0ZmJlMWI3Mjc5ODkyY2Q2YWZjZDljM2Q4ODkzMTIyY2M5YWJjYjY5YjQzNGY0OWUwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ4N2Q0ZWYwMDZhYzY5ZThkZTUyYzlmYjEzZDUyNzRmN2I2NmU5YjRlNjJlMjllNzhhZmI4Y2FiYjQyMDNhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgyZjMxNzIxYmJhZGE5NmY3N2E3OWUzZWE5OGQ4MTA4NWFmM2EwNTFiOWFlZmQ1MzNhZTM3Yjk1M2YwMzcyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWI5Njk0YjAxYWE5NTgwNTI5MTczZTVhOTk4YzQ2NjI4ZDk1YWUzNjdmZmFiZTFkZWIyZWNjNjMzYmNjMjJiYyJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/stdio.ts",
+          "version": "repo-file-v1:sha256:d6363f18a36c4ef50f3bfdd419baf079005e5c2f753a9969e32610eb09b0a52b"
+        }
+      ]
+    },
+    {
+      "id": "claim_0841bd03af044774954ec5ef4756435d",
+      "statement": "The mobile app is an Expo SDK 57 application for iOS and Android that presents native UI and calls canonical server APIs rather than forking business rules.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
+        },
+        {
+          "resource": "repo://packages/mobile/package.json#L46-L46",
+          "version": "repo-lines-v1:sha256:fd938006513cfed318525bab8e80df496658da03dde489b78d0c80652dd162ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5MzgwMDY1MTNjZmVkMzE4NTI1YmFiOGU4MGRmNDk2NjU4ZGEwM2RkZTQ4OWI3OGQwYzgwNjUyZGQxNjJlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5MzgwMDY1MTNjZmVkMzE4NTI1YmFiOGU4MGRmNDk2NjU4ZGEwM2RkZTQ4OWI3OGQwYzgwNjUyZGQxNjJlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY5MjFhYTAyYTg2ODI0OGZiNDQ0Y2ZmZTQzOWRiN2U5MWI0NjA5OTYxNzEyZjUyZGVhNjgwN2NjZWVmNThjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE0NWJhZDlhZDA1ODlhZjRlMTc1ZWU4OTUwMTQ0OGEwOGU5MWUwNGViNjc3MmI2MDcyM2Q3NDMyZGIyODVkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb836893941c46d1a5de6521a71a6271",
+      "statement": "Contracts are the single source of truth for domain types and capability signatures: packages/contracts/src re-exports the domain schemas, the capability catalog, and the human-only registry, and cross-package domain changes land there first.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/contracts/src/index.ts#L1-L33",
+          "version": "repo-lines-v1:sha256:0a360f87fb2b20a0deebd580c237c2fda3e4435b5531a6c401127a399edb07a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiYzE4MjQ0YmVlOTQwYWRiODMxOTg5ZDFkMDNiM2NhZGMzMDVkY2YxMTBkODAyNWE4Y2VhOWZkYmI0ZjZhMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MjFiOTA1YTM4YjQyYjBlYzk5Y2YyNWFmYWIyNzEwNmYzYzMzZGU1N2JiNDEyY2IxMWVlNmYyMzllMTY2ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f07148674f464212b7e4bf37ea4147c9",
+      "statement": "The server package is a Next.js 16 application that owns the web pages, REST routes, the capability engine and repositories, the Drizzle schema and migrations, and the transactional outbox.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
+        },
+        {
+          "resource": "repo://packages/server/package.json#L30-L30",
+          "version": "repo-lines-v1:sha256:3fee2423042b4c41b8734c00181c5ad78e5c0fe4461a401e07cf47dd1db846df:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZlZTI0MjMwNDJiNGM0MWI4NzM0YzAwMTgxYzVhZDc4ZTVjMGZlNDQ2MWE0MDFlMDdjZjQ3ZGQxZGI4NDZkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZlZTI0MjMwNDJiNGM0MWI4NzM0YzAwMTgxYzVhZDc4ZTVjMGZlNDQ2MWE0MDFlMDdjZjQ3ZGQxZGI4NDZkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhhOWRhNjA2MzA2MTY5Mjc5YzBmZTI0NDhkOTQxZGMyNWUzZjA3MDZlNmMxYWQzYTMwYjU1NWE4NWE4NGIzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJhZmZiOGZiMmJiZTc5NmE2M2NjM2JkNWYyZjc3YmE1Yzc3NTUyN2Y5YWU4YmZmMzVmMTc5ZDQ3YTQxNzllMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcfda5dc79f34eae8b258b63bc7a2ee2",
+      "statement": "The CDK stack deploys only by a human's local cdk deploy from a short-lived AWS session, no workflow deploys CDK, and Terraform applies only from CI behind the GitHub production environment approval.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://docs/INTEGRATIONS.md#L61-L61",
+          "version": "repo-lines-v1:sha256:b784acf900698cd85c6f1891f88dd983567d139bdbb3227d9d28c5081b3b34fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc4NGFjZjkwMDY5OGNkODVjNmYxODkxZjg4ZGQ5ODM1NjdkMTM5YmRiYjMyMjdkOWQyOGM1MDgxYjNiMzRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc4NGFjZjkwMDY5OGNkODVjNmYxODkxZjg4ZGQ5ODM1NjdkMTM5YmRiYjMyMjdkOWQyOGM1MDgxYjNiMzRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JmZTQxMThiNzk1ODc5NGY4ZDNhYjdiMmE4NjE1YjI4NGQxNmM4NDkxNjEyYzE3ZjFiNWM3MjllZjBhNTAzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNmZmMWYzY2U5ZmIxZGU0ODBlNDUyNmNlYTFjZTIwZGZlNzZhNDBjZmQ2MGZhZjU0YjI2ODIzYjIzNTc0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd4aa835ae5f47c9bcbed73fd37d701a",
+      "statement": "The product carries staff data only: it holds no student, guardian, schedule, location, or reunification data, and that scope may change only by the product owner.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_5303b19aeba345b58c9765891fd92997",
+      "statement": "District identity values (AWS account IDs, domains, bundle and store identifiers, group addresses, stack names) are configuration rather than source literals, and the AWS account ID and the SMS support phone live only in the git-ignored local CDK configuration.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_7adcb5a8867a41999ab4975e8386bab3",
+      "statement": "PSD EOC notifies and documents; it never contacts emergency services, and the staff UI tells the user to call 911 first.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L8-L8",
+          "version": "repo-lines-v1:sha256:c3973a0466472bde728bfdc0f2d70063f6ca84cf55bd90cca9dac056af497154:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM5NzNhMDQ2NjQ3MmJkZTcyOGJmZGMwZjJkNzAwNjNmNmNhODRjZjU1YmQ5MGNjYTlkYWMwNTZhZjQ5NzE1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM5NzNhMDQ2NjQ3MmJkZTcyOGJmZGMwZjJkNzAwNjNmNmNhODRjZjU1YmQ5MGNjYTlkYWMwNTZhZjQ5NzE1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTExMDFmZjEyOWYxMDhiODE3ZWExNWRlNGY2ZGMwZmE2Nzg3ODdhMWRkYzk2OTUxYWI0YjVkNDQzMjE1YjAzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY4MWI5MGY3OWRiMTRiYjBmYWZjMjc1ODc3NDE5NjlmMGNlYjRiODkyYzQ5MGI3MjI4ODg3YTQyMjdkMTE0MyJ9"
+        },
+        {
+          "resource": "repo://packages/mobile/src/components/start/call-911-affordance.tsx#L27-L50",
+          "version": "repo-lines-v1:sha256:45e74743034877eda8b8ad577709cf0a51dad73cd824bc1fa5e1b2dfd12d633f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MzViOWNmYzJlY2IxZjk1ZTBjNmY1MzhhMGI1MTE2Yzc4MjcyMjNjNzAyMDA0N2I4NDc0YTg4NDYzNTMxZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZDFkYjUyYTUwMmIwNmRhZDk3YjgwZWViZDJiMjU3ZWQ1NzVhYjA5YzI5MThkODEwYTE1ZWU5YTRjYjAxNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlNWRiODc5NDA0Mzc2MWNkMmIxNThmYmM3ODNiYmIxMmE1MDM2MTI0NjFlOGEyOTg2ZDRhZjFmNWUxZmFjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMjVlZjA3YWEzOWQxZmNhYTUxYzI2YjUwZTYyMmRmZWIyMjEzYjgwODc5MTY4NGU0NDhlY2JhYWQ2ZmIyNzYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

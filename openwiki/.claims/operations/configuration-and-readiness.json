@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fb97911961da2c63c70a63f5ab76226de9f502021306f6c20354b3bd2b4f7dd3",
+  "claims": [
+    {
+      "id": "claim_dfa300ca3d8c4deda6e8807316ba2892",
+      "statement": "The AGENTS.md tenant-configuration rule makes district names, domains, email addresses, Google Group addresses, AWS account IDs, regions, bundle identifiers, store IDs, OAuth client IDs and stack names configuration supplied by environment variables, deployment parameters or database rows, never literals in source.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_d04772ea915542888400094afe8763dc",
+      "statement": "readTenantContext merges the psdEoc:* keys of the committed infra/cdk.json with the git-ignored infra/cdk.local.json and refuses any key defined in both files, so each tenant key lives in exactly one file.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/tenant-context.ts",
+          "version": "repo-file-v1:sha256:8a952afc2e084083ae5ff806f4e97d39294638b265d1be7a849be498707010c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea1f1da0dd754ef5bf14c7979eed0695",
+      "statement": "The local tenant file may contain only psdEoc:* keys, and git ignores infra/cdk.local.json together with the CDK context cache infra/cdk.context.json.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L36-L37",
+          "version": "repo-lines-v1:sha256:85dd7befeae4dd277d6bea424dfd257a897ea2a655c586cd7c0bc1f8276ef410:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI2NTdhYmY1MDczY2M5YzZmMTZlMGRiNjAyZjZiZGRmMTk2MWEyYjkwMDE3NTU3NGUzYjBmNWQzNWMxOWE5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ0MDdhZGFmMzg4NzYzMTMyYmY1ZjUzNWZlMGMxMGFlNWJjZjJlNjFjMmEzZTc2ZjYyYzcwMzg2N2RmMGM4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU0N2U4NWRmNTg5MzczYWY2MTk1YTkzZjI2NjFlNDExZGZiMmQ0YjY3YTJiOGY5M2ExNTIwODVlNzE5MjkwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://infra/src/tenant-context.ts",
+          "version": "repo-file-v1:sha256:8a952afc2e084083ae5ff806f4e97d39294638b265d1be7a849be498707010c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3035daa583743a096f9d6ccf387aca0",
+      "statement": "Synthesis fails without the local tenant manifest because readDeploymentIdentity requires its identity and target keys, and a present but malformed optional store or signing value fails the synth rather than being silently skipped.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/stack/config.ts",
+          "version": "repo-file-v1:sha256:bbbce8aba0cc8b3044a5525e326e22f43b85c23c21cdb524af4a70e0f4c3524f"
+        }
+      ]
+    },
+    {
+      "id": "claim_b634e407e09849bfb30ba4a21109c13e",
+      "statement": "AWS operator tooling treats an absent local tenant file as a reserved all-zero placeholder account that matches no live credential, so it refuses AWS mutations until the file exists, while the committed infra/cdk.local.example.json uses a reserved .invalid synthetic tenant.",
+      "evidence": [
+        {
+          "resource": "repo://infra/cdk.local.example.json",
+          "version": "repo-file-v1:sha256:86aab62d4812a135133e664323c480bc067e911817dd5f49b9ed1cc185254609"
+        },
+        {
+          "resource": "repo://infra/src/tenant-context.ts",
+          "version": "repo-file-v1:sha256:8a952afc2e084083ae5ff806f4e97d39294638b265d1be7a849be498707010c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_b05d2ca0df374c69b2cd06d6f67690c6",
+      "statement": "The repository deliberately keeps exactly three categories of tenant-identifying literals: the mobile bundle identifier and keychain service names, applied migrations, and leak-detector assertions; AGENTS.md says the count must not grow.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a38101262ce444b9d83343a60ec6181",
+      "statement": "docs/INTEGRATIONS.md is the only current source for deployed-stack, DNS, OIDC, alarm, provider and mobile readiness, and the runbook index and runbooks defer to it instead of restating status.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://docs/INTEGRATIONS.md",
+          "version": "repo-file-v1:sha256:a612a4bb98a0da284e01064772249144b720efc69cf61a1624ff11a75dbb59ca"
+        },
+        {
+          "resource": "repo://docs/runbooks/README.md",
+          "version": "repo-file-v1:sha256:c96b80b715d4944c3aa4be3f1f507f01f7c3b98cd6ae00943452dcb32aef2fa7"
+        }
+      ]
+    },
+    {
+      "id": "claim_26cb4071df6b4dee9ce0e993fa50fa94",
+      "statement": "The documentation verifier requires exactly one readiness-register marker in the repository, requires every current runbook except the index to link ../INTEGRATIONS.md, and rejects dated readiness declarations and status phrasings inside runbooks and outside docs/INTEGRATIONS.md.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/verify-documentation.ts",
+          "version": "repo-file-v1:sha256:2e32d5b8de0df221765f4d6d694b0b5ecb222996c9227fe21fc285c7b50c61aa"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4615d44e4fb4c51970b0a7b824038f2",
+      "statement": "The documentation verifier compares only the CDK-context list between docs-contract markers in docs/CONFIGURATION.md against the psdEoc:* keys of infra/cdk.json and infra/cdk.local.example.json; other marked lists are not compared by that check.",
+      "evidence": [
+        {
+          "resource": "repo://docs/CONFIGURATION.md",
+          "version": "repo-file-v1:sha256:aab8090af6ab1818c11fe71045ae8432fc16956f26b3659faf2c8df7fc3d5566"
+        },
+        {
+          "resource": "repo://scripts/verify-documentation.ts",
+          "version": "repo-file-v1:sha256:2e32d5b8de0df221765f4d6d694b0b5ecb222996c9227fe21fc285c7b50c61aa"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c6a58a3725e464d93da9177fad26f27",
+      "statement": "bun run verify:docs also checks relative links and anchors, documented Bun commands and entry points, monitoring runbook anchors in infra/README.md, records-retention policy sections, and forbids protected tenant identity patterns such as real AWS account-number runs or production hostnames in current Markdown, excluding the generated openwiki tree.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/verify-documentation.ts",
+          "version": "repo-file-v1:sha256:2e32d5b8de0df221765f4d6d694b0b5ecb222996c9227fe21fc285c7b50c61aa"
+        }
+      ]
+    },
+    {
+      "id": "claim_c045ddadf4464f23a88e9b586c992202",
+      "statement": "The CI lint command runs verify:config and verify:docs, so configuration-example or documentation contract drift fails the pull-request gate.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L16-L16",
+          "version": "repo-lines-v1:sha256:8f01f42753dd0cf37416ec6ad09df9bead4d32cdf4ba1a6db5861868253e18ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYwMWY0Mjc1M2RkMGNmMzc0MTZlYzZhZDA5ZGY5YmVhZDRkMzJjZGY0YmExYTZkYjU4NjE4NjgyNTNlMThhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYwMWY0Mjc1M2RkMGNmMzc0MTZlYzZhZDA5ZGY5YmVhZDRkMzJjZGY0YmExYTZkYjU4NjE4NjgyNTNlMThhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRlNGJiMGFhZTljOTQ1Nzc4YTcyZWRmYTFhNmU1NzBlODRlMDBkYWM3MmU4ZDg1ZTQyZWEwOWRlZjM5YzA0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGYzNGU3MGVhNGRjNzVhNzQ3M2EzZDRiNTA0Y2MxNDcxNDA0OWU3MjdjZTgyNWQ4MDRjOWZiZjA0Yjk5MTZlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3ebd247687345318cddab773ea5dd1f",
+      "statement": "verify:config parses .env.example as unique KEY=value assignments and requires it to describe a valid synthetic deployment with reserved .invalid origin, staff domain and bundle identifier, valid time zone and organization name, and a DATABASE_URL naming the same synthetic PostgreSQL database as TEST_DATABASE_URL.",
+      "evidence": [
+        {
+          "resource": "repo://.env.example",
+          "version": "repo-file-v1:sha256:8ca3c1d42b11269513e369715fdba6cf902f07e264c16a3c2a0a68c1821c26eb"
+        },
+        {
+          "resource": "repo://scripts/verify-example-config.ts",
+          "version": "repo-file-v1:sha256:52d688ce1ec0e22b22b16d39a7095e6b69478a48f785f1e14b516b998ac3636d"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d8a96ea33aa4370af40e46ba499ed8f",
+      "statement": "The server deployment readers in lib/config/deployment.ts take an injectable environment and fail closed: a missing required value or a malformed one throws DeploymentConfigurationError, so a deployment never falls back to another district's domain, origin or identity.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/config/deployment.ts",
+          "version": "repo-file-v1:sha256:de9282ad2a21b6c8cae6a8640dd60a8c24fca357dff42dfafecae7d83dad19d6"
+        }
+      ]
+    },
+    {
+      "id": "claim_fac5ba1637dd4edc86368940f4f37fe4",
+      "statement": "The mobile association documents are built only from configured store identities: the Apple document needs the team identifier, the Android document needs both the application id and at least one signing fingerprint, and an unconfigured or half-configured pair yields no document, leaving native passkeys unavailable while the emailed code still works.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/config/app-association.ts",
+          "version": "repo-file-v1:sha256:6527866780774f9e34fbad4c123fc3c78d3d369176e2599cb54dbff471f22838"
+        }
+      ]
+    },
+    {
+      "id": "claim_81c6de388f5446e6950150968427f9dc",
+      "statement": "The web footer's store links are built per store from configuration: an App Store link needs the numeric App Store identifier, a Google Play link needs the Android application id, a missing store is omitted, the footer renders nothing when neither is configured, and the listings are read at request time.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/nav/store-links-footer.tsx",
+          "version": "repo-file-v1:sha256:7e8c1fa763eb0f55237ce337431e5bc8c3a21665d98e64c70a1a06fb7cfe5fe3"
+        },
+        {
+          "resource": "repo://packages/server/lib/config/store-listings.ts",
+          "version": "repo-file-v1:sha256:1881a548492e8b86a077165cbdf79b3f8a5583f7e60eeadd8de28b9e7ee0a324"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd7a589e2e224d1896735a1e1aec2f95",
+      "statement": "The partner passkey relying-party id is derived from the application origin on the server by refusing ports, paths and address literals, and the Cognito pool must be given the same hostname through the Terraform variable passkey_relying_party_id.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/stateful/variables.tf",
+          "version": "repo-file-v1:sha256:5e03ff86165aab083bad08bc2c464aef6ffa9626d9316b678c8b04b85b91840d"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-passkey.ts",
+          "version": "repo-file-v1:sha256:0ac604502cf7924740d08108c7ca7ee41ed6e44efac0fc88ed94b1ffe95a8839"
+        }
+      ]
+    },
+    {
+      "id": "claim_242ef728a7dd4b16a59267b1d6b855e6",
+      "statement": "The mobile app derives its passkey associated-domain host from EXPO_PUBLIC_PSD_EOC_API_BASE_URL and only for an HTTPS origin with a dotted hostname, so no second hostname is configured for the app.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/app.config.ts",
+          "version": "repo-file-v1:sha256:36a54385e281ba33233ca8c4c0dc3b33eec330daae35fd7442d0374b57e4e6f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a872c289ce948a8a348eaf7166ad18c",
+      "statement": "Live notification providers (Expo push, direct APNs/FCM, SES email and AWS End User Messaging SMS) are dark by default behind separate fail-closed activation gates documented in docs/CONFIGURATION.md and the readiness register, and write-capable flows must not reach a live provider without the product owner's instruction in the session.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://docs/CONFIGURATION.md",
+          "version": "repo-file-v1:sha256:aab8090af6ab1818c11fe71045ae8432fc16956f26b3659faf2c8df7fc3d5566"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

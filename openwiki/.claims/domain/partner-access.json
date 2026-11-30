@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:63136e07bba3d06b06cb3513c175d0c0b6bbaf31443ae0aa4f8740ab16556a5e",
+  "claims": [
+    {
+      "id": "claim_920c98374c7044f9bbbefa65ee592088",
+      "statement": "Partner admissions and their endings are append-only: the database rejects UPDATE and DELETE on partner_admissions and partner_admission_endings through a shared reject trigger, so an admission is never edited and a renewal, correction, or disable is recorded as a new row or an ending.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-admission.ts",
+          "version": "repo-file-v1:sha256:35b6ad3108f4fba55fd05d13c4ffc604c4e9dab6841fa45844353c3164f09bae"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0059_partner_identity_and_admissions.sql",
+          "version": "repo-file-v1:sha256:ae9676c6eda8ec962cd4ef0693aa31b072aa6a9ee5bb1deb6915b4620c9941d0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a9c0b67f6be48148b29625ef21e59c8",
+      "statement": "A partner admission expires exactly one UTC calendar year after it was admitted: the database stores expires_at as a generated column with that rule, and partnerAdmissionExpiresAt applies the same rule (February 29 falls back to February 28) so contracts can check a record.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-admission.ts",
+          "version": "repo-file-v1:sha256:35b6ad3108f4fba55fd05d13c4ffc604c4e9dab6841fa45844353c3164f09bae"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0059_partner_identity_and_admissions.sql",
+          "version": "repo-file-v1:sha256:ae9676c6eda8ec962cd4ef0693aa31b072aa6a9ee5bb1deb6915b4620c9941d0"
+        }
+      ]
+    },
+    {
+      "id": "claim_71a05e36fda746c392b73674f327b4e4",
+      "statement": "An address has at most one unended partner admission: a deferred database trigger counts unended admissions per email and raises an error above one, and invitePartner checks the same condition under a per-address advisory lock.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0059_partner_identity_and_admissions.sql",
+          "version": "repo-file-v1:sha256:ae9676c6eda8ec962cd4ef0693aa31b072aa6a9ee5bb1deb6915b4620c9941d0"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/access.ts",
+          "version": "repo-file-v1:sha256:c7f7ffe89a821857598994a881657f28ad826dc9fd8b66ce3d0b8bf6c604dc2b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3127711d94840d48b8b1d4a0043dc76",
+      "statement": "Admission endings are constrained: only the system ends an admission as expired with no actor, while disabled and superseded endings always name the administrator who made them.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-admission.ts",
+          "version": "repo-file-v1:sha256:35b6ad3108f4fba55fd05d13c4ffc604c4e9dab6841fa45844353c3164f09bae"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0059_partner_identity_and_admissions.sql",
+          "version": "repo-file-v1:sha256:ae9676c6eda8ec962cd4ef0693aa31b072aa6a9ee5bb1deb6915b4620c9941d0"
+        }
+      ]
+    },
+    {
+      "id": "claim_76d1786c81344df48605c9bd07809c63",
+      "statement": "partnerAdmissionStatus reports the ending reason when an admission has ended; otherwise it reports expired from the instant now reaches expiresAt and active before that, so access ends at the expiry instant before the daily sweep writes an expired ending.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-admission.ts",
+          "version": "repo-file-v1:sha256:35b6ad3108f4fba55fd05d13c4ffc604c4e9dab6841fa45844353c3164f09bae"
+        }
+      ]
+    },
+    {
+      "id": "claim_79e987e93b12424a97686e545b578702",
+      "statement": "A partner is decided per request by decidePartnerAccess from the address's unended admission and never by a Google group; it refuses with NO_PARTNER_ADMISSION, PARTNER_ADMISSION_ENDED, or PARTNER_ADMISSION_EXPIRED, and DrizzleSessionStore takes this path for every non-Google issuer.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-admission.ts",
+          "version": "repo-file-v1:sha256:5587c2169a5a7620ed7f6a5ce2e99e9082d46897ea611fd11fbec977e043b102"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.ts",
+          "version": "repo-file-v1:sha256:8176a9b6ad7932c0395131b7a6e5ed85b948f56942dd3c3cf5aac9cf6c844859"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb300b151bdf47459b97defc32d8ada7",
+      "statement": "A partner session is refused at or after its admission's expiry (authorizeStoredSession compares now to admissionExpiresAt), and sessionAuthorizationUsableUntil gives clients the same deadline.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/identity.ts",
+          "version": "repo-file-v1:sha256:93d77b3b8c8115cc6ddbdc8fecd9b9de2a789d8a6d1ad39899e786c3794613dc"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/sessions.ts",
+          "version": "repo-file-v1:sha256:8176a9b6ad7932c0395131b7a6e5ed85b948f56942dd3c3cf5aac9cf6c844859"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b69637ca3a54439a0f51ea8d934b5f1",
+      "statement": "A partner's access is restated as the partner role only, with no group sources and no staff account; its facility scope is the stored limit less isolated facilities, and a partner with no remaining facility is refused with NO_PARTNER_FACILITIES.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-admission.ts",
+          "version": "repo-file-v1:sha256:5587c2169a5a7620ed7f6a5ce2e99e9082d46897ea611fd11fbec977e043b102"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce62f582f81349ff8a99f145ecda927c",
+      "statement": "invitePartner refuses a district-domain address, an address that a Google staff identity already uses, and an address with an unended admission; a corrected address or renewal ends the replaced unended admission as superseded in the same transaction, while an ended admission is only linked as history and never reopened.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/access.ts",
+          "version": "repo-file-v1:sha256:c7f7ffe89a821857598994a881657f28ad826dc9fd8b66ce3d0b8bf6c604dc2b"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2bee6c6139145daae01c7023701783c",
+      "statement": "Provider and email work for a partner change runs after the admission commits, through reconcilePartnerAccess, which records each provider step and the invitation only when it succeeds; a failure leaves the admission in place with a visible pending step that a retry from the Access page completes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/access/api/route.ts",
+          "version": "repo-file-v1:sha256:096dd2feebe3f13d02d1cf2c8c5953d238b8cf248579ab3248e0a7cd4da32742"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/access.ts",
+          "version": "repo-file-v1:sha256:c7f7ffe89a821857598994a881657f28ad826dc9fd8b66ce3d0b8bf6c604dc2b"
+        }
+      ]
+    },
+    {
+      "id": "claim_d32ce9e6ed2a4fed8ff1d74497ccab2f",
+      "statement": "disablePartner ends the admission as disabled under the actor's id and then cuts the partner out of the app at once: every live session is revoked, device push registrations are unregistered, and staff SMS consents are withdrawn.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/access.ts",
+          "version": "repo-file-v1:sha256:c7f7ffe89a821857598994a881657f28ad826dc9fd8b66ce3d0b8bf6c604dc2b"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce210c5cd9764a269789e19fd7577e64",
+      "statement": "The partner identity provider adapter creates accounts with MessageAction SUPPRESS (the app sends its own invitation), re-enables an existing disabled account rather than failing, signs an account out everywhere before disabling it, and treats a missing account as already disabled.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/providers.ts",
+          "version": "repo-file-v1:sha256:fa3fefe2a54f4b32c797e64452955ad2dbfb0435f22431cde7ceac49fb6d7709"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f74b4b47026484ca44f44a9a012bae9",
+      "statement": "The Access page's partner status and provider pending step are derived from the latest admission, sync, notice, and session records rather than stored: an active admission with no sign-in since it was granted shows as invited, an active admission without a confirmed enabled sync needs enable, and an ended admission without a confirmed disabled sync (and no other active admission for the same address) needs disable.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/access.ts",
+          "version": "repo-file-v1:sha256:c7f7ffe89a821857598994a881657f28ad826dc9fd8b66ce3d0b8bf6c604dc2b"
+        }
+      ]
+    },
+    {
+      "id": "claim_a11f257bcf964075a9144992f393ac9d",
+      "statement": "Partner text-alert status is projected from the partner's live SMS consent and the number's latest STOP fact: not-signed-up without a live consent, opted-out when the number has replied STOP, and signed-up otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-admission.ts",
+          "version": "repo-file-v1:sha256:35b6ad3108f4fba55fd05d13c4ffc604c4e9dab6841fa45844353c3164f09bae"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/access.ts",
+          "version": "repo-file-v1:sha256:c7f7ffe89a821857598994a881657f28ad826dc9fd8b66ce3d0b8bf6c604dc2b"
+        }
+      ]
+    },
+    {
+      "id": "claim_84fe16f597104e6397d549b8eade97f3",
+      "statement": "The partner provider adapter is off (resolvePartnerProviders returns null, the invite route refuses before writing) when the pool id is UNCONFIGURED or absent, or when a real pool lacks the SES sender or the partner configuration set name; the synthetic pool id SYNTHETIC selects stand-in providers that a deployed stack cannot carry.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/access/api/route.ts",
+          "version": "repo-file-v1:sha256:096dd2feebe3f13d02d1cf2c8c5953d238b8cf248579ab3248e0a7cd4da32742"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/identity-providers.ts",
+          "version": "repo-file-v1:sha256:757d49dd652831c76b62e569458ed737d777fe82526266e93cdcb9fb512b21e9"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/providers.ts",
+          "version": "repo-file-v1:sha256:fa3fefe2a54f4b32c797e64452955ad2dbfb0435f22431cde7ceac49fb6d7709"
+        }
+      ]
+    },
+    {
+      "id": "claim_57cba681614a447993a1a2755369d974",
+      "statement": "Partner mutations (invite-partner, disable-partner, reconcile-partner-access, list-partners) are web-administration capabilities restricted to human actors, and invite-partner was added to mutation_capability by migration 0060.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts",
+          "version": "repo-file-v1:sha256:5bd7794f43caf1d06cb7cc3a1616a56a571313defa3a0340f9cd0a783ffc091a"
+        },
+        {
+          "resource": "repo://packages/server/app/(admin)/access/partner-capabilities.ts",
+          "version": "repo-file-v1:sha256:c27aa5c52ee26d2fe985d1da7e6ad0286bff6dbd593f112a2e564535b003ab6f"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0060_partner_provider_syncs_and_notices.sql",
+          "version": "repo-file-v1:sha256:4d145b79f6e36bf5dc86105fbf1835fb4dc8feb597f16fe0bd64dcd6d31d1599"
+        }
+      ]
+    },
+    {
+      "id": "claim_c30a524f12c5479993e409f1358e3d07",
+      "statement": "The partner-access sweep runs daily as the ECS task PartnerSweepTaskDefinition from the EventBridge rule psd-eoc-partner-access-sweep-daily at cron(0 14 * * ? *), and that rule is enabled only when the partner user pool condition holds.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts",
+          "version": "repo-file-v1:sha256:467234da95600afe610bba6e9d4cfd3afa8d02ce82ecce2c54f9fd16a9364f47"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c88a0cf11d7458aa5a9a1c255f6d4c4",
+      "statement": "Each sweep run expires past-due admissions, reconciles provider disables for ended admissions, sends at most one expiry notice per active or invited admission within 14 days (enforced by a partial unique index on expiry notices), and sends a quarterly inactivity review once per quarter; the sweep never disables a partner for inactivity.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0060_partner_provider_syncs_and_notices.sql",
+          "version": "repo-file-v1:sha256:4d145b79f6e36bf5dc86105fbf1835fb4dc8feb597f16fe0bd64dcd6d31d1599"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/sweep.ts",
+          "version": "repo-file-v1:sha256:4992afb25075f4ff39c2bacca984d494a730c18c3e5ff290a44145e22abb0f51"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a5c16028819435d9769b374579fefa1",
+      "statement": "The sweep's IAM task role grants only cognito-idp:AdminDisableUser and cognito-idp:AdminUserGlobalSignOut on the partner pool plus partner-set SES send, while the web task alone holds the account-creation and enable actions (AdminCreateUser, AdminEnableUser, AdminGetUser) and the sign-in actions.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts",
+          "version": "repo-file-v1:sha256:467234da95600afe610bba6e9d4cfd3afa8d02ce82ecce2c54f9fd16a9364f47"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3eff6cbcef84b31a1ffb707a8656479",
+      "statement": "The sweep script exits with status 1 when any provider change is still pending or any notice fails, and does nothing and opens no database connection when partner access is unconfigured.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/scripts/operations/sweep-partner-access.ts",
+          "version": "repo-file-v1:sha256:7cf8f66a1d021c7bc0857b7e2ee2c17225436e39ee0f86f3155399c7de43816b"
+        }
+      ]
+    },
+    {
+      "id": "claim_1117d951cade4dd0a7d9835541131cae",
+      "statement": "Partner account mail is sent directly by the web runtime and sweep task via SesPartnerMailer with the configured sender and the partner configuration set, a partner-account email tag, and the branded account shell without a real or drill banner; the mailer cannot be constructed without a configuration set.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/providers.ts",
+          "version": "repo-file-v1:sha256:fa3fefe2a54f4b32c797e64452955ad2dbfb0435f22431cde7ceac49fb6d7709"
+        },
+        {
+          "resource": "repo://workers/email/email-message.ts",
+          "version": "repo-file-v1:sha256:0ba76496aabc173d6aa9fd24d06829f15430982fd5f50d973ea3a9fc96d76909"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a93aec2de0b46e7a94a082cd048a0ce",
+      "statement": "Reply-To is set only on the expiry notice and the quarterly review, which name the administrator access group addresses; the invitation has no Reply-To.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/access.ts",
+          "version": "repo-file-v1:sha256:c7f7ffe89a821857598994a881657f28ad826dc9fd8b66ce3d0b8bf6c604dc2b"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/sweep.ts",
+          "version": "repo-file-v1:sha256:4992afb25075f4ff39c2bacca984d494a730c18c3e5ff290a44145e22abb0f51"
+        }
+      ]
+    },
+    {
+      "id": "claim_be2032d9e55049da98e4637d520c1602",
+      "statement": "The partner mail configuration set psd-eoc-production-partner is distinct from the alert set; its bounce, complaint and reject events feed an SNS partner topic watched by the alarm mailer, and since issue #597 partner alerts also publish to the signed SES evidence topic.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/config.ts",
+          "version": "repo-file-v1:sha256:a5fc4291e6e8328c28a03089a830187cb57b2e87bb35d5b29021444b4691f167"
+        },
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts",
+          "version": "repo-file-v1:sha256:467234da95600afe610bba6e9d4cfd3afa8d02ce82ecce2c54f9fd16a9364f47"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c94814008594b698e6460eabb40c5bd",
+      "statement": "The SES callback acknowledges signed partner account mail (no correlation tags, classified UNTRACKED_MAIL) with HTTP 204 and records no delivery fact, so account mail never enters alert delivery evidence.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/webhooks/ses/runtime.ts",
+          "version": "repo-file-v1:sha256:531deeed054414c675f12d407c002ae938329f0856cf56291e57cf9bff81ac74"
+        },
+        {
+          "resource": "repo://workers/email/ses-events.ts",
+          "version": "repo-file-v1:sha256:a3b0dee100e31a1859c621b332b895fda51c694b7b097972471670198b8528cc"
+        }
+      ]
+    },
+    {
+      "id": "claim_31fd0f2597b1455c8b7806a5e8c67159",
+      "statement": "The partner pool's own one-time-code email uses a separate psd-eoc-<environment>-cognito configuration set, not the alert set or the partner account-mail set.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/stateful/main.tf",
+          "version": "repo-file-v1:sha256:8851a4551d1f8cf3cd25fd4e2c22e0e0f81237d6a85426c94be37d6e0971ec4a"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

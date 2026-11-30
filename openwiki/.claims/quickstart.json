@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:24c4ceb89a663abaafdbaad3e021d2dfa321206ba6c8835f8dacc1a5005a95f5",
+  "claims": [
+    {
+      "id": "claim_b18e105bf8084972ab4132b0cc7fb71c",
+      "statement": "PSD EOC is an open-source emergency notification and operations platform for school districts: staff activate incidents or drills, are notified over push, email and SMS, collaborate in a live event room, and the events are kept in append-only records. It is staff-only, holds no student data, and documents and notifies without contacting emergency services (call 911 first).",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://README.md#L1-L14",
+          "version": "repo-lines-v1:sha256:79f6bac4fc76c8a2499ceb9648432aa6a59ff472a29ea76d822281569c5cdc38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNjRmYWJiYzA5NzNmMmFjMjQyNzdhZDcxMGVlZTUwOWZjZmFiMTliZmNhMmYxY2E4NDkzNmI2M2MwYmY5YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyN2IwZGZhNWM0YTkyYzgyZGI0NTNkYjcwYzU2ZWU2MGUyOGM4ZWEwOWU3M2U5ODFjZjZkMDk4NjQ3ZjRmMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YzQzN2M3OWNhYjVlNTVmZWFlOWIxN2NlMjFlMDg3MzMyZWI1MDYyOGY1MDg0ZDJmOWZkNzZjYmZiNzE1NjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60c25b458bd844d980d8ca1d9d80552d",
+      "statement": "Automation may never start a real incident, send a real notification to a real person, issue a real all-clear, or close a real event; these four human-only actions are an immutable registry in packages/contracts/src/human-only.ts, and agents, scripts, scheduled jobs, webhooks, link previews and tests may not expose or perform them, while mocks and synthetic targets remain allowed.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/contracts/src/human-only.ts",
+          "version": "repo-file-v1:sha256:fba187e217f782c1a52fbec7021e71d0b31a0a67b2b24fb8ff457196b1dd08a9"
+        }
+      ]
+    },
+    {
+      "id": "claim_97aac3530b72408cb133ed72d5ab9444",
+      "statement": "Real and drill must never blur: a drill must never render or transmit as real, or the reverse, and this is to be proven in tests.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c843f8de48d4a7a8a34dcc9c8aa918b",
+      "statement": "Contracts are the source of truth: domain types and capability signatures are defined in packages/contracts (Zod) and changed there before consumers, and web, mobile, REST and MCP mutations all go through the server capability engine with no side-door mutation path.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts",
+          "version": "repo-file-v1:sha256:a70a0e5248701ec5b37ae24d1419b2409093cf5079b8f85d96513738d9b53580"
+        }
+      ]
+    },
+    {
+      "id": "claim_f78c30c9d54e45ed965ea8db432d0d69",
+      "statement": "District identity is configuration, not source: district names, domains, addresses, Google Group addresses, AWS account IDs, regions, bundle identifiers, store IDs, OAuth client IDs and stack names come from environment variables, deployment parameters or database rows; the AWS account ID, SMS support phone and Google Cloud billing account live only in the git-ignored infra/cdk.local.json, and the remaining deliberate literals (mobile bundle identifier, keychain service names, applied migrations, leak-detector assertions) must not grow.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://docs/CONFIGURATION.md",
+          "version": "repo-file-v1:sha256:aab8090af6ab1818c11fe71045ae8432fc16956f26b3659faf2c8df7fc3d5566"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb5f5c5095054f178e52da50771a0f59",
+      "statement": "The repository uses Bun only (pinned bun@1.4.2): install, run and test commands are bun install, bun run and bun test, not npm, npx or node.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f89e8ea18d716215bfbab0e002ec9883cc9d3484365750cff6c510acee67109d"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9958ad6839c460f9aafb7d6cbfa545a",
+      "statement": "The complete gate, bun run check, chains format:check, lint with zero warnings, verify:config, verify:docs, verify:terraform, workspace typecheck, the server build and test:full; test:unit is only a database-free diagnostic subset, and the full gate requires a safe TEST_DATABASE_URL.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f89e8ea18d716215bfbab0e002ec9883cc9d3484365750cff6c510acee67109d"
+        },
+        {
+          "resource": "repo://scripts/test.ts#L140-L150",
+          "version": "repo-lines-v1:sha256:ce61212a4d017a1c0478d57f9c5e57a264a1b7a105c11c7e6df836d5140cff63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGU1NDFjZTQzYWU5NjgwYzllZDc4NTg5NDcxYTBkNGVmMDBkMjNhZWZmZWE4NTdjYTk4NWNmZjY0NmNkNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNjU3NjlhYjk5M2M3ZWEzMTIxYTc2NTI1YjI2OTY0OTEyMTY1NTIzNGUwNjgyZDJlMTZkZDBiN2QzOTFhMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMGJiMWU2ODMwYzZkNWQwMmExOTFmNTA4ZTkwMjc3MjkyZmU2OGU3MTliM2NjMTAxZTc3NDI5ZDYzZjVlZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4d74d8b441f477da242ee3647021041",
+      "statement": "Terraform applies only from CI: the terraform.yml apply job runs in the GitHub production environment, so a reviewer approval gates each apply; the one exception is the product owner's one-time local apply of infra/terraform/state-bootstrap, and agents never run apply, deploy or import against a real account.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d761d02870a42c6ac093fa269c9a2fd",
+      "statement": "The CDK stack deploys only through a human's locally authenticated, short-lived direct cdk deploy; no GitHub workflow deploys CDK, CloudFormation, App Runner or a container image.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0ad442dfa7d44d5be7f746236ab3002",
+      "statement": "The production readiness register records that the partner responder user pool was created by the approved 2026-11-01 production apply of the stateful Terraform root, after a 2026-10-24 attempt failed on a missing iam:TagRole permission and a later run failed on a first-factor list without PASSWORD.",
+      "evidence": [
+        {
+          "resource": "repo://docs/INTEGRATIONS.md#L235-L235",
+          "version": "repo-lines-v1:sha256:92b8429d0414ee472753d055137deaf04fd8e6887af9cd6dc7987f43c725dd3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiODQyOWQwNDE0ZWU0NzI3NTNkMDU1MTM3ZGVhZjA0ZmQ4ZTY4ODdhZjljZDZkYzc5ODdmNDNjNzI1ZGQzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiODQyOWQwNDE0ZWU0NzI3NTNkMDU1MTM3ZGVhZjA0ZmQ4ZTY4ODdhZjljZDZkYzc5ODdmNDNjNzI1ZGQzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNkZDk1YmE5OTE5MGExNTIwMjAyMjExZjAwMWQ5NzJjMGRmMTRhNmU0ZWQ0ZGM0OThlOWIwM2QwMjE4YTU4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFjMGNjNzMyYzkzZjZiNTU4OTZkOTE1YmQwYzBmNzgwNTU0MTg0MzIyZmEyMTU0MTVmYTYxYTZmYmMwZTE1ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aef6dc153c2342afb5e6837dee4e78fc",
+      "statement": "Append-only records and migrations are protected: event journals are append-only and corrections are superseding entries, and applied migrations are never edited or rolled back with a down migration; they are preserved byte-for-byte.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbaa52de262d4ed98e4f2be3a76c7ae5",
+      "statement": "Mobile changes must land and be verified on both iOS and Android, and platform-conditional mobile code needs a stated reason in the pull request body.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/rules/mobile.md",
+          "version": "repo-file-v1:sha256:40c8d15de9862762bd9e68db0709a97ffe50db31e70b1f3a8a206806d77ecddd"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_8098766b04624ab0aa6f3174b2bf0cc5",
+      "statement": "GitHub Actions uses: references in the CI workflow are pinned to full commit SHAs with a version comment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cbb9f35971c489590cfbf368d95faab",
+      "statement": "Agents use OpenWiki retrieval just in time, when unfamiliar architecture or an unresolved source question matters; source code and tests are authoritative, and generated OpenWiki pages are regenerated by the OpenWiki workflow rather than hand-edited.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:01f4f05dbc44212f0932c0b9e32ff6a2d811218b77211d5577b966e8298cc7eb"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:00.380Z"
+  }
+}

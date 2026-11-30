@@ -3,7 +3,6 @@ type: Operations Guide
 title: AWS CDK infrastructure, deployment, and monitoring
 description: The single PsdEoc CDK stack (App Runner web, Aurora, SQS queues, ECS channel workers, Lambdas, media and records storage), the psd-dev-standards 08 deployment split (local direct cdk deploy, CI-only Terraform apply behind the production environment), bootstrap-before-promotion ordering, CloudWatch monitoring, and the Google Cloud identity project.
 tags: [aws, cdk, deployment, monitoring, cloudwatch, terraform, lambda, cognito, partner-access]
-timestamp: 2026-11-01T23:50:21Z
 openwiki:
   roles: [operations, architecture, delivery]
   change_kinds: [infrastructure, deployment, monitoring, identity]
@@ -54,6 +53,37 @@ openwiki:
     - bun run --cwd infra synth:example
     - bun test infra/test/stack/psd-eoc-stack.test.ts
     - bun run verify:terraform
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:00.380Z
+sources:
+  - id: openwiki-source-48b66d532319d4a443905cb3
+    resource: repo://.github/workflows/terraform.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-f2c61d43eb8ad003d7e4a51b
+    resource: repo://docs/terraform-migration-plan.md
+  - id: openwiki-source-4cef5ff8258cfbb69fb2a881
+    resource: repo://infra/cdk.local.example.json
+  - id: openwiki-source-02c1c3e7ce0e117f6c17565e
+    resource: repo://infra/package.json
+  - id: openwiki-source-dd74743ad8d0c369452b69b2
+    resource: repo://infra/src/config.ts
+  - id: openwiki-source-d28d9f7eb0b500054343b7a5
+    resource: repo://infra/src/monitoring.ts
+  - id: openwiki-source-f6d8d2317352d47afc2de551
+    resource: repo://infra/src/stack/psd-eoc-stack.ts
+  - id: openwiki-source-35952d1eb165f1260f6c86bd
+    resource: repo://infra/src/tenant-context.ts
+  - id: openwiki-source-8d6242011c65084b0c517f32
+    resource: repo://infra/terraform/state-bootstrap/roles.tf
+  - id: openwiki-source-2c1b5a192303e8e23ca9411d
+    resource: repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl
+  - id: openwiki-source-2465ccf98bfcc061727cc8e9
+    resource: repo://infra/terraform/stateful/main.tf
+  - id: openwiki-source-5937598608eec8f87237df37
+    resource: repo://infra/terraform/stateful/tests/partner_user_pool.tftest.hcl
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
 ---
 
 # AWS CDK infrastructure, deployment, and monitoring
@@ -93,7 +123,8 @@ Caption: promotion is gated on bootstrap success (`bootstrap-deployment` Lambda 
 
 - **Two deployment paths, one per tool** (psd-dev-standards 08, recorded in the "Production" section of [AGENTS.md](../../AGENTS.md) and [docs/CONFIGURATION.md](../../docs/CONFIGURATION.md) "Direct CDK deployment boundary"):
   - **CDK** deploys only when a human runs `infra/package.json` `deploy` from a locally authenticated, short-lived AWS session. No workflow deploys the stack. Agents prepare the pinned worktree and `cdk diff`, then hand the command to a human.
-  - **Terraform** applies only from CI: the plan job runs on `main`, and a reviewer approves the apply in the GitHub `production` environment, which is the only job the apply OIDC role trusts. Nobody applies Terraform from a laptop, except the one-time `state-bootstrap` apply. The code is phase 1 of the [migration plan](../../docs/terraform-migration-plan.md) and is built; the `stateful/` root has been applied to production, and the readiness register records the runs. The pipeline and its roles are documented in [Terraform state bootstrap and CI](terraform-ci-pipeline.md).
+  - **Terraform** applies only from CI: the plan job runs on `main` (push or manual dispatch from `main` only), and a reviewer approves the apply in the GitHub `production` environment, which is the only job the apply OIDC role trusts. Pull requests receive no AWS credentials and run only the credential-free `verify:terraform` check, because the stateful state holds the partner client secret. Nobody applies Terraform from a laptop, except the one-time `state-bootstrap` apply. The code is phase 1 of the [migration plan](../../docs/terraform-migration-plan.md) and is built; the `stateful/` root has been applied to production, and the readiness register records the runs. The pipeline and its roles are documented in [Terraform state bootstrap and CI](terraform-ci-pipeline.md).
+- The repository hosts no failure-drill stack, deployment workflow, or fault-injection runtime, and no part of this infrastructure is owned by a failure drill (AGENTS.md, "Production"). A drill in these pages means a synthetic or TEST drill-template event, never a failure exercise.
 - `infra/package.json` `deploy` sets `PSD_EOC_ENFORCE_DEPLOYMENT_TARGET=true`; `readDeploymentTarget` (`infra/src/stack/config.ts`) verifies account, region and origin; `source-revision.ts` embeds the exact commit and refuses dirty trees. There is **no** build/push/migrate/promote command. `.github/workflows` only verifies and synthesizes, and it does not deploy the stack.
 - Rollback and bootstrap images are deliberately separate (`docs/learnings/workflow/2026-08-22-separate-rollback-and-bootstrap-images.md`); rollback procedure: `docs/runbooks/rollback.md`, release: `docs/runbooks/release.md`.
 - Tenant context: committed `infra/cdk.json` (feature flags, threats, synthetic groups) plus git-ignored `infra/cdk.local.json` (shape `cdk.local.example.json`); `tenant-context.ts` `readTenantContext` merges them. `bin/synthesize-example.ts` builds a second reserved district to prove portability without credentials.
@@ -123,7 +154,7 @@ Terraform defines the Google project/APIs, the read-only Groups reader service a
 
 ## Partner first-responder directory (Terraform stateful root)
 
-Non-district first responders (fire districts, police departments) are not in the district's Google directory, so they cannot be admitted through staff sign-in without weakening the staff boundary ([identity and access](../domain/identity-and-access.md)). Their identities live in a separate Amazon Cognito user pool, defined in the first AWS Terraform root, `infra/terraform/stateful` ([its README](../../infra/terraform/stateful/README.md)). Under psd-dev-standards 08 this root applies only from CI, behind the GitHub `production` environment approval. The pipeline is built ([Terraform state bootstrap and CI](terraform-ci-pipeline.md)), and the root is only partly applied: the readiness register records a 2026-10-24 `production` run that created the mail-side resources and then failed before any user pool existed. The register's older sentences that the workflow has never run conflict with that dated entry and are unresolved, so confirm the live state before relying on either. The roles and state bucket come from the `state-bootstrap` root described in the same page. `scripts/verify-terraform.ts` (`bun run verify:terraform`) checks it credential-free.
+Non-district first responders (fire districts, police departments) are not in the district's Google directory, so they cannot be admitted through staff sign-in without weakening the staff boundary ([identity and access](../domain/identity-and-access.md)). Their identities live in a separate Amazon Cognito user pool, defined in the first AWS Terraform root, `infra/terraform/stateful` ([its README](../../infra/terraform/stateful/README.md)). Under psd-dev-standards 08 this root applies only from CI, behind the GitHub `production` environment approval. The pipeline is built ([Terraform state bootstrap and CI](terraform-ci-pipeline.md)). The readiness register ([docs/INTEGRATIONS.md](../../docs/INTEGRATIONS.md), "Partner first-responder sign-in") records that the workflow has run against this root: a 2026-10-24 `production` run created the mail-side resources and then failed before any user pool existed, and the approved 2026-11-01 `production` apply created the pool, its app client and the client secret's value. A later 2026-11-17 run replaced the owner mail subscription. The roles and state bucket come from the `state-bootstrap` root described in the same page. `scripts/verify-terraform.ts` (`bun run verify:terraform`) checks it credential-free.
 
 What the root declares (`main.tf`):
 
@@ -189,9 +220,9 @@ Runtime invariants the stack tests pin (`describe('partner user pool boundary')`
 
 Current state, which matters for every change here:
 
-- The server reads `PSD_EOC_PARTNER_USER_POOL_*` in `packages/server/lib/auth/identity-providers.ts` and calls the pool from `packages/server/lib/auth/partner-otp.ts` for [partner web sign-in](../domain/partner-sign-in.md). With the parameters `UNCONFIGURED`, which is the production state, that sign-in is off, and the only sign-in on the deployment is Google OIDC for staff.
+- The server reads `PSD_EOC_PARTNER_USER_POOL_*` in `packages/server/lib/auth/identity-providers.ts` and calls the pool from `packages/server/lib/auth/partner-otp.ts` for [partner web sign-in](../domain/partner-sign-in.md). With the parameters `UNCONFIGURED`, partner sign-in is off and the only sign-in on the deployment is Google OIDC for staff. Whether production is still in that state must be confirmed live: the register's 2026-11-01 entry records a human `cdk deploy` that supplied the three parameters from `terraform output stack_parameters` with `ProvisionApplication=true`, and the register's partner entry also has a sentence saying the parameters are still `UNCONFIGURED` in production. Treat the dated 2026-11-01 entry as the latest recorded state until the live template is read back.
 - The stateful root writes the client secret into a Secrets Manager version and therefore into Terraform state. This deliberately departs from the migration plan's rule that no secret version enters state; the stateful README records why (Cognito generates the secret, so Terraform reads it back regardless). The state bucket must therefore be treated as secret-bearing.
-- The readiness status `configured-unverified` for partner sign-in is recorded only in [docs/INTEGRATIONS.md](../../docs/INTEGRATIONS.md). The partner responder pool itself does not exist in any account; the 2026-10-24 partial apply created no user pool. The 2026-11-01 production `cdk deploy` did carry the stack's partner mail set changes, including the alert event destination, while the three `PartnerUserPool*` parameters stayed `UNCONFIGURED`, so no partner pool was attached and partner sign-in stayed off (dated evidence in the same register).
+- The readiness status `configured-unverified` for partner sign-in is recorded only in [docs/INTEGRATIONS.md](../../docs/INTEGRATIONS.md). The 2026-10-24 partial apply created no user pool; the 2026-11-01 approved `production` apply created it (dated evidence in the same register). The same-day `cdk deploy` that carried the stack's partner mail set changes, including the alert event destination, is recorded there alongside the supplied `PartnerUserPool*` parameters. No partner has been invited or has signed in.
 
 Change navigation:
 
