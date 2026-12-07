@@ -41,8 +41,10 @@ openwiki:
   validation_commands: [bun test packages/server/lib/agents packages/mcp packages/contracts/src/agent-key-grants.test.ts]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-113d7b841b9764fae2371279
     resource: repo://packages/contracts/src/agent-api.ts
   - id: openwiki-source-942fab8fb0c938a990848170
@@ -51,6 +53,8 @@ sources:
     resource: repo://packages/contracts/src/capability-catalog.ts
   - id: openwiki-source-834d5f499c73f379a0373979
     resource: repo://packages/contracts/src/human-only-agent-surface.test.ts
+  - id: openwiki-source-5cc19039a2a3fd12c19a62a0
+    resource: repo://packages/contracts/src/human-only.ts
   - id: openwiki-source-5d10950882f028ad5aca1c5a
     resource: repo://packages/mcp/src/agent-client.ts
   - id: openwiki-source-f848d21d1259ea8a4475ce70
@@ -75,7 +79,7 @@ sources:
     resource: repo://packages/server/lib/capabilities/engine.ts
   - id: openwiki-source-1b505020d602effed7301692
     resource: repo://packages/server/lib/capabilities/event-types.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Agent REST API, API keys, and the MCP server
@@ -96,7 +100,9 @@ Caption: the MCP package is a thin client of the same REST gateway; it never tou
 
 ## Keeping agents away from human-only actions
 
-Four layers keep an agent key from starting a real incident, sending a real notification, issuing a real all-clear, or closing a real event. The registry is `HUMAN_ONLY_ACTION_IDS` in `packages/contracts/src/human-only.ts`, which [AGENTS.md](../../AGENTS.md) makes the single source for the rule.
+The repository's "Automation never does" rule in [AGENTS.md](../../AGENTS.md) applies to agents, scripts, scheduled jobs, webhooks, link previews, and tests alike: none may start a real incident, send a real notification to a real person, issue a real all-clear, or close a real event. Those actions require an authenticated human acting in the app. Mocks and synthetic targets are allowed. The registry is `HUMAN_ONLY_ACTION_IDS` in `packages/contracts/src/human-only.ts`, which AGENTS.md makes the single source for the rule.
+
+Four layers keep an agent key from performing those actions.
 
 1. **Grant allowlist.** The four IDs are not in `AGENT_KEY_GRANTABLE_CAPABILITY_IDS`, so no key can be issued with them. Issuance, authentication, the gateway, the admin form, and OpenAPI all read that allowlist.
 2. **Gateway refusal.** A protected alias routes to the grantable capability that would reach it (`start-real-incident` and `send-real-notification` to `start-event`, `all-clear` to `all-clear-event`, `close-real-event` to `close-event`). The gateway refuses it with `HUMAN_ONLY_REQUIRED` and writes a `human-only-rejection` audit fact. The route also refuses any agent request that presents a `human-confirmation-id` header.
@@ -105,7 +111,7 @@ Four layers keep an agent key from starting a real incident, sending a real noti
 
 ## REST gateway (`packages/server`)
 
-The gateway authenticates the key, then dispatches into the same [capability engine](../architecture/capability-engine.md) as web and mobile; key rows live in the identity tables described in [identity and access](../domain/identity-and-access.md), and the draft and activation-preparation capabilities it exposes are explained in [event types and templates](../domain/event-types-and-templates.md) and [event lifecycle and activation](../domain/event-lifecycle-and-activation.md).
+The gateway authenticates the key, then dispatches into the same [capability engine](../architecture/capability-engine.md) as web and mobile. There is no side-door mutation path: REST writes reach the canonical runtimes that web and mobile use, and the MCP package reaches state only by calling this REST surface. Key rows live in the identity tables described in [identity and access](../domain/identity-and-access.md), and the draft and activation-preparation capabilities it exposes are explained in [event types and templates](../domain/event-types-and-templates.md) and [event lifecycle and activation](../domain/event-lifecycle-and-activation.md).
 
 - Route: `app/api/agent/v1/capabilities/[capabilityId]/route.ts` → `handleAgentCapability` in `app/api/agent/v1/_lib/http.ts` (route tests: `app/api/agent/v1/routes.test.ts`). OpenAPI document: `app/api/agent/v1/openapi/route.ts` built by `lib/agents/openapi.ts` from the contracts (`AGENT_REST_CAPABILITY_IDS`).
 - Route resolution happens before authentication. An ID that is neither a protected alias nor an agent-grantable catalog ID is a 404 and is not audited. A catalog ID the key does not hold (for example `publish-event-type-version`) still reaches authentication and is refused by `authorizeCapability` with an audited `CAPABILITY_NOT_GRANTED`, so withheld capabilities leave a trace instead of vanishing.
@@ -133,7 +139,7 @@ An agent may create/update an unpublished event-type template draft; only a huma
 - Transports: `src/stdio.ts` (newline-delimited JSON-RPC; stdout carries only protocol messages) and `src/http.ts` (loopback-only `/mcp`, stateless Streamable HTTP, JSON responses, origin allowlist via `PSD_EOC_MCP_ALLOWED_ORIGINS`; a non-loopback `PSD_EOC_MCP_HTTP_HOST` is a configuration error). `src/protocol.ts` implements MCP (`2026-07-28` plus older initialization-based versions); `src/agent-client.ts` calls REST with `PSD_EOC_AGENT_API_KEY` / `PSD_EOC_AGENT_API_BASE_URL` (remote must be HTTPS; redirects rejected).
 - `src/manifest.ts` defines `MCP_TOOLS`: direct tools for allowlisted IDs (events, journal search, drill records, exports, stale roster report, facilities/threats/event types, activation preview and `prepare-activation`) plus the facade `draft-message-template-revision`, which composes four scoped grants (`get-event-type-version`, `get-event-type-draft`, `create-event-type-draft`, `update-event-type-draft`). A schema guard rejects any human-only action ID. `src/resources.ts` serves `psd-eoc://docs/architecture` and `psd-eoc://docs/readiness` (from `docs/`).
 - The server instructions tell clients that starting a real incident, sending a real notification, declaring an all-clear, and closing a real event always require an authenticated human in the PSD EOC app.
-- Untrusted text: results for tools in `MCP_UNTRUSTED_CONTENT_TOOL_NAMES` get a fixed data-notice prefix on text content (not on `structuredContent`). Mutation calls send a content-derived `Idempotency-Key`: a digest of the capability and canonical input, so a retried tool call replays rather than duplicating a draft. `429` surfaces as a retryable tool error; the server never retries itself.
+- Untrusted text: results for tools in `MCP_UNTRUSTED_CONTENT_TOOL_NAMES` get a fixed data-notice prefix on text content (not on `structuredContent`). Mutation calls send a content-derived `Idempotency-Key`: a digest of the capability and canonical input, so a retried tool call replays rather than duplicating a draft. The digest is unsalted and stored as the server-side idempotency key, and idempotency records do not expire; this is acceptable only because the adapter's current mutations carry no student or recipient data. Salt the digest per agent key, or leave such fields out, before exposing a mutation that carries them. `429` surfaces as a retryable tool error; the server never retries itself.
 
 ## Change recipes
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3acc36fd78165b55974a36aed18c4a439d9b6d6dbd777c4ba59d76fe37d1011e",
+  "pageVersion": "sha256:85838ed497d382a73a8ecfe8efe2b1b0b6c1265b6209b7185f4826720fce5505",
   "claims": [
     {
       "id": "claim_cd4c9276816e49158f5295d7c3eef403",
@@ -286,7 +286,7 @@
     },
     {
       "id": "claim_1f36b417fdcb494a9215c21d1ea39a50",
-      "statement": "The ci.yml change classifier treats .github/* as non-code, so a pull request that touches only .github/scripts/terraform-*.sh skips the code gate that runs verify:terraform.",
+      "statement": "The ci.yml change classifier treats .github/* as non-code, so a pull request that touches only the Terraform workflow or .github/scripts/terraform-*.sh skips the browser and mobile jobs; it does not skip the gate job.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml#L58-L75",
@@ -317,10 +317,24 @@
           "version": "repo-lines-v1:sha256:29a63eab7f5497d9b6fcdeacccf015ed18679c20fc70b585020fe073155f90c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZDZjZjdkNDI4Y2E4MTE1ZmM0YmFiYjY4MDczOTAyMzMyN2E3YTlkOTE2M2Y3MDZhMjc2ODdkZDUxNmYzOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkM2Q4ZjBjMTJlNTUxMjVjNzgxNjI3NjRlNmRiZjIwMzA4MDIyODhmYjNlYzdiYTE1YWYyZmI0NGYwM2IxNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMzFlNzdhYjhmMWMxYjNlMGViN2I5YTY3Y2E0ZjUzOWExODUxNjY4NjMxMDVjYjRiNDE4ZWE0MzQzMDBmMjAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_6bd1c95ee3ad4bbbaa45e5240423befe",
+      "statement": "The ci.yml gate job has no classifier condition and runs the authoritative repository gate (bun run check, which includes verify:terraform) on every pull request, but no test executes the two Terraform helper scripts, so changes to them need a manual check.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L76-L100",
+          "version": "repo-lines-v1:sha256:0d0f997dccf5d5b489e8ade30d1f60005ea801669fe167b1eb83fa1fa60b460e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOWJiMjY2MzM1MjJjMDQxZWRiZGZhOWMyMTkzZDZmZDg5YWZlOTZjNjE5ZTgyOGZiNGE2M2YzNTA3OTE1NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YmU2NjJkZTFlMzQ0M2U5MzYxMDkwNmUzMTY1NTNiOWI2ODdiNzYyOTgxNGMzYmU4Mzg4NDIzMGU0ZTkwMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxMGQ3ZDdjOTIyNTdjMDcxNjIxMzY2MTdjNjJkZjI4MmUxNmJiZWJlYmFhYjlmMjk1ZDE4Mzc4MDVkYjE3YzcifQ"
+        },
+        {
+          "resource": "repo://package.json#L62-L62",
+          "version": "repo-lines-v1:sha256:1acc380e1c30e2167e1a17a0dcf4ab168b60781aab54270b5d82f74ae6a8fccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjYzM4MGUxYzMwZTIxNjdlMWExN2EwZGNmNGFiMTY4YjYwNzgxYWFiNTQyNzBiNWQ4MmY3NGFlNmE4ZmNjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjYzM4MGUxYzMwZTIxNjdlMWExN2EwZGNmNGFiMTY4YjYwNzgxYWFiNTQyNzBiNWQ4MmY3NGFlNmE4ZmNjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgxYTRkMDMwOWEwN2ExZTFjZWY2ZDYzOGY0MzlmYTMxYmQ3Mjg1ZjE1MmFjZDRlNmI4M2YyZTAxOTViMWM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FmY2VmZTQyZDRjNzUxYmU4MTgwYjQ2N2RhNTcxODZkNzY3M2Y2MzM0MWNhYTNhYmVjOWMxZjRjODhkZGUyNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

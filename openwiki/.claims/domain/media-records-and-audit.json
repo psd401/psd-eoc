@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3df36377e9c74ddce7a44d512ef0962a0cc209bad480079487232d70e68cdda6",
+  "pageVersion": "sha256:272148ad7ec93d5b86589e3c8628fd30e07981782f670f6e6d0f28a613badc5a",
   "claims": [
     {
       "id": "claim_f8a8216265714fba979e1c6d21df1f3c",
@@ -256,11 +256,15 @@
     },
     {
       "id": "claim_f765ac06367b48c6b7e4fa346ece9a35",
-      "statement": "Every security audit query, verification, and denial appends a minimized audit-query fact before the result or 403 is returned; verification requires district scope, and the scheduled system verifier is the only non-human access path.",
+      "statement": "Every security audit query, verification, and denial appends a minimized audit-query fact before the result or 403 is returned; verification requires district scope, and the non-human access paths are the scheduled system verifier (scheduled-job source) and agents whose key grants include verify-security-audit-chain.",
       "evidence": [
         {
-          "resource": "repo://packages/server/lib/audit/service.ts#L201-L260",
-          "version": "repo-lines-v1:sha256:64316726598c846b31ae52b06977c15883542ad7195fdbce8d7e704dc3f7b716:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YzZmMTU3ZmM3MzkwMTZkMjc5Y2E0NTUyODUxMDJkMTEzZDNkMDA1M2I5YmRiZjE1MTdmYWJmOGRkZDVkYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZDI1Nzg3MDczYzI0YTIzYmMxMDRmMGNhZjVhMmI1MWE1NjJjMGUwYTFhNmQ1YzcyMWQ0OWVjZjVkYzk0YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NDliZWYyZjg4MzA3MWM3NzgzZDgzNjdhOTJlZGU0MDAzMmM5MTFjMDhhZThmYWVjMzUxOWY4NmMyMmIwYjQifQ"
+          "resource": "repo://packages/contracts/src/capability-catalog.ts#L1763-L1770",
+          "version": "repo-lines-v1:sha256:28b243961f758d798253ef3bf9e79392ec8a2ab95fc75b55071c1fde52d31e18:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzOGQ2ODhlOGQ1MjVlOGJhY2IxMmQ5N2YxNTA4YWNjNGVhMzM5ZWY3OGJjZTc4YzAwZGU1MmUwZGIzMzYxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlNmZjZGQ0ZDcyNzQ4N2U4YjhkN2E0Mzc3ZjA2MmNkMWJjZTU5NDQ0ZDZkNzNhYTg4Y2E1ODQ4Zjk0YjRlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGMzNzczMjhmMDE4ZDY5NWNkZTBmMzZlNDM0ODRmZGU0YjFiMzY1ODE5ZWZkN2VjNjczYjQ0ZDhlODkwNjc3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGU1NzY3MDc0NDYwYTRhNjYxMTlhNzc3NWU3YjRhNTEyMDJiMWQxYzY2YWQ1NDVjNDczY2MwNTZlNWYzNjI5YiJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/audit/service.ts",
+          "version": "repo-file-v1:sha256:a30ed063cef8f595c8e65c08270953677541909102b648c85ac8fde4e5fa500a"
         },
         {
           "resource": "repo://packages/server/lib/audit/verification-job.ts",
@@ -281,10 +285,48 @@
           "version": "repo-lines-v1:sha256:b810179c1964f897f7b555043863ae13893ca026fe29054b64636e3efae1278b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDYyYmQ4NWVhMzUyMjgyMmE5YWQzZWIyNDA5OWIwMzJhMWI2MjdiZWNmZDdjNTgzMWU5OTI3ZDRiYWM0MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZWQ3MzIyNzAzMDBhYjBjZDFhNzk3ZTgwMWU2YjI4YzczZmI3Zjc5NzIyYmU4MmRlMDAwYTllZmY4NTFjNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1OTNkYTRlMTdlMWZkYzEwMmRjMmEzMGE4OWNkYmUzZjU0NzcxYjliZWEwODU4ODAzZjViZjY2YjZhMzdhODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYjdkY2UzM2I3ZGY2MGNlZjVmNWU0M2RmYTE4M2I3OGU5ZGFkNjcxNTM1ZDhiMWQwZDkxOTIxYmYwMTkzYzIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5960dc4cd51a429f83799023a655dd0e",
+      "statement": "Repository policy treats external data, including uploads, as untrusted: it must be validated by content and EXIF metadata must be stripped before use.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        }
+      ]
+    },
+    {
+      "id": "claim_07490cc77eb14b5ca613008aa18cd65a",
+      "statement": "The repository holds no student data and no real contact data; fixtures are synthetic, and the records exports and PDF test use invented recipient addresses.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.test.ts#L190-L200",
+          "version": "repo-lines-v1:sha256:79d03099dc68702757d18ec6ef46855e0e4356dbe976b081debefd534aefba2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMjJiZDNiMmVhYzY2MTRkMzJiYzQ5ZjliNzQ5ZDRlZGRiYjZjNzk0YmNjMjNiOTUwYWY2NzdhMTAwOWJmOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YzQ4MWEyZWY2N2U0OTI3YjhmZTM1YTZjZDdmNzQ0NzU1OGRjODU2MjkwOTdiZjA1YzI1ZjUwOWJlMWVhZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmZjlkNzc4YTAyNzM1ZDY1NDYzZmZmMTQxNzQ3MjcwMzJiMjRkZTE4ZTQwMzliZTJlNzIzZDZkMDFlZGU2MzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_153265aeadd04889848b7fdf1a29d3aa",
+      "statement": "The CSV drill-record export neutralizes any cell whose text starts with =, +, -, or @ (after optional whitespace or a byte-order mark) by prefixing an apostrophe, and normalizes line breaks to CRLF.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/csv.ts#L20-L30",
+          "version": "repo-lines-v1:sha256:9cbd53fae49ded59059b9f88e2de1752bccb3f5dfa054ebc91fac9fea76159e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2M2M3ODcxZjM4ODI0NDY5OWEzNTZhMzJhZGJiYjFhMTZhMDkxZGM1NmE2OGZhYWZhMGNhYjQ5ZjMxMDZlMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZTBmMWJhYWE0MTViMWQ4NjI3NzljMTI1Y2U5OGY2YjE0YzQ5MTg5NWIwOTAxYTA2NmFlZDY2NWJhZDA1ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViZmM5MWRkNGI4OGM0ZTUwYTA1MzY4ZDk5YTI0YmQ5MjUyNzk2NjRjZGE5YTk0YzQ2NWE2MjgxYjI0YjQxMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYTJlMGQ2Zjg5YThkZjIzNDQ4MTg3OGFmMTRiZmY0YTc0ZTEwMmM1NWRkOWY5YjU1NzAxN2U1ODcwNjRhNTYifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/csv.ts#L60-L80",
+          "version": "repo-lines-v1:sha256:5abb7bdcc18b0079d90cd746ce5c893d2b11173e298d1f34732300299028a3f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZmYzYWYyNTg0Nzc0MWI4ZDBlMjcwNWUwM2U5NzhiNTZhNzVkZDdlNTM2YzYwMzM0NmY5NDA4MjlhMjFiYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZjU1YmI4ZTEzMjkyNDI3N2M2ZjU0ZjFmYTYwMGFiODlkYjk2MDZiMWM3MGQ5ZWEzNmJjZDBmZTZlZDVmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NjI2MDRhNGVhMTQwYjhkNGY0NzVjNDA3YzU4ZDU5ZTc2NWFmYzQzNTMyYTllZjk0ZGY1ZDEwMzQwNzQwOTAifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

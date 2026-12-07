@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c12aae2b865c1ff78e0f4463783ffb63ba0e0dc3e28f47ef3e7fed5f1bbe0c6d",
+  "pageVersion": "sha256:6caaa17c4ca51c3954369932677e836df00c5fd413927362f67c203d8e4d70fe",
   "claims": [
     {
       "id": "claim_c76142a918d7419dacf68f29f01052c6",
@@ -273,10 +273,50 @@
           "version": "repo-lines-v1:sha256:f9741dde23f7fa1e268285a38480af799080ce1e83a623e8ac203f47a1405e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMmRmODExYTA4M2YyNjk2NDY2YmI3ODJjMmY0YmZiNTAxODY3NDk1MGZmNGM1MDk0OGNhZTFjZmViODBkOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0YmI2YjZkM2JmNmYxM2Y5ODE3NmFjODhhZTA5ZWUyMWU4OWUwNWQyNjQ0MTZjZmE0ZDA4MjdhYTAyM2M1ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMmFhZGY4Y2E2NWUyNmFhODMxYjJiMGRiMzNhYTIyYzEwMDk5NjFiYjQ1MmJiNDdhNGM4N2UzNGVmZDYxNTAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_aaf56817a72d43ed96ca0fd47a0463a7",
+      "statement": "The event journal is append-only by repository invariant: event journals are append-only, corrections are superseding entries, and history is never rewritten; the journal entry contract has no update or delete variants, and corrections and redactions are new entries carrying backward-pointing supersession provenance.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L39-L40",
+          "version": "repo-lines-v1:sha256:babfefee5618ed48671ce39f90b2c5a97965bd3e78453fe2f16d483b867d7bff:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJiMjQyYWE3MGJkNTNmMjZlZWI2YjAyYjQyMDIxNDRmODM2MjNkYjVkNDhiNzc2ZjJjOTNlNzc4NWFjMDg5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ5ZjY1NTI5Y2Y0ZmZlOGVhNDMyOTVhOWNhYTBkZWQzYWRjNDZkYzU3NjA5NmU4M2MwMWE2YmNlNDFkM2JkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2IyMjhiMTBlNGQwZjI0NGZmYzk3OWE3Mzg1NDBkYTE0ZDI0OTJmNTI4OWQ2NzFhMzIzMDI4ODVlNWZmZTRiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTExY2NiZGYwOWYyZmI2MDVlNDc3YTA5MmJlYTBjNmNjNDBkMDkzNDY1NTZlZjVkOWY4ODBlNGIzZjVlZGRmNSJ9"
+        },
+        {
+          "resource": "repo://packages/contracts/src/journal.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:8cf4ff7746764875d98a94fb1f8de0f81f11d009d7f26548fa9863c1f07f053e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYmQzZTgyYTAwZWJjNDY5OGMyZTQzODY3YTAxOTg3YTNkYjcxN2NkMTFmNzhhMTE5ZTJlZjBkMjY0ZmRlNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0Y2ZjNTIyYzA2M2QxMWQyNTZiY2Y5OTRjODZhNjMyZTg3ZjU2MTVmNTM1NmMxNjg3ZWNkNDc4YWZhNDIzZTQifQ"
+        },
+        {
+          "resource": "repo://packages/contracts/src/journal.ts#L100-L125",
+          "version": "repo-lines-v1:sha256:56bbd766389b8d50999ca3921743a8242f367f9f3ad0afb153aae6435ca2f712:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYWI1YTRjYTZmNjU3YWZiMWUxMGIxZTc5MGE5OWNlNmYyMDMzNTA5OGI4ODJiYjEwNDViNjYyOTkyOGY0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzY2JhMTcxOTc0MDZmZDI5NDU0ZDY4NDA0Zjk3OWZlYzA1NTU4ZDUzYWU2ZTUzNTM5ZmU3NDk1NWQyYzY5NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMjdlZjcxNmNmZTE2N2VhMGI1MDUzNWI0N2IwNTBjYjY0YmMwYzY2ZWRiMjIyMDEzMjRmNDFiMTVlODBjMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMDNjMWQ1MTY4ZmViYTk2ODM0NjUyZDk0YmVhNGZmMDViMWViNTM5ZDZiZDQ3ZDEwNjgzOTI2ODE3NDM2ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8c9b12b8db349b1ad54f02d864359de",
+      "statement": "Activation, the event timeline and the all-clear control are built to be keyboard- and screen-reader-operable: the all-clear entry point is a real button with aria-haspopup=dialog, the confirmation is a native labelled dialog whose Escape cancel is suppressed while a command is pending, status and recovery messages are polite live regions, the journal timeline is a labelled list with aria-busy during loading, and the start flow's consequence preview is a live region with aria-busy. None of this relaxes the human-only boundary.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(app)/events/%5Bid%5D/event-room.tsx#L579-L610",
+          "version": "repo-lines-v1:sha256:eebdc70b038a7285f07f01a34af917b2630aa3575ff6331e58ef5b4789b55f56:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMjhjOGY3ZGQyY2IxNWY2ZDE3ZDhlMWFmODBkZWE0ZjI3YjRiNjZhODkzMDU2ZGY1Y2M4NmQwYjA4Njk5NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YTQ2Y2FlY2FiN2NkYjcxYmY5MDdiMTA1OTJmNDc2NzI3Nzk5NGI0ZmI1MDlmNDhiYmNjMmRmZTRlMzJiMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NTI1NzQ3YTA2NmZkZjdlMzEyMTc5NTE2MWVmYzExNDc5OGI2NTIwODZlZjRkNTMwNjNkYzA1NTgyNzlmZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzOGQ0ZWRlMmYwNTIxZGEwOGM2OTFiMTU4M2QxM2VlMzdiZjMwODhjZTA3NjM0ODU3ZGM4NjQ4N2M4NDNmYzMifQ"
+        },
+        {
+          "resource": "repo://packages/server/app/(app)/events/%5Bid%5D/event-room.tsx#L875-L900",
+          "version": "repo-lines-v1:sha256:82e7dd4ac5446fa1b2f064c233f23e1dffdd2579cdd8cfe38c23bf6e3ec26d6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMjE1ZmQwM2NmYzJiZWViZjgwNGExN2FjNWU5NDc5NTFmN2NkMmRjMDU2MDUyMjQ5OWM2MDZmZGJjZDcxODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNTYzNjg5NjMyMTdmNTI2MThjNTI3MWFlY2NkMmMwZjQ1NTU2YzQ4ZTZmNTU4MmZjNzM1ZTA2ZWFlMmUxYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxNjhkZGI1ZDdiMTYxM2FmMjAyMmE2NDE0ODM0OTljNDRlNTgzZGRkZmI1MjAyNjQwM2NmODBlODg3MWVjNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMGE1NDAyMWU0ZjNkYjk4YWJlMWVmM2NhNWM4NmU2NGU4OTE5M2E1OTU2NTk0MmFkNjE2YjU1NTViOWFiNmIifQ"
+        },
+        {
+          "resource": "repo://packages/server/app/(app)/events/%5Bid%5D/event-room.tsx#L983-L1000",
+          "version": "repo-lines-v1:sha256:54dc2bcdad56b4dc661a61687df1eca7645bd5f49110016f9633e29ec4854cff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzYTNiZjRjN2RkMjQwMWQ3MjZiMWU4MTQzNGUxZWY3M2FlN2FhNzE1MjlkM2Y1YzQ4YTJjMDg0MWNiMWIxNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMTkyZDlmZWVlYmVhNmQ5MzQyNzA5YjA0YzM3MzhiM2I4OTE5NGZkMDU0YTdlZTk0ZmVlZTNmYmE2MTMxNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZjA2NzczZGZmYWI5NjQ5MGI0NDkzODFhMDUwYjIzZTg1MzgwZmY5MjkxYjMyMDBjNDdiY2FlYWUwMmM1NWEifQ"
+        },
+        {
+          "resource": "repo://packages/server/app/(app)/start/components/activation-confirm.tsx#L600-L610",
+          "version": "repo-lines-v1:sha256:8ea38a02ee45c07f4db56cfb0601f8d7333bc4660f108038cb9ddf948a09f989:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTA2M2M0ZGVhNjhhMzgxNjYxMTBiYWQyZDMzOGI0ZDcyZTAyZDM3YmUwODE1YTc4NDUxZTk5MzMyZDZkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxY2FlMjMyNWE1ZTgxNDJiNDA2YmQ3MjIwNDZlNGRiZTAzODVmM2MxNjI4NDBlNDdlZDY2MTY5ZTFlYzZmMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMzA5YTlkZjJkODY4MTMyNzkzNzFiMjYyNTQ3YmQ2ZjEwMzY2MWI1ZDdmODFkYzE5M2I2ZTcwM2U4NDBiMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxNmQ4ZjA5NjBkNjA4MzE5NGUzOTY2NmNmMzY3MTI3Yjk5ZjRmMjllNTA3YWYxNmFjMzE5MjVmYjI0ZDBiZjgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

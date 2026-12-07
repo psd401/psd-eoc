@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7839980c02d51ba4d64a8b02011f7977ed9906d99f86e21236638496282d1252",
+  "pageVersion": "sha256:d8522a810b343017f513356419f7f61ed39d2f5ed3a5cce52e96da0bdef96f2e",
   "claims": [
     {
       "id": "claim_0447a33ea426454dace2e672f7ee2381",
@@ -164,21 +164,31 @@
     },
     {
       "id": "claim_c2c774a225a24cb78f2a0377491c72eb",
-      "statement": "The repository hosts no failure-drill stack, deployment workflow or fault-injection runtime; the drill terms in infrastructure code refer to synthetic TEST drill-template events and canaries, not failure exercises.",
+      "statement": "Failure-drill stacks, deployment workflows and fault-injection runtimes are never added to the repository, and no infrastructure is owned by a failure drill; drill terms in infrastructure code refer to synthetic TEST drill-template events and canaries, not failure exercises.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
           "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
         },
         {
-          "resource": "repo://infra/src/monitoring.ts#L1068-L1068",
-          "version": "repo-lines-v1:sha256:22ba21269db99b8b3c603d32e2585d0b3fe22f21994e9a84980109e6b4fd9774:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJiYTIxMjY5ZGI5OWI4YjNjNjAzZDMyZTI1ODVkMGIzZmUyMmYyMTk5NGU5YTg0OTgwMTA5ZTZiNGZkOTc3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJiYTIxMjY5ZGI5OWI4YjNjNjAzZDMyZTI1ODVkMGIzZmUyMmYyMTk5NGU5YTg0OTgwMTA5ZTZiNGZkOTc3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZiN2NkZGQwYTczMmQ1Yzk2YWM0YzQwNmY0NmE5MzMzNTIzZWYyYjcwOTk2ZmZhY2E0MjkyZTljNzgwN2I2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRmYmE5ZmZiZGQyOWJlNTBhZmZjZDZjYzk4NjEzMjg5YWM4OGIzMjQ3Mzc0MDM0M2MzYzI5NjlmZDQ0ZmU2MyJ9"
+          "resource": "repo://scripts/verify-documentation.test.ts#L125-L140",
+          "version": "repo-lines-v1:sha256:725e706b8ebcc170d51ca045281c5fa32937e9a87507b17c0c6282c9388c0a09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNjNiMTVlMzYzNTgyMzRlNWE4YTExZDc3YTVkYTJkMWRmMjU3OGYwZDliYzBhYmRjOGMzNzViNGRkMTk4OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MzJlZTZmNjgyMjE1ZDI1OTkwZDEzNjRkNDFlMzJhZGJkNDJjMDBjOTc3MzkwZjk5OTgwZjk4MGZjZDRkOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlOGYwYjc3NmQ0MmFiMzFkM2YxYmZhMTgzZTBjNjkwODYwYTk3NGQ1ZWUwYWU2ZjI4MTRlMjUyZWEyM2E5ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmNzIzOTVlMDQzOTI0MGJkNjI3Nzg0ZTFkZGYwNDhlODZmNWYyODJhZDA4ZjBiZWQ2YjdhNzg5YjJiMGQ1YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87e8f237fdd74c808351fa39bb985433",
+      "statement": "Agents never run apply, deploy, or import against a real account; an agent prepares a pinned clean worktree, a cdk diff or Terraform plan, and the exact command, and a human runs it, after which the agent verifies the result.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

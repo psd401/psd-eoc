@@ -47,7 +47,7 @@ openwiki:
     - bun test packages/server/lib/config/app-association.test.ts packages/server/lib/config/deployment.test.ts packages/server/lib/config/store-listings.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
   - id: openwiki-source-5f5b95b3d6a215fa02ceb945
     resource: repo://.env.example
@@ -63,6 +63,8 @@ sources:
     resource: repo://docs/INTEGRATIONS.md
   - id: openwiki-source-94e68baf45382fda775ad4b3
     resource: repo://docs/runbooks/README.md
+  - id: openwiki-source-0ca61801de05da878bfc227f
+    resource: repo://infra/bin/psd-eoc.ts
   - id: openwiki-source-4cef5ff8258cfbb69fb2a881
     resource: repo://infra/cdk.local.example.json
   - id: openwiki-source-b70bf2ca192711f84dfefd33
@@ -73,8 +75,12 @@ sources:
     resource: repo://infra/terraform/stateful/variables.tf
   - id: openwiki-source-8d0e1a363ac60bb26039d0ee
     resource: repo://packages/mobile/app.config.ts
+  - id: openwiki-source-1dd437e90e8a86a3e71c1a0a
+    resource: repo://packages/server/app/.well-known/apple-app-site-association/route.ts
   - id: openwiki-source-6dd7ede337fc6494e654d298
     resource: repo://packages/server/app/nav/store-links-footer.tsx
+  - id: openwiki-source-dfcf6b1831f260f270654c26
+    resource: repo://packages/server/lib/auth/partner-passkey.test.ts
   - id: openwiki-source-801cda658221cbf69ae680e7
     resource: repo://packages/server/lib/auth/partner-passkey.ts
   - id: openwiki-source-4f2741d1cc00bd28082b6f5d
@@ -87,7 +93,7 @@ sources:
     resource: repo://scripts/verify-documentation.ts
   - id: openwiki-source-523144574c35208e6ced1eec
     resource: repo://scripts/verify-example-config.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Tenant configuration, readiness register, and runbooks
@@ -103,7 +109,7 @@ Two documents hold the operating contract. `docs/CONFIGURATION.md` says what a d
 | Layer | Where | Notes |
 | --- | --- | --- |
 | Shared CDK context | `infra/cdk.json` | Committed. Feature flags, the threat list, and synthetic test groups only. |
-| Tenant manifest | git-ignored `infra/cdk.local.json`, shape in `infra/cdk.local.example.json` | Every `psdEoc:*` key (organization name, hosted domain, application origin, facilities, neighborhoods, SES sender, SMS support contact, GCP project values, iOS bundle ID, optional Apple team ID and Android application ID and signing fingerprints behind the [association documents](#mobile-app-association-documents), monitoring runbook base URL, etc.). Read by `infra/src/tenant-context.ts` (`readTenantContext`). The AWS account ID, SMS support phone and GCP billing account never enter the repository as real values; the committed example uses reserved synthetic values. |
+| Tenant manifest | git-ignored `infra/cdk.local.json`, shape in `infra/cdk.local.example.json` | Every `psdEoc:*` key (organization name, hosted domain, application origin, facilities, neighborhoods, SES sender, SMS support contact, GCP project values, iOS bundle ID, optional Apple team ID and Android application ID and signing fingerprints behind the [association documents](#mobile-app-association-documents), monitoring runbook base URL, etc.). Read by `infra/src/tenant-context.ts` (`readTenantContext`). The AWS account ID, SMS support phone and Google Cloud billing account live only in this git-ignored file; the committed example uses reserved synthetic values. |
 | CloudFormation parameters | passed to `cdk deploy --parameters` | Enable flags such as `EnableExpoPushWorker`, direct-push enablement, protected secrets paths; indexed in `docs/CONFIGURATION.md`. The three `PartnerUserPool*` parameters default to `UNCONFIGURED` and take their values from `terraform output stack_parameters` of the stateful root, whose tfvars inputs `ses_identity_domain`, `ses_region` (the region that holds that identity, which may differ from the pool's) and `partner_email_from_address` set the SES sender for partner email (see [partner email delivery](infrastructure.md#email-delivery-developer-ses-identity)); they are all-or-nothing and gated as described in [partner first-responder directory](infrastructure.md#partner-first-responder-directory-terraform-stateful-root). The proposed migration would turn these into typed Terraform variables with no defaults, fed from git-ignored tfvars and a GitHub `production` environment. Its phase 1 (the bootstrap root and the Terraform workflow) is built and has run against production per the readiness register; see [Terraform migration plan](infrastructure.md#terraform-migration-plan-phase-1-built-not-applied) and [Terraform state bootstrap and CI](terraform-ci-pipeline.md). |
 | Server runtime environment | env vars read in `packages/server/lib/config/deployment.ts` | `GOOGLE_OIDC_APPLICATION_ORIGIN`, `GOOGLE_OIDC_HOSTED_DOMAIN`, `PSD_EOC_DISPLAY_TIME_ZONE`, `PSD_EOC_IOS_BUNDLE_ID`, `PSD_EOC_ORGANIZATION_NAME`, privacy/SMS contact values, `DATABASE_*`, and the optional `PSD_EOC_APPLE_APP_TEAM_ID`, `PSD_EOC_ANDROID_APPLICATION_ID` and `PSD_EOC_ANDROID_SIGNING_FINGERPRINTS` read by `appleAppTeamId`, `androidApplicationId` and `androidSigningFingerprints` for the [association documents](#mobile-app-association-documents), plus the optional `PSD_EOC_APPLE_APP_STORE_ID` read by `appleAppStoreId` for the [web footer's store links](#store-links-in-the-web-footer). Readers accept an injected environment so tests can assert fail-closed behavior. Partner account mail reads `PSD_EOC_SES_FROM_ADDRESS` and `PSD_EOC_SES_CONFIGURATION_SET_NAME` in `packages/server/lib/partners/providers.ts`; the stack sets the set name to its partner set, and partner access stays off when either is missing ([partner mail](../domain/partner-access.md#partner-mail)). Partner web sign-in reads `PSD_EOC_PARTNER_USER_POOL_ID`, `PSD_EOC_PARTNER_USER_POOL_CLIENT_ID`, and `PSD_EOC_PARTNER_USER_POOL_CLIENT_SECRET_ARN` in `packages/server/lib/auth/identity-providers.ts`; with the pool id absent or `UNCONFIGURED` the sign-in page says the deployment has not enabled partner accounts ([partner web sign-in](../domain/partner-sign-in.md#configuration-and-readiness)). |
 | Mobile build config | `packages/mobile/app.json`, `eas.json`, `EXPO_PUBLIC_*` | Replaced per district fork; the bundle ID is documented to match `psdEoc:iosBundleId`. `app.config.ts` derives the passkey associated domain and Android asset statement from `EXPO_PUBLIC_PSD_EOC_API_BASE_URL` (only for an HTTPS origin with a dotted host), so no separate hostname is configured for the app. See [mobile app](../integrations/mobile-app.md). |
@@ -111,7 +117,7 @@ Two documents hold the operating contract. `docs/CONFIGURATION.md` says what a d
 
 ### The local tenant manifest
 
-`infra/cdk.local.json` is the only place a district's identity lives on disk. Git ignores it (`.gitignore` lists `infra/cdk.local.json` and the CDK context cache `infra/cdk.context.json`, whose keys embed the account). `infra/src/tenant-context.ts` enforces its split with `cdk.json`:
+`infra/cdk.local.json` is the only place a district's identity lives on disk. The AWS account ID, the SMS support phone and the Google Cloud billing account live only there, never in a committed file, and the rest of the tenant-configuration rule in `AGENTS.md` applies to every other identity value. Git ignores it (`.gitignore` lists `infra/cdk.local.json` and the CDK context cache `infra/cdk.context.json`, whose keys embed the account). `infra/src/tenant-context.ts` enforces its split with `cdk.json`:
 
 - `readTenantContext` merges the `psdEoc:*` keys of `cdk.json` with the local file. A key defined in both files is an error, not a precedence question, so the deployed stack and the operator scripts cannot disagree.
 - The local file may contain only `psdEoc:*` keys; any other key is refused.
@@ -150,7 +156,7 @@ When adding a key to the manifest or env, update the marked list in `docs/CONFIG
 
 A partner passkey is bound to one hostname, its relying-party id, and that hostname is configured in two places that must agree:
 
-- **Server:** derived from `psdEoc:applicationOrigin` (runtime `GOOGLE_OIDC_APPLICATION_ORIGIN`) by `partnerRelyingPartyIdFromOrigin` in `packages/server/lib/auth/partner-passkey.ts`. An origin with a port, a path, or an address literal is refused, not used.
+- **Server:** derived from `psdEoc:applicationOrigin` (runtime `GOOGLE_OIDC_APPLICATION_ORIGIN`) by `partnerRelyingPartyIdFromOrigin` in `packages/server/lib/auth/partner-passkey.ts`. An origin with a path is refused when it is read, and a hostname that cannot be a relying-party id, such as an address literal, is refused rather than used. A port is not part of the relying-party id, so `partnerRelyingPartyIdFromOrigin` drops it and the id is the bare hostname.
 - **Pool:** the Terraform variable `passkey_relying_party_id` in `infra/terraform/stateful/variables.tf`, which feeds the pool's `web_authn_configuration` in `main.tf`. Its validation accepts only a public hostname.
 
 Supply the host part of `psdEoc:applicationOrigin` (for `https://eoc.example.invalid`, `eoc.example.invalid`). A mismatch makes the server refuse every ceremony the pool offers (`requestOptionsFor`, `creationOptionsFor`), so passkey sign-in and enrollment become unavailable while the emailed code is unaffected. Changing the origin after partners have enrolled therefore invalidates their passkeys; they re-enroll on the next emailed-code sign-in, and no partner loses access. The full rule is in [docs/CONFIGURATION.md](../../docs/CONFIGURATION.md) (section "The partner passkey relying party"); the sign-in behavior is in [partner web sign-in](../domain/partner-sign-in.md#passkey-sign-in-and-enrollment-issue-599).
@@ -164,7 +170,7 @@ Each platform decides whether the app may ask the application origin for a passk
 - `/.well-known/apple-app-site-association` (`app/.well-known/apple-app-site-association/route.ts`) carries `webcredentials` for `<team id>.<iosBundleId>` and nothing else.
 - `/.well-known/assetlinks.json` (`app/.well-known/assetlinks.json/route.ts`) carries one statement with `delegate_permission/common.get_login_creds` for the Android application id and up to four SHA-256 signing fingerprints. It deliberately omits `handle_all_urls`.
 
-Behavior to preserve: with a key absent the document is a 404 and native passkeys are unavailable, while the emailed code still works; with only half of a pair configured (the Apple team without the bundle, or Android without its fingerprints) the document is also not served. A present but malformed value is an error on both sides: `readDeploymentIdentity` in `infra/src/stack/config.ts` fails the synth, and the server's readers in `lib/config/deployment.ts` throw `DeploymentConfigurationError`. The reason is that a malformed document is one Apple or Google silently refuses, which looks like a defect in the app. The web service receives each `PSD_EOC_*` value only when it is set (`infra/src/stack/psd-eoc-stack.ts`).
+Behavior to preserve: with a key absent the document is a 404 and native passkeys are unavailable, while the emailed code still works; the Apple document is served whenever `psdEoc:appleAppTeamId` is set, because the bundle identifier is always required alongside it; the Android document is served only when the application id and at least one signing fingerprint are both set, so an Android application id without fingerprints serves nothing. A present but malformed value is an error on both sides: `readDeploymentIdentity` in `infra/src/stack/config.ts` fails the synth, and the server's readers in `lib/config/deployment.ts` throw `DeploymentConfigurationError`. The reason is that a malformed document is one Apple or Google silently refuses, which looks like a defect in the app. The web service receives each `PSD_EOC_*` value only when it is set (`infra/src/stack/psd-eoc-stack.ts`).
 
 The documents are public and grant nothing. They say which app may ask for a credential; the partner admission still decides access ([partner web sign-in](../domain/partner-sign-in.md#native-passkey-sign-in-and-enrollment-issue-647)). Both are cached for an hour, but Apple and Google refresh on their own schedule. The documents are built from the same `psdEoc:applicationOrigin` as the passkey relying-party id, so the pool, the web ceremony and the documents cannot name different hostnames. The full rule is in [docs/CONFIGURATION.md](../../docs/CONFIGURATION.md#mobile-app-association-documents), and the runbook checks are in [partner access](../../docs/runbooks/partner-access.md).
 
@@ -204,7 +210,7 @@ These behaviors are implemented in [channel workers](../integrations/channel-wor
 
 `docs/runbooks/README.md` is the index (about 40 procedures). It states that runbooks never authorize a provider write, production change, or notification, and it sends responders to the register for the current environment, deployed resources, alarm coverage, DNS, identity, provider and mobile state before any procedure. Stop conditions mirror the safety rules: real/drill confusion, a real notification bypassing human confirmation, automation able to invoke one of the four human-only actions, student data, a secret, or real recipient data in an unsafe place, provider acceptance presented as delivery, rewritten append-only history, and missing or contradictory current state.
 
-The index groups procedures into start-here, one runbook per CloudWatch alarm family (anchors referenced from alarm descriptions via `psdEoc:monitoringRunbookBaseUrl`; preserve the `### Runbook:` headings in `infra/README.md`), provider and roster response, maintenance and setup, and provider rotation (Expo, SES, SMS, direct push, Google OAuth, API keys). The verifier requires each runbook to link the readiness register (`../INTEGRATIONS.md`) and forbids dated readiness claims inside runbooks.
+The index groups procedures into start-here, one runbook per CloudWatch alarm family (anchors referenced from alarm descriptions via `psdEoc:monitoringRunbookBaseUrl`; preserve the `### Runbook:` headings in `infra/README.md`), provider and roster response, maintenance and setup, and provider rotation (Expo, SES, SMS, direct push, Google OAuth, API keys). The verifier requires each runbook other than the index to link the readiness register (`../INTEGRATIONS.md`) and forbids dated readiness claims inside runbooks; the index is exempt from the link rule and instead names the register in prose.
 
 Guides for people rather than responders: `docs/guides/first-administrator.md` (getting the first admin admitted — see [identity and access](../domain/identity-and-access.md)) and the iOS/Android install guides. `docs/learnings/` holds dated failure-pattern notes (database, security, test failures, UI, workflow).
 

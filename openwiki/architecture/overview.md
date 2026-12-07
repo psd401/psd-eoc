@@ -13,7 +13,7 @@ openwiki:
     - The four human-only actions are never reachable by automation.
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -53,6 +53,8 @@ sources:
     resource: repo://packages/server/db/schema/delivery.ts
   - id: openwiki-source-1e9afe631184b7d98e77f80d
     resource: repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql
+  - id: openwiki-source-14bf69bac4ea36481c0d6c22
+    resource: repo://packages/server/drizzle/migrations/0029_drop_blanket_delete_ban.sql
   - id: openwiki-source-bee60c9b4c287bef66146f20
     resource: repo://packages/server/lib/agents/gateway.ts
   - id: openwiki-source-64c9ae3b0f9a1d457317cf1b
@@ -71,7 +73,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-f779bc63032065a704cb1bdf
     resource: repo://workers/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # PSD EOC architecture overview
@@ -182,7 +184,7 @@ No agent, script, scheduled job, webhook, link preview, or test may start a real
 
 ### Append-only and retained records
 
-- The initial migration attaches a `BEFORE DELETE` guard, `psd_eoc_reject_delete`, to every public table, so a DELETE on a retained table fails ([migration 0000](../../packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql)).
+- Migration 0000 first attached a `BEFORE DELETE` guard, `psd_eoc_reject_delete`, to every public table. Migration 0029 (`0029_drop_blanket_delete_ban`) removed that blanket guard and drops the function, because it had stranded a production deployment by blocking removal of a bad configuration row. Append-only protection is therefore now targeted: specific immutability triggers on retained record tables, not a database-wide DELETE ban ([migration 0000](../../packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql), [migration 0029](../../packages/server/drizzle/migrations/0029_drop_blanket_delete_ban.sql)).
 - Event lifecycle fields are the only ones a trigger lets change after creation: status, the pinned roster snapshot, and the activation, all-clear, reactivation, and close timestamps and authorization. Corrections are superseding entries rather than edits.
 - Applied migrations are never edited and no down migration is written. `AGENTS.md` states this policy.
 - The records-retention policy in `docs/ARCHITECTURE.md` is `record-retention: all`, with automated disposition, deletion, purge, retention timers, lifecycle rules, and down migrations all prohibited. Until a separately approved disposition design exists, every event, journal entry, audit fact, delivery fact, and export is retained.
@@ -193,7 +195,7 @@ Every capability is authorized on the server, scoped by role and facility. The e
 
 ### Staff data only, no real data in the repository
 
-- The product carries staff data only: no student, guardian, schedule, or reunification data ([AGENTS.md](../../AGENTS.md)).
+- The product is staff-only: no student rosters, schedules, locations, guardian data, or reunification data ([AGENTS.md](../../AGENTS.md)). A change to that scope is the product owner's decision.
 - No secrets or real contact data are committed; test fixtures use invented districts, schools, and people. District identity, AWS account IDs, and similar values are configuration, not source literals.
 
 ### Provider truth is not overstated

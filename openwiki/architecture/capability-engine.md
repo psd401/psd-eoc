@@ -27,7 +27,7 @@ openwiki:
   validation_commands: [bun test packages/server/lib/capabilities/execution-boundary.test.ts packages/server/lib/capabilities/engine.test.ts packages/contracts/src/partner-capabilities.test.ts]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
   - id: openwiki-source-f3797d6b13bab046eabc34da
     resource: repo://packages/contracts/src/capability-catalog.ts
@@ -43,6 +43,12 @@ sources:
     resource: repo://packages/contracts/src/partner-capabilities.test.ts
   - id: openwiki-source-bf21987539ac49cb1fedff1d
     resource: repo://packages/contracts/src/partner-capabilities.ts
+  - id: openwiki-source-5d10950882f028ad5aca1c5a
+    resource: repo://packages/mcp/src/agent-client.ts
+  - id: openwiki-source-345b750bf39f03a0f109321c
+    resource: repo://packages/server/app/(app)/start/_lib/http.ts
+  - id: openwiki-source-29c4575ab6df3bf9b2b33c87
+    resource: repo://packages/server/app/api/agent/v1/capabilities/%5BcapabilityId%5D/route.ts
   - id: openwiki-source-bee60c9b4c287bef66146f20
     resource: repo://packages/server/lib/agents/gateway.ts
   - id: openwiki-source-9462c220c616c7e2293cd31c
@@ -57,6 +63,8 @@ sources:
     resource: repo://packages/server/lib/capabilities/engine.test.ts
   - id: openwiki-source-e9ba3ba5d386919c0f0cf2bc
     resource: repo://packages/server/lib/capabilities/engine.ts
+  - id: openwiki-source-1b505020d602effed7301692
+    resource: repo://packages/server/lib/capabilities/event-types.ts
   - id: openwiki-source-de1bde246bafeeed5ea06e1e
     resource: repo://packages/server/lib/capabilities/events.test.ts
   - id: openwiki-source-d85794b7dd28b47496319ae9
@@ -69,7 +77,7 @@ sources:
     resource: repo://packages/server/lib/capabilities/unexpected-failure.test.ts
   - id: openwiki-source-4d932c445f2854448f2dfcdc
     resource: repo://packages/server/lib/http/human-route.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Capability engine
@@ -77,6 +85,15 @@ generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
 **Consult this page** when adding or changing any action (web, mobile, REST, MCP, worker, scheduled job), touching authorization, idempotency, audit, partner access, or anything near the four human-only actions.
 
 The capability engine is the one server layer that every state-changing or data-reading action passes through. [AGENTS.md](../../AGENTS.md) sets the rules it enforces: contracts first, one capability layer with no side-door mutation path, and deny-by-default server-side authorization. The sections below describe how the code keeps those rules.
+
+Authorization is deny by default and enforced on the server. Every protected invocation is scoped by facility and by role, and no decision depends on client-only gating: the web and mobile UI hide controls for usability, but the engine refuses the same invocation regardless of what was rendered.
+
+**No side-door mutation path.** Every mutation reaches the database through a capability registration executed by the engine:
+
+- Web and mobile route handlers under `packages/server/app` authenticate, then delegate to the runtimes in `packages/server/lib/capabilities` (for example `start.ts` and `events.ts`). The route code does not write domain rows itself, and no route under `app/` calls a repository directly for a mutation.
+- REST and MCP both go through the agent gateway: the MCP client calls the agent REST API at `/api/agent/v1/capabilities/[capabilityId]`, and the gateway authenticates the key, applies its grant, and dispatches to the canonical implementation.
+- Workers, jobs and webhooks use the lower-tier invocation primitive only from the production allowlist that `execution-boundary.test.ts` pins; any new consumer must be added to that test deliberately.
+- A diagnostics route that writes only to the operational log is not a domain mutation.
 
 ## The model
 
@@ -90,7 +107,7 @@ The capability engine is the one server layer that every state-changing or data-
 | Tier | Symbol | Owns | Who may call |
 | --- | --- | --- | --- |
 | 1 | `executeAuditedCapabilityTransaction` | authorization, idempotency claim/replay, domain transaction, append-only audit, human-confirmation consumption | every mutation |
-| 2 | `executeAuthorizedCapabilityQuery` | authorization + audit for read-only IDs | queries |
+| 2 | `executeAuthorizedCapabilityQuery` | the query-only parser and the caller-supplied mandatory authorizer; no transaction, idempotency or engine audit | read-only query adapters whose capability-specific authorizer enforces the same rules |
 | 3 | `invokeAuthorizedCapabilityHandler` (contracts) | nothing durable: no transaction, idempotency, audit. It still parses input, resolves protected actions, and runs the mandatory authorizer before the handler | only source-tested boundaries that own their own durable protocol |
 
 Tier-3 production importers are pinned by an allowlist in `packages/server/lib/capabilities/execution-boundary.test.ts` (`LOWER_TIER_PRODUCTION_ALLOWLIST`): the contracts primitive itself (`capability-catalog.ts`), the engine, delivery-state route runtime, roster-sync runtime, SES webhook runtime, notification dispatcher/reconcile/SMS-policy, SMS runtime store, and `scripts/operations/sync-access-membership.ts`. Session replay and OIDC completion have their own allowlists (`SESSION_REPLAY_ENGINE_ALLOWLIST`, `REPOSITORY_AUDITED_OIDC_ALLOWLIST`). OIDC completion is the sole pre-session path (no actor or facility yet): `executeRepositoryAuditedOidcCompletion` accepts only `complete-oidc-sign-in`, used by the browser callback, mobile exchange and app-review sign-in routes ([identity](../domain/identity-and-access.md)). **To add a lower-tier consumer, route it through the audited engine, or deliberately update the allowlist test and `docs/ARCHITECTURE.md` together.**
@@ -103,12 +120,12 @@ A protected invocation passes these checks in order. Each is enforced server-sid
 2. **Invocation policy (deny by default).** `assertInvocationAllowed` refuses unless the principal kind and the invocation source are both listed in the capability's `invocationPolicy`. Every refusal is the same `CAPABILITY_INVOCATION_DENIED` 403, which does not name the role.
 3. **Partner allowlist.** A session whose scope carries `partner: true` is refused unless the actor is human and the ID is in `PARTNER_CAPABILITY_IDS` (see [Partner sessions](#partner-sessions-and-the-allowlist)).
 4. **Facility scope.** `authorizeExecution` calls the registration's `resolveFacilityId` and refuses with `CAPABILITY_SCOPE_DENIED` when a resolved facility lies outside the authenticated scope. `scopeAllowsFacility` admits a district-wide scope, admits listed facilities, and admits campus facilities only for registrations that declare `campusParticipation`. A registration that resolves no facility (`null`) passes this engine check, so such a handler or store must scope its own results. `list-facilities` does this by passing the scope into its store query.
-5. **Role.** The engine does not check roles generically. A registration or its store does. Admin capabilities require the `admin` role through `requireAdministrator` in `packages/server/lib/capabilities/admin.ts`. The event lifecycle deliberately does not: authenticated humans may all-clear regardless of staff or admin role (`events.test.ts`, `allows authenticated humans to all-clear independently of staff or admin role`). Any new capability must therefore state its role rule explicitly in its registration or store.
+5. **Role.** The engine does not check roles generically. Role is scoped by the registration or store, which is why every capability must state its role rule. A registration or its store does. Admin capabilities require the `admin` role through `requireAdministrator` in `packages/server/lib/capabilities/admin.ts`. The event lifecycle deliberately does not: authenticated humans may all-clear regardless of staff or admin role (`events.test.ts`, `allows authenticated humans to all-clear independently of staff or admin role`). Any new capability must therefore state its role rule explicitly in its registration or store.
 6. **Human-only requirement and confirmation** (for protected actions only). See the next section.
 
 ## Human-only actions and confirmation
 
-`HUMAN_ONLY_ACTION_IDS` in `packages/contracts/src/human-only.ts` is `start-real-incident`, `send-real-notification`, `all-clear`, `close-real-event`. Additions need a safety-policy change, not a local fork. `deriveHumanOnlyActionIds` in `packages/contracts/src/capability-catalog.ts` derives the required IDs from a capability's safety effect and the central safety resolution: only a staff-roster resolution yields action IDs, so a real start yields `send-real-notification` (plus `start-real-incident` for an incident), an all-clear yields `all-clear` and `send-real-notification`, and closing an incident yields `close-real-event`. A drill or other non-staff resolution yields none. The central resolver, not the handler, classifies authoritative event and roster state, and `resolveHumanActionRequirement` refuses any non-human actor against a staff roster with `HUMAN_ONLY_REQUIRED` before the handler can run.
+`HUMAN_ONLY_ACTION_IDS` in `packages/contracts/src/human-only.ts` is `start-real-incident`, `send-real-notification`, `all-clear`, `close-real-event`. Additions need a safety-policy change, not a local fork. `deriveHumanOnlyActionIds` in `packages/contracts/src/capability-catalog.ts` derives the required IDs from a capability's safety effect and the central safety resolution: only a staff-roster resolution yields action IDs, so a real start yields `send-real-notification` (plus `start-real-incident` for an incident), an all-clear yields `all-clear` and `send-real-notification`, and closing an incident yields `close-real-event`. A drill or other non-staff resolution yields none. The central resolver, not the handler, classifies authoritative event and roster state. `resolveHumanActionRequirement` refuses any non-human actor against a staff roster before the handler can run; that refusal surfaces as a 403 `HUMAN_ONLY_REQUIRED`. The registry itself is the four-ID `HUMAN_ONLY_ACTION_IDS` constant, and AGENTS.md lists the same four actions as ones that no agent, script, scheduled job, webhook, link preview or test may perform.
 
 ```mermaid
 sequenceDiagram
@@ -134,13 +151,13 @@ Invariants (see `engine.ts` confirmation checks and tests `rejects missing, mism
 - Confirmation must match capability ID, confirming user, session, connectivity epoch, `consequenceDigest`, and `actionIds`. A confirmation that is not in the `issued` state is refused as already used. The lifetime `HUMAN_CONFIRMATION_MAX_AGE_SECONDS` (5 min, `packages/contracts/src/capability.ts`) is checked against the transaction clock after lock waits, and the record is consumed in the same transaction as the write.
 - Synthetic (drill/test, `rosterPopulation` not `staff`) activations record `synthetic-training` authorization and need no human confirmation; real staff activations record `human-confirmed`.
 - Idempotency: same key + different canonical input is rejected; replay returns the stored result without re-running the handler, is audited under the fresh request ID, and **re-authorizes facility scope** before returning (`reauthorizes facility scope before returning an idempotent replay`).
-- Agents reach protected actions only through aliases mapped in `packages/server/lib/agents/gateway.ts` (`protectedActionCapability`). The gateway appends a denial audit with reason `HUMAN_ONLY_REQUIRED` before it refuses, and the refusal happens even when no grant exists ([agent API](../integrations/agent-api-and-mcp.md)).
+- Agents never execute protected actions. The agent gateway in `packages/server/lib/agents/gateway.ts` maps each protected action ID to its underlying lifecycle capability (`protectedActionCapability`) only so it can classify and refuse the request: a protected-action alias is refused with `HUMAN_ONLY_REQUIRED` even when the key holds no grant, and the gateway appends a denial audit before it refuses ([agent API](../integrations/agent-api-and-mcp.md)).
 - A separate minimized helper, `rejectHumanOnlyAgentCapability` in `packages/server/lib/audit/human-only.ts`, appends a `human-only-rejection` fact before returning its 403, and fails closed if that append fails.
 
 ## Failure, audit and logging semantics
 
-- Every capability execution that reaches the transaction writes a canonical audit fact per outcome: success, denial, or failure. Mutations must audit every outcome. Queries default to every outcome, and the catalog may declare a reduced success policy only for the room-sync query, which the catalog test names as the sole reduced-success-audit query (`catalogs room sync as the sole human-interactive reduced-success-audit query`).
-- A denial or failure that happens before the transaction opens is recorded through `store.appendCapabilityAudit`. If that audit write itself fails, the caller receives `PERSISTENCE_CONFLICT` as a retryable 500 instead of an unaudited denial.
+- Every capability execution that runs through `executeAuditedCapabilityTransaction` writes a canonical audit fact per outcome: success, denial, or failure. Mutations must audit every outcome. Queries on that path default to every outcome, and the catalog may declare a reduced success policy only for the room-sync query, which the catalog test names as the sole reduced-success-audit query (`catalogs room sync as the sole human-interactive reduced-success-audit query`). Read-only queries dispatched through `executeAuthorizedCapabilityQuery` are not written to the ledger by the engine, so audit expectations for a query depend on which entry point it uses.
+- A success fact is appended inside the same transaction as the write. A denial or failure that rolls the transaction back is appended through `store.appendCapabilityAudit` after the rollback. If that audit write itself fails, the caller receives `PERSISTENCE_CONFLICT` as a retryable 500 instead of an unaudited denial.
 - An unexpected error is converted to `INTERNAL_ERROR` with reason `PERSISTENCE_CONFLICT`. The response says nothing about cause. The log line carries only the error name and a bounded, value-free message: database refusals name the SQLSTATE, table and constraint, and schema refusals name field paths (`unexpected-failure.test.ts`).
 - Every outcome emits one structured `capability-outcome` log line, including expected denials. This matters because the audit table is not readable during an incident.
 - Idempotency: a mutation claims its key before the handler runs. An in-progress or previously failed key is refused, and a key reused for a different request is refused as a mismatch. Eight capability IDs (`REPOSITORY_OWNED_MUTATION_CAPABILITY_IDS`: session refresh and revoke, event-type draft and publication lifecycle, and agent key issue and revoke) keep their repository-owned durable protocol. They still run through the engine's authorization and audit, and the exact list is pinned by a test.
@@ -164,7 +181,7 @@ Caption: the partner allowlist only narrows. The check is skipped for any scope 
 
 - **The refusal is generic.** A partner gets the same `CAPABILITY_INVOCATION_DENIED` (403, "This authenticated principal cannot invoke the capability.") as any other refused principal, so it never names the role.
 - **Interfaces hide what the engine would refuse** with `partnerAllowlistPermits(scope, capabilityId)` (contracts, not an authorization). Consumers: `NavDestination.capabilityId` and `navigationDestinationsFor` in `packages/server/app/nav/primary-nav-model.ts`; the events list in `app/(app)/page.tsx`; the event room's summary export link in `app/(app)/events/[id]/page.tsx`; the Records and start gates in `app/(app)/records/_lib/session.ts` and `app/(app)/start/_lib/session.ts`, which redirect a partner to `/`; and `viewerManagesLifecycle` in `syncEventRoomRegistration` (`lib/capabilities/event-room.ts`).
-- **Admin pages stay renderable.** `withAdminRefusal` in `packages/server/lib/capabilities/admin.ts` turns the engine's denial into an `AdminCapabilityError` with status 403 inside `executeAdminQueryCapability` and `executeAdminMutationCapability`, so an admin page shows its non-administrator view instead of a server error.
+- **Admin pages stay renderable.** `withAdminRefusal` in `packages/server/lib/capabilities/admin.ts` converts only the engine's generic `CAPABILITY_INVOCATION_DENIED` refusal into an `AdminCapabilityError` with status 403 inside `executeAdminQueryCapability` and `executeAdminMutationCapability`, so an admin page shows its non-administrator view instead of a server error. Other engine errors pass through unchanged.
 - **Partner facility scope** is resolved separately by `partnerFacilityScope` in `lib/auth/partner-admission.ts`: every non-isolated facility, never an isolated one. Event-room reads of an isolated facility's drill are refused for a partner (see the test table below).
 
 **Extend the allowlist** only by adding a registered capability ID to `PARTNER_CAPABILITY_IDS` and updating the exact-allowlist test in the same change, as `docs/ARCHITECTURE.md` requires. A new navigation destination must declare its `capabilityId` (the type requires it).

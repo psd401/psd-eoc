@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:595d52f5793c19f73b1284c0d0eec428166e773933f57f279a29d2512c386c0c",
+  "pageVersion": "sha256:32ba875d2d2c3ff8d9c3cdf06c20e5349e0486ea645b7a1bd615732fdba86bc5",
   "claims": [
     {
       "id": "claim_0ddeb1017ffc4a2a9cc466dcd880b981",
@@ -226,15 +226,15 @@
     },
     {
       "id": "claim_0d84b028121f4a54baf41ada127b16c2",
-      "statement": "The initial migration attaches a BEFORE DELETE guard (psd_eoc_reject_delete, which raises an exception) to every public table, so rows in retained tables cannot be deleted.",
+      "statement": "Migration 0000 attached a BEFORE DELETE guard (psd_eoc_reject_delete) to every public table, but migration 0029_drop_blanket_delete_ban drops that blanket guard from all tables and drops the function; append-only protection for retained records is now targeted, through specific immutability triggers, rather than a database-wide DELETE ban.",
       "evidence": [
         {
           "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L1796-L1806",
           "version": "repo-lines-v1:sha256:92cdd591ebb2b7b18c389e02df4db541c274e609349c9a0ca90fb9621c5f1d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MDBhM2I1NmI2ZjE1YWVhYTAwYmY4YTYwYTcyZmZkYWJjNWRjNDljZDgwNTRkZTJjZTkyZWQwZWY1NTEyMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYTE3MWJlMmIwMTQ0ODY5NTdkZDBhMDg0Y2VhNDkwOTg2M2U4YzMzMDRhMWFiZDJhZGI2ZjI1ZmU4OTVhYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxYmFlNjEwZWJkZTI5M2MxMjYzMDNmY2YxYjVlOGIxYzNlOTI1YWY3Y2NjYTU2MjdjZTczNzNmZDlhM2EwY2EifQ"
         },
         {
-          "resource": "repo://packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql#L2040-L2056",
-          "version": "repo-lines-v1:sha256:ed08835d66ba71a5281604d5e7ee3dd34d33ace733d4f0e26e074d34f6fff65d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NjAyMTdiMmM3Y2FlYTI3OGIzYmExZmZjMzkzMDA5N2E1MzM1NmJmMTM0OTY4ZTZjYjEzMGVkMzhiMTNjOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkODFlOTk5OWQ0NWQ5OTAwM2U2ZDBlNTZmYjVhMjU4YzA1NTZjYjhjMGU1YzczNzc1ZTg0YTM4MWM2M2QyOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYmEyOTBkNzcyMjEyZmFmYzZmZjM4NTFiNDFlZjdiOTAxMjA3MjQ4OGE1ZmVmZGI4OTZmMjFkN2ViMDY0OWYifQ"
+          "resource": "repo://packages/server/drizzle/migrations/0029_drop_blanket_delete_ban.sql",
+          "version": "repo-file-v1:sha256:dbd4c573eb1c62a2b3c77fc7eb979301ad36bd7c5db887998bd83f26ab218c13"
         }
       ]
     },
@@ -366,7 +366,7 @@
     },
     {
       "id": "claim_cd4aa835ae5f47c9bcbed73fd37d701a",
-      "statement": "The product carries staff data only: it holds no student, guardian, schedule, location, or reunification data, and that scope may change only by the product owner.",
+      "statement": "The product is staff-only: AGENTS.md excludes student rosters, schedules, locations, guardian data, and reunification data from its scope, and a change to that scope is the product owner's decision.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
@@ -401,6 +401,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

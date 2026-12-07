@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d25419fb71f6c4848bad040776f0ccdd41b39fc631ed8cab606a0edbc39044e7",
+  "pageVersion": "sha256:ad9a933c7aee39a7463cbd8c405153acda357caadb0ca7a8663549dd84a172da",
   "claims": [
     {
       "id": "claim_3463ac7e9193493eb5355d26aecb2dd7",
@@ -343,10 +343,84 @@
           "version": "repo-lines-v1:sha256:4d4993fd03b890ab0ea83403a331aee3d27a2abc47bd4d7134ada9bde5574efb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMjY4ZWE3ZjY0MzY3ZDBkMWVjNjRlZjk1NzY1YzlkZWU5NjcyYzg5ZTk1YjFhNDYzYjczZjJiMjNjZWJhZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkN2I5ZjBlZWIyYzkwMzAyNjE1OGE4ODE0MjlhYzA5YjllOWMyOWVhNTQ2MWU4M2U1Mzk4YTg4ZGY0YjU2YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkNTFkNTE2ZDA0NGRhZDVkZDNkYmJhMzZkOTNlZDIxMzhhMTg0NTRjOWNlMWExZWY1ZjUyNDZjNTE3OTY1OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1OTQ5Mjc4OTAyZDA0NDRiOWY1Y2ZjYmM0MDkzYWIwYTcwMzhjYjFkNzIwN2YyZDk1YzI5OWRhM2Q3N2JlMTEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_0d87812880d54f4383d4fe32e1954412",
+      "statement": "Authorization is deny by default and enforced on the server: a protected invocation is refused unless its principal kind and source are listed in the capability's invocation policy, and facility scope and role are checked by the engine or by the registration and store, so no decision depends on client-side gating.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-capabilities.ts#L52-L69",
+          "version": "repo-lines-v1:sha256:9da2d5a1e09bc334b6d9918e4ceb28ec27151963b38aaf723690ea1a1476598a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMDYzZTEwZmFmYWFlODYwMGExYWU5NTZmY2Y5YzAxODM2YjAzNWRiM2IzMDk4OWU1YTNiYjMwMWUxMDY0MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MTYyMTlmODZkZjEyOTdiYTVlNjdiZTU0NDg1NzNiN2Y3MTM1OGU5NmUwMTQ3Yjg3OTNlMDI0NWVhOTE0NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/admin.ts#L438-L446",
+          "version": "repo-lines-v1:sha256:951fa8ca073f7fb88c99daa04a02f75acc190909d97e9fad877e69a16fdaf2be:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNhOTg0YTlkNzM1MWFjYzZiNDBkZDFiNzllNDhhZTNlYjVlZmU4ZjNhYjY1OGMxMmNkODBjOWFiMWYxMWM1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE4MWYzNTJjN2JmYjc5ZTMxOTI0NWRlZTFjYThjYmU2MzQ0M2QzNDM3OGI5OTZhYTY0MjAxMzUwZTdjZWNmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTBiMGMzZDJkYzQ0MTY3NmRkNmRiZWJjNDJlYTg4ZjMzOTdjMzYzZGIxZTAzZTM3Y2Y2ZTA3MDNjMGRhOTczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI3ZDk5N2U2YTBkMDczMzczM2RjMzg5NDViMjc1MTI0MzkwNjRjMjBlOThmM2EzNjA1Y2VlMmNkNjFhNmFkYSJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L401-L443",
+          "version": "repo-lines-v1:sha256:9d26f09a546d073c02b9808feabbeb00fd2ac4626613491aef51b7818f86f820:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjYTk3ZTZmM2QyOTYyNjAyYzQyNmI2OGUzYzkwNzg3YmJjY2VkMjEyNTFjM2QwNmYxNzAxMmU5M2E0ZTZiMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMjMzOWRjYzYxZmFiNWU3MDc0YWVjNzAxZDQ2YTBiNzhmMGYxNDA2Y2I0N2I0Mjk2NmQwMTRhNzA2OGIwMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf799c080f864ef1aacacf0f5f28b5c5",
+      "statement": "No side-door mutation path exists: web and mobile route handlers delegate to capability runtimes that run through the audited engine, REST and MCP reach the same engine through the agent gateway (the MCP client calls the agent REST capability route), and lower-tier invocation of the contracts primitive is restricted to a production allowlist pinned by a test.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/agent-client.ts#L18-L24",
+          "version": "repo-lines-v1:sha256:4c62cf1d128e45171ce12be4b3e87f95a463fff2b54f6948c6ab70163b100aa1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYyZWI2MWFjMWE1ZGQ5NDE5NmUxOTNkZDkyYjFmMDg2MzVhZjA4ZGUwNGEwYjY1Y2U5MTk0ZGZhM2FjMzdhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QzNjlhNjMwMGUzNmMwZmY3YzdkNGE4MzY1Mzg2Nzk5YjcyZTYxODAzNzRhYTFhODE0ZjJjZmE1ZTJhZDQxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE5NzExNDUwNzAwMGI5OWVmYWQyMjVkNDFiMDA3NDVkZGFkMzNhZDY2NzczYmRlYmQwOWQ5MjJjMmUyZjIyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmM4MWY4OWRjNmE0YWVkN2E2YmQ4NWU4N2MxZTFlZTk3YjhjZjBiNjkzMWEzYTE2YTY2NmRmZjRhMmQ3NTY3OCJ9"
+        },
+        {
+          "resource": "repo://packages/server/app/(app)/start/_lib/http.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:d96afc53b574c0c54f0987a4a6d813db9a536f6d90ba5d81ab8cc9e02f668335:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmODdlZGY2ZDkyMzNjODI4YTc5ZGRhZjM5NWY5YWUyMzI3NTIwOWU0YmZkM2M4YWRlZjFkY2UyNGY2NzlkNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZWZmYTMyYTgxNDliNjlkNmQwNjQyOTc5MWIxNDlmMGQxMTdmMmE1YTMxYWEzYjQwNGU0NTYxMTk1NDI5MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmMjEzNjJiOGU4MmZiOWUyODIyNjQ5YmMyZWU4OTg3OGI2NjEzZjkyODUzMTAxODU3NzM5YzgxZDEwNzZhYTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/app/api/agent/v1/capabilities/%5BcapabilityId%5D/route.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:7be81379a3294e9221def6b1137e2955afe8dc743e8a215fd56c695879fbb561:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZTdkMTdjODJlOWJhMzRjMWRmODk3MDQ2ZTdjNWQ1OWQyMDQ3NWM3M2FjYjAxNDcyZTFhMzNlNGIzNjI3ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/execution-boundary.test.ts#L19-L30",
+          "version": "repo-lines-v1:sha256:a0fa164f1b22b57e48e749eab066208327e618a5e1080fbcf5c404e0860b58a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YzVmYjc4ZWNlMWVhZTNiYmU4ZGEzYjZlYzMxYTM2Y2QxZjQ4ZTFhYjhiYzA4YjY0MmQ5MzYxY2ZmOTU5NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMGM5OGYzNDcwNzc1YzU2ZmNjOTQ4MzQyMWJlYmNlYjhhODkwN2I0ZTA5NTdhMGM3ZjcxYTdhMjNlZGU3ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4OGJkNGUxZDhmZjFiYjk5ZDljNDU1NTE2MzgzMTg1ODk3YzIxZDdmNDNiYjRjOGUzMjIyMjYxNzgzZGRlM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZjEzMTcxNTljMmUxYWQyMGY1ZGE3MWVkNDkzNTJjZWJhYjZlNTIxMDkwMzY0MTBkY2IzN2RlMDlmZmJkMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fee39daf73be4d169cce63405607fdd7",
+      "statement": "Read-only queries dispatched through executeAuthorizedCapabilityQuery are not written to the security audit ledger by the engine, because that entry point runs only the query parser and the caller-supplied authorizer; only executions through executeAuditedCapabilityTransaction produce canonical audit facts for queries.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L1074-L1089",
+          "version": "repo-lines-v1:sha256:bab99aeb289a98e7a2fb56f54da0af82b1b4c02a19806ecccfebbbb11f54bf57:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MTE0OGRkZDc1YTJjZTA3OTY3NDIxZTViMWZmODkzN2UzMDc4NWI5YzhmZThlYTY4MGUyODk5YzRjY2Y0N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMzgyZWM3YzhiNjY2MjExZWU0Njk4OTY4M2I0ZjcyNjNkYTU0ZDQyMGE0ZTk3YTdmMDU0MDIzYmVmMjdmY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5NGExYTExMGZjZWQyMmYwOTg4NDc1ZjZiZDUzODEyNTFhNTU0ZDY4ZGJlYjRlMGQzMzM3NTI1NzUyODY5MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlNzc3OTdhNWFmZDJkNzI1ZDMwZWMyZGY5Y2Q2OWNiNjRiYmExYzBlZDUwZTQwZmIyNzM2NjBmZDU3NTgyOTIifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/event-types.ts#L2451-L2462",
+          "version": "repo-lines-v1:sha256:8cdddce1f2aff9378cac13f7ef66f0d1bb80cbd0a226daec67dc80903cd359bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZTc2NDFkNzVlZWRhNWZiMmI2YzUyOGZmZjliZWQzMWUxY2U3MDAxMThkNTMwM2JhY2FlMDVhN2IxMjcwNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NDU0MTZkNzUwYTkzZjQyOGZkMTRmNWI4OTY1MjA2NTc0YTU1MzJiNmNiYzU4ODE0YzFiOGEyMmZlYzQ1OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ZjFiODIzNDFkYWM4N2Q1ODM4MTRjYzdjYzYxMmUyMTU2NzEzZGQ0ZDc0OTQ0YjhlNjg3MDYxZmJkMjZjNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NGIyMzMwYzIwYzA2ZGMwM2I0ZTg2YTMyMzA4NWM1M2M4MDYwYmJjZGI4MGQ0MmVhZTg1NjlhMjAxNzEwZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7d32c6937b2412abc250ab40b6ee9da",
+      "statement": "The catalog allows reduced success auditing only for sync-event-room, the single human-interactive query on the web and mobile surfaces, and rejects any other query or agent-callable capability that omits successful audit entries.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts#L2460-L2523",
+          "version": "repo-lines-v1:sha256:6a1ffa5ad5f7b4c59ec03161fcaee87732ec4208f27f2658f0654b335a89e4d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NTk0ZDQ4YTI0Mzc0YWY2YzZlMzgwMDFiMjY2ZTU2NTgyNjc1ZTA5MzYwNjBjZjY4MGM2MjA0Yjk4ZmJkMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDkzZDk5N2M0NTg3NTg2MmQ0ZTRkZGNhMDMxNWYzMjQ4YmRkMjFhZjlmNmNkM2NhMDAzZGIzN2VjNjI0ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3YTIzNzQ4ZDcwYWQ0NGM2MzMwZjFiNWVkYWMyNjczZTZiMDEzM2JmNmFkMzYwMjBhMDEyODAwMjQ3Y2I4ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8abc69e3901246ad8d7cd42b8a201a7c",
+      "statement": "Inside the audited capability transaction, a success fact is appended in the same transaction as the domain write, while a denial or failure that rolls the transaction back is appended through the store's appendCapabilityAudit after the rollback.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L1187-L1509",
+          "version": "repo-lines-v1:sha256:a4044846921369eb0292071af98907528c7ec905ed7343e33c7af02a8d9ac4fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiYTZjYzE1YmZmZmVkNDFhN2UzOWY4MjkwNTZiZGRiNDUxMDk2ODYyMDY4NjNlZTZmM2VhNjUyMzU1N2FlMDI1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNjliYWI5NWMxYzAwNjczMDUxN2Q5NzhjNzdiYTM5ZmZiMDI4MWYxNjk4YTQwYWQyNzM0ZGU5MDhhODY0OTIzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

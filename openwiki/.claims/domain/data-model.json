@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1bc5fad6093c6ea0bfa6c957360484235fa0438cde8a450e03acfe8ef1f11f1a",
+  "pageVersion": "sha256:98bfcd3fa413914f20c48fd0dd5c560e1e3a84d0a89d485fc59053e157767d2f",
   "claims": [
     {
       "id": "claim_25bc976c020147248c110d1aead9886c",
@@ -56,11 +56,15 @@
     },
     {
       "id": "claim_3664b6eb77f344489a13a3505d1f86fb",
-      "statement": "Drizzle stores a SHA-256 of each applied migration file but never re-checks it, so editing an applied migration silently makes the repository diverge from what ran; the repository therefore forbids editing applied migrations and requires a new migration for any schema change, with no down migrations.",
+      "statement": "Applied migrations are preserved byte-for-byte and down migrations are never run or written. Drizzle stores a SHA-256 of each applied migration file but never re-checks it, so editing an applied migration silently makes the repository diverge from what ran; schema changes therefore go in a new migration, and the repository forbids editing applied migrations and adding down migrations.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L47-L52",
-          "version": "repo-lines-v1:sha256:77026ff5f325026ccc8d35879fcc69daf5f279d51286264fb9bd99c7e9eb433a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTEyZGFiMmU3MDFjZjYzNDlmYjQ0NDFhZDdiMzc1NThjNTY2NDQwZjFmMDQyYmM5ZDJhZDU0MTEyODZhNzQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk2OGViMWI1NjAzMDEzYTIyNDM5Y2M2NDMwY2U2YmI1NjdkNzhlMTEwM2M5ZGQ0NDIwNWM5MGE2Zjg4ODhjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWZhYmYzNDkwZDEyNWRmNzljZTRiOTRiOWEwMTliNzdlY2EwMDVkNGEyOWIyNDdhYjczZjYzZDg1ZTVjZGVhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFiOGViNTdkYzFhMmE1YzY0MzRjNzk4OGNkM2UwMDI3Mzk4ODE1MDA1M2JjNjZjZThhOTQ0YTEyMWZiYjc0YiJ9"
+          "resource": "repo://AGENTS.md#L39-L41",
+          "version": "repo-lines-v1:sha256:72846d0cdede251842ead83cbff28956c71bcb502bb8bf0ba38e318ec92d0133:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJiMjQyYWE3MGJkNTNmMjZlZWI2YjAyYjQyMDIxNDRmODM2MjNkYjVkNDhiNzc2ZjJjOTNlNzc4NWFjMDg5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjMxNmNlYjViNDViMzNmYTFiNjI2NGQyMTdlOTQxYjFkNTI1NTJiYjBmOWI2MGU3MDFiNDQ1OTM2ZjUxNzgzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2IyMjhiMTBlNGQwZjI0NGZmYzk3OWE3Mzg1NDBkYTE0ZDI0OTJmNTI4OWQ2NzFhMzIzMDI4ODVlNWZmZTRiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDYxMDFlN2NjMWZmMTMxZjY3M2ZiNWFjZDc5MjA1Mzk1YzFmNDk0OTA5ZTBhNjlhZjQ5MmQzNGFiMDNiZTBmZCJ9"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md#L71-L72",
+          "version": "repo-lines-v1:sha256:22222ff5564b758ccf880bbc364118198e0c9eb7ffa8154fe4508c3da1629ebb:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA2OGJmZmEzZmU2OTdjMGRkYjQ5Y2ZjYjljMmI4ZDU0OGJiMzFmZDhmMGJlYThjOGJmYjkyOTljNmU3MjA1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk0OTYxNmIyZDIzNmNlMDI0OTY2NWMwOWQwZWMyOTMzYTJiZDJmNWY3MjUzOGNiM2RhYTE4NDQ4MDA1M2NkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjkxYjI1ZmI2OTliNDdiODA2MDQyNWFmN2UzNzI1MDNkZWM1ZDM3M2YxZjU3Yzk2NTRlYzYwOTkwYjFkMTU4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Y4ZDc4OGMwNDAwYjAxY2NhOTEwNDRjMWIwNzlmY2E3YzNlNzNlNjM1NzYzN2JkMzIyNGE1ZDJhNzUxNDE3OSJ9"
         },
         {
           "resource": "repo://scripts/check-applied-migrations.ts#L1-L20",
@@ -167,6 +171,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

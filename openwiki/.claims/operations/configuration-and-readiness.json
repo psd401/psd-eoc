@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fb97911961da2c63c70a63f5ab76226de9f502021306f6c20354b3bd2b4f7dd3",
+  "pageVersion": "sha256:9503c2288974951b847f22043ffa48d07b2978f0d97380b2d65ac5f27e568c11",
   "claims": [
     {
       "id": "claim_dfa300ca3d8c4deda6e8807316ba2892",
@@ -158,8 +158,16 @@
     },
     {
       "id": "claim_fac5ba1637dd4edc86368940f4f37fe4",
-      "statement": "The mobile association documents are built only from configured store identities: the Apple document needs the team identifier, the Android document needs both the application id and at least one signing fingerprint, and an unconfigured or half-configured pair yields no document, leaving native passkeys unavailable while the emailed code still works.",
+      "statement": "The mobile association documents are built only from configured store identities: the Apple document is served whenever the Apple team identifier is set (the bundle identifier is always required alongside it), the Android document needs both the application id and at least one signing fingerprint, and a deployment lacking the required identity serves no such document, leaving native passkeys unavailable while the emailed code still works.",
       "evidence": [
+        {
+          "resource": "repo://infra/src/stack/config.ts#L440-L490",
+          "version": "repo-lines-v1:sha256:239d7ee5489854614f3cdc1bd6710c15d88bc57d3b8a77d47b32f1603cde2930:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MWIyODM0YTI1OTZhYzBkZDFhMWNkZmE4ZjU0NDc2NTE0MGEzNGM0NjY3YzFkMWM4OTAxZjA3NzVhNTBlYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YzIwM2NmZDQzN2M4YmY1YWU1ZTdhYTQ3Njk0YzY1NmVmNGZhZWIwYzU3ZGZkYzA4ZmI0ODcyNTgyNjhhZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YTc0ZTdhYTg2M2I4MmE2ZDc2ZjI2ODEzZGVmZTdkNGY0MjU3MGRjN2NkMjU0MWZmNWQ3N2I2MWE2YjEyOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhZDMzMmExMGUzYjlkOWI0OGJiZmUxMDUyZjI3ZWY2NDgxMDczYmZhMmE4MDI2ZWEyNTAxNDRjMTVlMzZhMjAifQ"
+        },
+        {
+          "resource": "repo://packages/server/app/.well-known/apple-app-site-association/route.ts",
+          "version": "repo-file-v1:sha256:d59117faed8bacc88038b12103d2e7526c016c3783f09c359394f605966f0f5f"
+        },
         {
           "resource": "repo://packages/server/lib/config/app-association.ts",
           "version": "repo-file-v1:sha256:6527866780774f9e34fbad4c123fc3c78d3d369176e2599cb54dbff471f22838"
@@ -182,15 +190,23 @@
     },
     {
       "id": "claim_dd7a589e2e224d1896735a1e1aec2f95",
-      "statement": "The partner passkey relying-party id is derived from the application origin on the server by refusing ports, paths and address literals, and the Cognito pool must be given the same hostname through the Terraform variable passkey_relying_party_id.",
+      "statement": "The partner passkey relying-party id is derived on the server from the application origin's hostname: an origin with a path is refused when read, a hostname that cannot be a relying-party id (such as an address literal) is refused rather than used, and a port is dropped because it is not part of the id. The Cognito pool must be given the same hostname through the Terraform variable passkey_relying_party_id.",
       "evidence": [
         {
           "resource": "repo://infra/terraform/stateful/variables.tf",
           "version": "repo-file-v1:sha256:5e03ff86165aab083bad08bc2c464aef6ffa9626d9316b678c8b04b85b91840d"
         },
         {
-          "resource": "repo://packages/server/lib/auth/partner-passkey.ts",
-          "version": "repo-file-v1:sha256:0ac604502cf7924740d08108c7ca7ee41ed6e44efac0fc88ed94b1ffe95a8839"
+          "resource": "repo://packages/server/lib/auth/partner-passkey.test.ts#L111-L134",
+          "version": "repo-lines-v1:sha256:ea770f992161fa8f2dbae62f12c0fc2cf8c59fef0c26e7663a347e8b6adedb10:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YmE0NGRiMWQ1MzMzMzZhYTU1OWUyOTQ0NmM5YjU2NmRlN2NkMTgwYjkxMDA4MzI3YmRlYjZmYTc0NjBlZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZWY3Mzk2YmQxYTYyMjcyNDQ3N2RkZGI2ZmYyNTVkOTEzOTFhZDUyMGYwMGE3MmZjYTZjZTgyODdhNzdlZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMGZjOWU2N2RiMDdlZDIzOWJiM2FkMjMxMmVhYWI5YTcwZTFmNmZiYTAxMjg4YjBiYTZlNjFkN2Y4ZWU3ODgifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-passkey.ts#L81-L99",
+          "version": "repo-lines-v1:sha256:2b50abca57a2b9cb83e6bc801f1f6d038cab95d9d094abee8046d5ebd496ce21:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkNDJkNDFkYmI2ZmUzMjA5MzIyYjJlYWI4NDVkOTBhOTY3ZjFkYmQ2OTM1ODJhYmZlYjA2ZmE4Y2FhMDFhZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyYWFhYzFmMWIyNTM5MDJjYmZiZGViZGNlNzVkZDU0MDJmZDU3NGU1NDUxN2IwODU0YjJiMDEyMjc5MDNhODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwZGMwMGUxMTJjZTdlN2I4ZDMwNGM3N2RhMGVhZWE1ZmNkMTgxMTQyZDQ1NDJhNjZkOTZhMTgyZjY4ZWYzOGEifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/config/deployment.ts",
+          "version": "repo-file-v1:sha256:de9282ad2a21b6c8cae6a8640dd60a8c24fca357dff42dfafecae7d83dad19d6"
         }
       ]
     },
@@ -217,10 +233,42 @@
           "version": "repo-file-v1:sha256:aab8090af6ab1818c11fe71045ae8432fc16956f26b3659faf2c8df7fc3d5566"
         }
       ]
+    },
+    {
+      "id": "claim_4ba9a033404541208d7176b19f7ff16e",
+      "statement": "The AWS account ID, the SMS support phone and the Google Cloud billing account live only in the git-ignored infra/cdk.local.json; the committed infra/cdk.local.example.json holds reserved synthetic values for them, as the AGENTS.md tenant-configuration rule requires.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://infra/cdk.local.example.json",
+          "version": "repo-file-v1:sha256:86aab62d4812a135133e664323c480bc067e911817dd5f49b9ed1cc185254609"
+        },
+        {
+          "resource": "repo://infra/src/tenant-context.ts",
+          "version": "repo-file-v1:sha256:8a952afc2e084083ae5ff806f4e97d39294638b265d1be7a849be498707010c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4168c741ae449d19e7652ad2c571a8e",
+      "statement": "The CDK app entry refuses to run when cdk.json or a -c context flag overrides a key held in cdk.local.json, so each tenant key has exactly one source.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bin/psd-eoc.ts",
+          "version": "repo-file-v1:sha256:bc841974229e602e39b670358cbef04e4bce07904da8d632300667d0df9928b5"
+        },
+        {
+          "resource": "repo://infra/src/tenant-context.ts",
+          "version": "repo-file-v1:sha256:8a952afc2e084083ae5ff806f4e97d39294638b265d1be7a849be498707010c7"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

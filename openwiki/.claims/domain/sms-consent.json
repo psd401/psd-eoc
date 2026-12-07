@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c9660546282d2299b1df53471e0d426e73ad383c01a12aa9922478c3bcde7658",
+  "claims": [
+    {
+      "id": "claim_e92ed7f5042f487bb5ca89e55be04ce1",
+      "statement": "Staff SMS consent is stored in staff_sms_consents as append-only evidence: at most one live row (withdrawnAt null) per user is enforced by a partial unique index, a new consent points back at the row it supersedes through a unique supersedes_consent_id foreign key, and every row carries its disclosure_version.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/db/schema/identity.ts",
+          "version": "repo-file-v1:sha256:0e7a9048f94a338d466fb7dda133203e55159af3875f4412544a820566277a61"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0048_staff_sms_consent.sql",
+          "version": "repo-file-v1:sha256:ab6eadb9bc2b69f376dfd13a73174e8a440007e8d4dae9461b0f3b6468ea504b"
+        }
+      ]
+    },
+    {
+      "id": "claim_bdd409a39d51499f896e54aed9227141",
+      "statement": "The database itself prevents rewriting or deleting consent: the application role has no DELETE grant, UPDATE is granted only on withdrawn_at, and the staff_sms_consents_append_only trigger rejects any delete and any update that changes another column or sets withdrawn_at more than once, so a withdrawn consent cannot become live again.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0048_staff_sms_consent.sql",
+          "version": "repo-file-v1:sha256:ab6eadb9bc2b69f376dfd13a73174e8a440007e8d4dae9461b0f3b6468ea504b"
+        }
+      ]
+    },
+    {
+      "id": "claim_de1b7ab90e4643d79d40ed6fd8de0762",
+      "statement": "The disclosure version is stored per consent row as a version string only; the server accepts any date-shaped version submitted by the client and does not compare it with SMS_CONSENT_DISCLOSURE_VERSION, so the wording behind an earlier version is recoverable only from source history.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/identity.ts",
+          "version": "repo-file-v1:sha256:93d77b3b8c8115cc6ddbdc8fecd9b9de2a789d8a6d1ad39899e786c3794613dc"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        }
+      ]
+    },
+    {
+      "id": "claim_78a37dcedc884381ba8fb9996192a187",
+      "statement": "Recording consent requires a literal agreement: RecordSmsConsentInputSchema accepts only a + E.164 number, a date-shaped disclosure version, and agreed set to the literal true, and rejects unknown fields.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/identity.ts",
+          "version": "repo-file-v1:sha256:93d77b3b8c8115cc6ddbdc8fecd9b9de2a789d8a6d1ad39899e786c3794613dc"
+        }
+      ]
+    },
+    {
+      "id": "claim_c816f283566e4705844346812b3bae8d",
+      "statement": "Consent receipts and the consent state returned to a user never carry the full phone number: SmsConsentReceiptSchema omits the number, and SmsConsentStateSchema exposes only lastFourDigits along with the version and consent time.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/identity.ts",
+          "version": "repo-file-v1:sha256:93d77b3b8c8115cc6ddbdc8fecd9b9de2a789d8a6d1ad39899e786c3794613dc"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad5e91454783456fa22546980e4eb173",
+      "statement": "normalizeNorthAmericanMobileNumber normalizes typed NANP input to a single E.164 form and accepts already-E.164 input, but refuses a foreign + number and any bare number that is not a valid NANP number rather than assuming a country; web and mobile both use it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/identity.ts",
+          "version": "repo-file-v1:sha256:93d77b3b8c8115cc6ddbdc8fecd9b9de2a789d8a6d1ad39899e786c3794613dc"
+        },
+        {
+          "resource": "repo://packages/contracts/src/sms-consent.test.ts",
+          "version": "repo-file-v1:sha256:9e693110a10cf7d3b7fd43a1c860f84a00992a7b6afc1c9c8ad8d896810c23de"
+        },
+        {
+          "resource": "repo://packages/mobile/src/features/sms-consent/model.ts",
+          "version": "repo-file-v1:sha256:288c77bf58b21c4757e64348a653da369a037cd4b88e765caceca87cd8de2128"
+        }
+      ]
+    },
+    {
+      "id": "claim_2147981f43c8456caf0371ed44ba3a2f",
+      "statement": "The three consent capabilities (read-my-sms-consent, record-sms-consent, withdraw-sms-consent) are registered on the shared engine as human-interactive mutations or queries with no human-confirmation step, and every handler requires a human actor, so an agent invocation is refused with 403.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability-catalog.ts",
+          "version": "repo-file-v1:sha256:5bd7794f43caf1d06cb7cc3a1616a56a571313defa3a0340f9cd0a783ffc091a"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        }
+      ]
+    },
+    {
+      "id": "claim_68a80baa3d74474194bd57f445fb75c6",
+      "statement": "Recording consent is a single transaction that locks the caller's live row if one exists, withdraws it, and inserts the new consent pointing at it, so a new number supersedes the old one; the partial unique index remains the backstop against two live rows.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/db/schema/identity.ts",
+          "version": "repo-file-v1:sha256:0e7a9048f94a338d466fb7dda133203e55159af3875f4412544a820566277a61"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        }
+      ]
+    },
+    {
+      "id": "claim_518754c10dc148c585290219144c8f76",
+      "statement": "Withdrawing consent sets withdrawnAt on the caller's live row and leaves it as evidence; with no live consent the request is refused as not found (404) rather than reported as success.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbe009d96cdd48afa5dc45ede0f67e4f",
+      "statement": "Consent replays are keyed by result references that omit the phone number (sms-consent:<id> and sms-consent-withdrawal:<id>) and are scoped to the caller who gave or withdrew the consent, so a guessed reference cannot read another person's consent.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        }
+      ]
+    },
+    {
+      "id": "claim_b991f49eaf454185860314742af52131",
+      "statement": "The partner allowlist includes the three consent capabilities, so a partner-agency human session can give, read and withdraw its own text-message consent through the same capability engine.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-capabilities.ts",
+          "version": "repo-file-v1:sha256:c37566f47c1af8abd8da967dd3b2cbedb578dd35f4d001744bcbc1524be94771"
+        }
+      ]
+    },
+    {
+      "id": "claim_98899a5fe68b4ff68c7c57487e04a595",
+      "statement": "The web /text-alerts action treats only a submitted agreed=yes as consent, refuses an unticked box or an unusable number before calling the capability, never echoes the submitted number in failure messages, and issues a fresh idempotency key after each attempt.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(app)/text-alerts/action-handlers.ts",
+          "version": "repo-file-v1:sha256:14e5be8d1fe6117dd98d2b2c5997a5e52f609ce980498439c301084a6946329b"
+        },
+        {
+          "resource": "repo://packages/server/app/(app)/text-alerts/actions.ts",
+          "version": "repo-file-v1:sha256:055f3b56cf69b61dec2325d5e778f3e5cbd6d4ee737bd9246b9b64047cbce2be"
+        }
+      ]
+    },
+    {
+      "id": "claim_56cc96057a2041839d7f087b3162d81d",
+      "statement": "The REST consent routes are GET and POST /api/sms-consent and POST /api/sms-consent/withdraw; mutations require a JSON body under 2 KiB and an Idempotency-Key header, the withdraw body must be a JSON object so a bare navigation cannot withdraw, and the read refuses query parameters.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/sms-consent/_lib/http.ts",
+          "version": "repo-file-v1:sha256:737cfcf760acb7c142ff69f145b8085c005db2ef5cc0c564cc90c67afa1da29e"
+        },
+        {
+          "resource": "repo://packages/server/app/api/sms-consent/route.ts",
+          "version": "repo-file-v1:sha256:99732cca60a274e8de23db4354a444e14c811aedcabdc17865702228255ef605"
+        },
+        {
+          "resource": "repo://packages/server/app/api/sms-consent/withdraw/route.ts",
+          "version": "repo-file-v1:sha256:ce1a8a81f380df8f2808ad0d25a5dc6ec0a1455c8b1bcb888e4ef08802b624cc"
+        },
+        {
+          "resource": "repo://packages/server/lib/http/human-route.ts",
+          "version": "repo-file-v1:sha256:6588f0466a63ad296cbf385359a01fe0deef7eb9e7802742e4c7bf0acc1c876b"
+        }
+      ]
+    },
+    {
+      "id": "claim_eaad33facca24547a5af43a0145c776d",
+      "statement": "The mobile consent client calls the same consent routes and sends the disclosure version the screen actually rendered with agreed set to true, while the pure model blocks an unticked box or an unusable number before any request and summarizes consent only by its last four digits.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/src/features/sms-consent/api.ts",
+          "version": "repo-file-v1:sha256:978d207d5b06b82b245bcce5eeafbb3ca0092e96d6958ed7030cd62e21165ebc"
+        },
+        {
+          "resource": "repo://packages/mobile/src/features/sms-consent/model.ts",
+          "version": "repo-file-v1:sha256:288c77bf58b21c4757e64348a653da369a037cd4b88e765caceca87cd8de2128"
+        },
+        {
+          "resource": "repo://packages/mobile/src/features/sms-consent/sms-consent-screen.tsx",
+          "version": "repo-file-v1:sha256:d1b0203a9a74cb6b2fcfe21d175a601e2fb79652baad85fcb36e328a7cd6211b"
+        }
+      ]
+    },
+    {
+      "id": "claim_620987090d0949d999964e4c6ea8dd5f",
+      "statement": "The consent disclosure is built by one function, smsConsentDisclosure, from tenant organization name, privacy URL, support email and support phone; the read-my-sms-consent handler reads those facts from deployment configuration and returns the disclosure with the consent state so web and mobile render the same text.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/identity.ts",
+          "version": "repo-file-v1:sha256:93d77b3b8c8115cc6ddbdc8fecd9b9de2a789d8a6d1ad39899e786c3794613dc"
+        },
+        {
+          "resource": "repo://packages/server/app/(app)/text-alerts/page.tsx",
+          "version": "repo-file-v1:sha256:7f462c188d56245f01c8ed9c465338e23a9edcb54d48d7cfdf46a834be32a1bf"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        }
+      ]
+    },
+    {
+      "id": "claim_69f4e1bffb6b4b2a9ef024170fccb241",
+      "statement": "The disclosure text names the sender, limits purpose to emergency activations, drills and delivery tests with no marketing, states frequency and that rates may apply, explains STOP and START or UNSTOP, gives help contacts, and states the number is not sold or shared for marketing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/identity.ts",
+          "version": "repo-file-v1:sha256:93d77b3b8c8115cc6ddbdc8fecd9b9de2a789d8a6d1ad39899e786c3794613dc"
+        },
+        {
+          "resource": "repo://packages/contracts/src/sms-consent.test.ts",
+          "version": "repo-file-v1:sha256:9e693110a10cf7d3b7fd43a1c860f84a00992a7b6afc1c9c8ad8d896810c23de"
+        }
+      ]
+    },
+    {
+      "id": "claim_38be18fe24104ae9bf8846c752699971",
+      "statement": "After a successful record-sms-consent or withdraw-sms-consent, the runtime publishes a roster snapshot after the consent transaction commits, using a key derived from the change status and consent id; reads and failed consent writes publish nothing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.test.ts",
+          "version": "repo-file-v1:sha256:a85daa2c722c13085817e800609a167ea3695c426a226e74975e7f9d37ac1b5f"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/scheduled-publish.ts",
+          "version": "repo-file-v1:sha256:946129b397a2324d84b3f43760ef564950011ba4e428a38d9a04fe902fec7b1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1df445027e64d3d8110024e51a43f34",
+      "statement": "A failed or refused roster publication after a consent change never fails the consent request; the outcome is logged as sms-consent-roster-publish-failed or sms-consent-roster-publish-not-published and the recorded consent stands.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.test.ts",
+          "version": "repo-file-v1:sha256:a85daa2c722c13085817e800609a167ea3695c426a226e74975e7f9d37ac1b5f"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f2feab688a24b20922fea0170583a3d",
+      "statement": "Roster snapshots copy only live consents: the groups-sync build selects staff_sms_consents rows with withdrawnAt null for non-disabled users with a Google subject, and fails the build with LOCAL_CONTACT_CAPTURE_INVALID if one staff member has more than one live consent.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_b847b2d2484c4827b0942ee4cec065bf",
+      "statement": "Partner SMS endpoints link to the staff consent that was live at the batch creation instant through smsConsentId, using at most one number per partner admission; sms-policy resolves partner endpoints against the same consent row.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/notify/sms-policy.ts",
+          "version": "repo-file-v1:sha256:a19685d416530f91fcd8cbcb7f6ceb6e79bfcc836b9c024189a50f57c7d159f1"
+        },
+        {
+          "resource": "repo://packages/server/lib/partners/delivery.ts",
+          "version": "repo-file-v1:sha256:35bc853aa6f7393b6769ceb692b3f0943941513b613ebcaa9bf0570d2f3c6bc2"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d00a2317dd64cc9ac95f330dc045a65",
+      "statement": "Ending a partner's app access (endPartnerAppAccess) withdraws that partner user's live SMS consents through a direct database update outside the consent capability engine, so the publish-after-consent wrapper does not run for that path.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/partners/access.ts",
+          "version": "repo-file-v1:sha256:c7f7ffe89a821857598994a881657f28ad826dc9fd8b66ce3d0b8bf6c604dc2b"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdf0fa5465d245738ecbdfa27b00cb7d",
+      "statement": "Carrier opt-outs are recorded separately by record-sms-opt-out against a roster snapshot, recipient, endpoint and provider reference; the consent capabilities do not read or write opt-out records, so a STOP does not withdraw the staff consent row.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/sms-consent.ts",
+          "version": "repo-file-v1:sha256:cae94d7509cc2e5ac961cc7550b35e45d524eec62102e2d776621c6d05c6db90"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/sms-policy.ts",
+          "version": "repo-file-v1:sha256:a19685d416530f91fcd8cbcb7f6ceb6e79bfcc836b9c024189a50f57c7d159f1"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:07:26.159Z"
+  }
+}

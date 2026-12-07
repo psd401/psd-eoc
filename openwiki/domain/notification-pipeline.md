@@ -68,7 +68,7 @@ sources:
     resource: repo://packages/server/lib/notify/sms-runtime-store.ts
   - id: openwiki-source-9a1c6c9be23845b9efe74c23
     resource: repo://workers/shared/processor.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Notification pipeline: intent, outbox, dispatch, delivery truth
@@ -156,6 +156,7 @@ Caption: the email horizon check (`EMAIL_SEND_HORIZON_MILLISECONDS`, 15 minutes 
 - **SMS activation** keeps the active-only rule: the event must be `active` with no `allClearAt` or `reactivatedAt` and the same authorization.
 - **All-clear and reactivation batches** stay current while their referenced transition is the event's latest of that kind, under the same request and authorization. An all-clear stays current after the event is closed, because the close carries no message of its own.
 
+<!-- openwiki: broken internal link [../integrations/channel-workers.md#channels] heading anchor "channels" does not exist in "../integrations/channel-workers.md". Fix the href or restore the target, then delete this comment. -->
 Why the email rule is relaxed: during the 2026-10-15 ShakeOut drill the email worker ran up to seven minutes behind, and nine of fourteen drills ended before it reached their activation batch. The previous active-only rule suppressed those begin emails, while the begin text, begin push and all-clear email still arrived. The rule is documented in the source comment on `batchHasCurrentLifecycle`. Lifecycle changes that affect queued work are owned by [event lifecycle](event-lifecycle-and-activation.md); the email worker that drains the queue is described in [channel workers](../integrations/channel-workers.md#channels).
 
 Focused checks: `batch-lifecycle.integration.test.ts` (test "an email activation stays current after the event is cleared, closed or reactivated; SMS does not") and `email-runtime-store.integration.test.ts` (test "still sends an activation the worker reaches after the event was ended"). Both need the synthetic database.

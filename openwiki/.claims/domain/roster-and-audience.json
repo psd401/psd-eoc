@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:238fb026b0c2b9e1a511ef6eb606ad3038f9b437d25ab2782862a74f4727bcde",
+  "claims": [
+    {
+      "id": "claim_c3e3244496a14b069f05a800c1322dfd",
+      "statement": "The repository holds no student data; roster membership is staff only, and synthetic roster members must be provably unroutable `.invalid` addresses with no Google subject.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_e546152d5ebe4f2490c019fca7f387c8",
+      "statement": "Google Groups membership is not read by syncRoster: the roster sync reads only the curated group_members rows for each configured source, while the Google Cloud Identity read happens in the access-membership run (roster scope) that writes group_members.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/access-membership-sync.ts",
+          "version": "repo-file-v1:sha256:f8d48731640e9dd726fec79bdbfff6cd0b3715fac778ca02a889f25c69ea8738"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        },
+        {
+          "resource": "repo://packages/server/scripts/operations/sync-access-membership.ts",
+          "version": "repo-file-v1:sha256:ef469fcb9603113f9672d3d84efe42500af934e9f174d0658bca519fee269783"
+        }
+      ]
+    },
+    {
+      "id": "claim_71a59fe73b7746c1b86838381a727385",
+      "statement": "Google membership payloads are validated by content: direct edges must be USER memberships without a namespace, members must be in the staff domain, duplicate memberships or emails, repeated page tokens, more than 1,200 members, and more than 100 pages are refused with closed error codes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/google-access-membership.ts",
+          "version": "repo-file-v1:sha256:899e14365de4ccfcef36aff8cc6ae515d6bfd4078360f82844c9def8f217e52b"
+        }
+      ]
+    },
+    {
+      "id": "claim_7778e3a44d8b411daead8c9e47415a31",
+      "statement": "The Groups reader credential is a read-only Cloud Identity groups scope, and its certificate URL is validated against the service account before use.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/google-roster-config.ts",
+          "version": "repo-file-v1:sha256:bb6a06ca5df70b403ab6157d7d3a224bd42b65ef91d39db235c94d96c5185844"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5989220f16f45198cf8bbd73f1f464f",
+      "statement": "The roster-scope membership run covers only the building and others purposes, while access groups authorize sign-in and can never enter a roster snapshot (sourceRef refuses purpose access).",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/access-membership-sync.ts",
+          "version": "repo-file-v1:sha256:f8d48731640e9dd726fec79bdbfff6cd0b3715fac778ca02a889f25c69ea8738"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_009761489a344672b7d05875fa4ad6b5",
+      "statement": "After the roster-scope membership run the scheduled script always calls publishScheduledRosterSnapshot, and a publication refusal or failure is never fatal; the previous complete snapshot remains authoritative.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/scheduled-publish.ts",
+          "version": "repo-file-v1:sha256:946129b397a2324d84b3f43760ef564950011ba4e428a38d9a04fe902fec7b1d"
+        },
+        {
+          "resource": "repo://packages/server/scripts/operations/sync-access-membership.ts",
+          "version": "repo-file-v1:sha256:ef469fcb9603113f9672d3d84efe42500af934e9f174d0658bca519fee269783"
+        }
+      ]
+    },
+    {
+      "id": "claim_b64dfd0732b84c259e32cb87ae0dc5ab",
+      "statement": "The EventBridge roster-sync route accepts only POST, compares the bearer token in constant time before reading the body, requires JSON with a 16 KiB cap and strict UTF-8 decoding, parses a strict envelope, and returns 503 with the last complete snapshot still active on execution failure.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/jobs/roster-sync/runtime.ts",
+          "version": "repo-file-v1:sha256:00a08d8e17485a20557711f30debc912cdd5c70ed73bcb722ff88149d5f64648"
+        }
+      ]
+    },
+    {
+      "id": "claim_10c286769b1f43cead6f131402ad12c0",
+      "statement": "Scheduled publication keys are bucketed to a 2-hour interval so a redelivered occurrence collapses into one publication, while consecutive intervals publish again; SMS consent changes use their own publication key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/scheduled-publish.test.ts",
+          "version": "repo-file-v1:sha256:2e4b6adc95f64d22694e689015ce257b16fe9f178ff9e07e63168bf501d542e0"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/scheduled-publish.ts",
+          "version": "repo-file-v1:sha256:946129b397a2324d84b3f43760ef564950011ba4e428a38d9a04fe902fec7b1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b9fab527edf413ba328e10f7ad87e32",
+      "statement": "An administrator's roster publication calls syncRoster directly with an administrator context bound to the human session actor, and saving manual source members publishes through the same path, reporting a refused publication to the administrator.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(admin)/facilities/roster-publish.ts",
+          "version": "repo-file-v1:sha256:fb2e3fb2c43b24c919a8e8a13287b60e40c909822ab5382993f5488b5b9e9ae6"
+        }
+      ]
+    },
+    {
+      "id": "claim_7068f3bcb1c74339be2e4dcd7d802853",
+      "statement": "syncRoster reserves an idempotency record per principal and key; reuse with a different request digest is a conflict, an in-progress reservation older than 15 minutes is marked abandoned, a completed key replays the stored result without fetching or publishing, and a failed key is terminal.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.test.ts",
+          "version": "repo-file-v1:sha256:ad78b5ffced0b256a077812c94062fcb215004d87e7e4bc22e3af18e2ef9c075"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6d13fdcb2914460afc5bddfde5d7b26",
+      "statement": "A roster sync pins the exact source configuration version and digest it reads; it refuses a configuration whose sources differ from the expected set, whose facilities lack a building source, whose version rolls back, or whose lineage is ambiguous.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.test.ts",
+          "version": "repo-file-v1:sha256:ad78b5ffced0b256a077812c94062fcb215004d87e7e4bc22e3af18e2ef9c075"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d4e04c226c64e55a4cbe4dbf1d1474d",
+      "statement": "A roster sync records a failed or partial-rejected result and publishes no snapshot when any configured source is inactive, over the member limit, invalid, an empty building group (unless it is a waiting Google building group), or a suspicious building drop of at least 5 members that keeps less than 80% of its previous count.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.test.ts",
+          "version": "repo-file-v1:sha256:ad78b5ffced0b256a077812c94062fcb215004d87e7e4bc22e3af18e2ef9c075"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c749f6d476c4d16b58d691f14b6f79d",
+      "statement": "A build error that is not a named RosterSyncError is logged only as value-free detail (Zod issue codes, field paths, and schema limits), and every configured source records that build failure code.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.test.ts",
+          "version": "repo-file-v1:sha256:ad78b5ffced0b256a077812c94062fcb215004d87e7e4bc22e3af18e2ef9c075"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f0c075b93a74790b161f8046180b4a3",
+      "statement": "Recipients are built by merging members on canonical staff email; a live SMS consent is required before an SMS endpoint is copied, withdrawn consents are excluded, push registrations are limited to the selected provider per device and platform, and each recipient holds at most 10 endpoints with email and SMS first.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/roster.ts",
+          "version": "repo-file-v1:sha256:476e149e3f59288b4abdf4635dab4d7820b61939e94cf10c31b659e70359e3ee"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_40cbb30197cf4e339b2e845453699ad1",
+      "statement": "publishComplete publishes atomically in one transaction under a per-population advisory lock: it refuses if the configuration digest, the observed baseline snapshot, or a captured push registration changed, and otherwise inserts the next snapshot version with its facilities, sources, recipients, provenance, endpoints, and complete result.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d0de24e655e43a3b38ac88131618315",
+      "statement": "Roster snapshots and their child rows are immutable at the database layer: triggers reject updates to snapshot, configuration, provenance, and result rows, guard monotonic snapshot inserts, and revoke UPDATE and DELETE on roster tables.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/drizzle/migrations/0002_roster_graph_immutability.sql",
+          "version": "repo-file-v1:sha256:2e62bb22a92affce3d831d53dfa12f70b1c9b334c1a09cedd452fafbf9273b4e"
+        },
+        {
+          "resource": "repo://packages/server/drizzle/roster-immutability.integration.test.ts",
+          "version": "repo-file-v1:sha256:bd07bb97c1f71a25894bbd9de93bc064c2e7d0a1300684806d30d91966c4e50b"
+        }
+      ]
+    },
+    {
+      "id": "claim_687a4aac43ce4ddc96a1ee3bfeae34f1",
+      "statement": "Non-complete sync outcomes (failed, partial-rejected, execution-failed) emit a structured roster-sync-alert log line carrying only codes and identifiers, and CloudWatch alarms fire when a staff roster result stays failed or partial-rejected for 15 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://infra/src/monitoring.ts",
+          "version": "repo-file-v1:sha256:bee1fd0b7c70fcf8a51c8f89b4c3caf66ad8a6372f9bfab2172a9a285a923f99"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/groups-sync.ts",
+          "version": "repo-file-v1:sha256:c9a0da5122bb33782403d2cb4182826fd9a84ef164a00eade3f3efcce5d2728f"
+        }
+      ]
+    },
+    {
+      "id": "claim_817f60a4f3cb4fd2a09fd856b5f10a78",
+      "statement": "resolveAudience is a pure function over a pinned RosterSnapshot: it fails closed when the facility or a targeted building source is missing, selects the school's building sources plus campus-mates' building sources and every others source unless the school is isolated, and keeps only active endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/resolve.test.ts",
+          "version": "repo-file-v1:sha256:35851a996b2a7d49f392253d8a3d13246746c3f296371fc3c78ab111522cd66b"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/resolve.ts",
+          "version": "repo-file-v1:sha256:5374b8c46577a095299c775abefffe325a6f5b7681b331ed89baab373ae11630"
+        }
+      ]
+    },
+    {
+      "id": "claim_2974131171ad463da707a3b4d8a8e26a",
+      "statement": "resolveAudience fails closed with closed non-PII codes on provenance conflicts (GROUP_SOURCE_PROVENANCE_CONFLICT, ENDPOINT_PROVENANCE_CONFLICT), and its returned plan repeats the snapshot id, version, population, and source configuration so later syncs cannot change a planned delivery.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/resolve.test.ts",
+          "version": "repo-file-v1:sha256:35851a996b2a7d49f392253d8a3d13246746c3f296371fc3c78ab111522cd66b"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/resolve.ts",
+          "version": "repo-file-v1:sha256:5374b8c46577a095299c775abefffe325a6f5b7681b331ed89baab373ae11630"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdc3a701e1c94102b2a9bacb3d882413",
+      "statement": "Partner recipients never pass through roster snapshots or resolveAudience: RosteredPopulationSchema excludes partner, while RosterPopulationSchema includes it for notification.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/roster.ts",
+          "version": "repo-file-v1:sha256:476e149e3f59288b4abdf4635dab4d7820b61939e94cf10c31b659e70359e3ee"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ba8d47c7295432eacc2e6f511f0e133",
+      "statement": "The stale roster report derives status with precedence failed, unknown, stale, current; a failed sync counts only when no complete snapshot exists or the failure completed at or after the latest snapshot capture, so a newer complete snapshot clears older failures.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/stale-report.test.ts",
+          "version": "repo-file-v1:sha256:6b15dff7c9a7f15b46c3c0ac627793ccafc25d1f57029df29987c83b71459b37"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/stale-report.ts",
+          "version": "repo-file-v1:sha256:bca72625829d34606f7b638584cf20cbd06a0d590d84807328e1f765f428829f"
+        }
+      ]
+    },
+    {
+      "id": "claim_87902bcfeafb4c2283adba09b3bacbf9",
+      "statement": "The stale roster report projects per-recipient and per-endpoint stale reasons (no-endpoint, no-active-endpoint, no-active-push-endpoint, sms-opted-out) from append-only unregistration and SMS lifecycle facts over the immutable snapshot, and returns no contact destinations or display names.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/stale-report.test.ts",
+          "version": "repo-file-v1:sha256:6b15dff7c9a7f15b46c3c0ac627793ccafc25d1f57029df29987c83b71459b37"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/stale-report.ts",
+          "version": "repo-file-v1:sha256:bca72625829d34606f7b638584cf20cbd06a0d590d84807328e1f765f428829f"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc1553e35c9043a490e79560bbc52a89",
+      "statement": "The stale roster report is facility-scoped: the store checks the caller's facility scope before reading, facility-bound recipients are selected through building provenance, facility-unbound others failures stay visible to every facility, and results are bounded and paged by an opaque cursor.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/roster/stale-report.integration.test.ts",
+          "version": "repo-file-v1:sha256:720f6a8d1d5283559e4e1961443104af70fcc7c8dbfc2e05814c092eeccd3e05"
+        },
+        {
+          "resource": "repo://packages/server/lib/roster/stale-report.ts",
+          "version": "repo-file-v1:sha256:bca72625829d34606f7b638584cf20cbd06a0d590d84807328e1f765f428829f"
+        }
+      ]
+    },
+    {
+      "id": "claim_f18aa16b99264c2c87dfbd3652e8e522",
+      "statement": "Staff roster addresses are validated against the deployment's configured hosted domain, read lazily from configuration rather than a literal, so addresses outside the district domain are refused.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/roster.ts",
+          "version": "repo-file-v1:sha256:476e149e3f59288b4abdf4635dab4d7820b61939e94cf10c31b659e70359e3ee"
+        },
+        {
+          "resource": "repo://packages/server/lib/config/staff-email.ts",
+          "version": "repo-file-v1:sha256:1fb05d55abe4250986608e11a8a680da7ee4d4c1d8b7b92d4027e0c1946f3bd4"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:07:26.159Z"
+  }
+}

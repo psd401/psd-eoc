@@ -55,7 +55,7 @@ openwiki:
     - bun run verify:terraform
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
   - id: openwiki-source-48b66d532319d4a443905cb3
     resource: repo://.github/workflows/terraform.yml
@@ -83,7 +83,9 @@ sources:
     resource: repo://infra/terraform/stateful/main.tf
   - id: openwiki-source-5937598608eec8f87237df37
     resource: repo://infra/terraform/stateful/tests/partner_user_pool.tftest.hcl
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+  - id: openwiki-source-a6b57bc1d3c382e6d2ab0c7b
+    resource: repo://scripts/verify-documentation.test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # AWS CDK infrastructure, deployment, and monitoring
@@ -122,9 +124,9 @@ sequenceDiagram
 Caption: promotion is gated on bootstrap success (`bootstrap-deployment` Lambda + `scripts/operations/bootstrap.ts`).
 
 - **Two deployment paths, one per tool** (psd-dev-standards 08, recorded in the "Production" section of [AGENTS.md](../../AGENTS.md) and [docs/CONFIGURATION.md](../../docs/CONFIGURATION.md) "Direct CDK deployment boundary"):
-  - **CDK** deploys only when a human runs `infra/package.json` `deploy` from a locally authenticated, short-lived AWS session. No workflow deploys the stack. Agents prepare the pinned worktree and `cdk diff`, then hand the command to a human.
+  - **CDK** deploys only when a human runs a direct `cdk deploy` from a locally authenticated, short-lived AWS session; the `infra/package.json` `deploy` script is that command with `PSD_EOC_ENFORCE_DEPLOYMENT_TARGET=true`. No workflow deploys CDK, CloudFormation, App Runner, or a container image. Agents never run `apply`, `deploy`, or `import` against a real account. An agent prepares a pinned clean worktree, a `cdk diff` or Terraform plan, and the exact command, and a human runs it; the agent verifies the result afterwards.
   - **Terraform** applies only from CI: the plan job runs on `main` (push or manual dispatch from `main` only), and a reviewer approves the apply in the GitHub `production` environment, which is the only job the apply OIDC role trusts. Pull requests receive no AWS credentials and run only the credential-free `verify:terraform` check, because the stateful state holds the partner client secret. Nobody applies Terraform from a laptop, except the one-time `state-bootstrap` apply. The code is phase 1 of the [migration plan](../../docs/terraform-migration-plan.md) and is built; the `stateful/` root has been applied to production, and the readiness register records the runs. The pipeline and its roles are documented in [Terraform state bootstrap and CI](terraform-ci-pipeline.md).
-- The repository hosts no failure-drill stack, deployment workflow, or fault-injection runtime, and no part of this infrastructure is owned by a failure drill (AGENTS.md, "Production"). A drill in these pages means a synthetic or TEST drill-template event, never a failure exercise.
+- Failure-drill stacks, deployment workflows and fault-injection runtimes are never added to the repository, and no part of this infrastructure is owned by a failure drill (AGENTS.md, "Production"). A drill in these pages means a synthetic or TEST drill-template event, never a failure exercise.
 - `infra/package.json` `deploy` sets `PSD_EOC_ENFORCE_DEPLOYMENT_TARGET=true`; `readDeploymentTarget` (`infra/src/stack/config.ts`) verifies account, region and origin; `source-revision.ts` embeds the exact commit and refuses dirty trees. There is **no** build/push/migrate/promote command. `.github/workflows` only verifies and synthesizes, and it does not deploy the stack.
 - Rollback and bootstrap images are deliberately separate (`docs/learnings/workflow/2026-08-22-separate-rollback-and-bootstrap-images.md`); rollback procedure: `docs/runbooks/rollback.md`, release: `docs/runbooks/release.md`.
 - Tenant context: committed `infra/cdk.json` (feature flags, threats, synthetic groups) plus git-ignored `infra/cdk.local.json` (shape `cdk.local.example.json`); `tenant-context.ts` `readTenantContext` merges them. `bin/synthesize-example.ts` builds a second reserved district to prove portability without credentials.

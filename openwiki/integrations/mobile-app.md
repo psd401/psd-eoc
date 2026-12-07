@@ -34,7 +34,8 @@ openwiki:
     - packages/mobile/src/lib/push/registration-controller.test.ts
     - packages/mobile/e2e/harness.test.ts
   invariants:
-    - iOS and Android ship the same version; behavior changes land and are verified on both.
+    - iOS and Android ship the same version; behavior, copy and flow changes land and are verified on both with bun packages/mobile/e2e/run.ts ios and android.
+    - The bundle identifier, the Android package and the keychain service names are deliberate store-identity literals; the set must not grow.
     - Push registration is off unless EXPO_PUBLIC_PSD_EOC_PUSH_REGISTRATION_ENABLED is exactly "true"; there is deliberately no server-side per-build allowlist.
     - Mobile never forks business rules or performs real actions offline.
     - Sign-out requires successful server revocation and push cleanup before local SecureStore state is cleared.
@@ -45,7 +46,7 @@ openwiki:
     - bun test packages/mobile/src
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
   - id: openwiki-source-312c98635de59af0c05a08b2
     resource: repo://.claude/rules/mobile.md
@@ -95,6 +96,8 @@ sources:
     resource: repo://packages/mobile/src/lib/auth/partner-passkey-client.ts
   - id: openwiki-source-96821f17014310cd12ed86f3
     resource: repo://packages/mobile/src/lib/auth/partner-session.ts
+  - id: openwiki-source-31adcaa7f80e60a826a4d0d5
+    resource: repo://packages/mobile/src/lib/auth/secure-pending-oidc-flow.ts
   - id: openwiki-source-68da8bc79131b30e29c55a73
     resource: repo://packages/mobile/src/lib/auth/secure-session-store.ts
   - id: openwiki-source-11ab0395ef62a72694d175c7
@@ -113,9 +116,11 @@ sources:
     resource: repo://packages/mobile/src/lib/push/registration-controller.ts
   - id: openwiki-source-9dbf4e280d984dfbf470a26f
     resource: repo://packages/mobile/src/lib/push/response-controller.ts
+  - id: openwiki-source-693c07c5fa739801f1277ae1
+    resource: repo://packages/mobile/src/lib/start/start-mutation-store.ts
   - id: openwiki-source-d8420719e1bb97bcf4e4d9e7
     resource: repo://packages/server/lib/auth/sessions.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Mobile app (`packages/mobile`)
@@ -213,12 +218,18 @@ Change navigation: the clamp is a presentation concern only. Server data, the jo
 - **Announcements.** Timeline updates are coalesced into one concise screen-reader announcement per burst, and a poll never moves the reader away from the live edge.
 - **Accessibility expectation.** The activation flow, the event timeline and the all-clear are required to be keyboard- and screen-reader-operable in the same change that builds or alters them. The current tests exercise this through `src/components/start/screen-reader-flow.test.tsx`, the event-room native test and the Maestro lifecycle flow.
 
+## Platform parity
+
+iOS and Android are one release. The same version ships to both stores, and any behavior, copy or flow change lands for both platforms and is verified on both (`.claude/rules/mobile.md` and `AGENTS.md`). Running one platform's e2e and calling the change done is the drift this rule exists to stop. Platform-conditional code needs a stated reason in the PR body; keyboard insets and system fonts qualify, product behavior does not.
+
+The verification for any behavior, copy or flow change is `bun packages/mobile/e2e/run.ts ios` and `bun packages/mobile/e2e/run.ts android`, both run by the [Verification](#verification) section's dual-platform e2e and by CI.
+
 ## Store identity literals
 
-The mobile bundle identifier, the Android package and the keychain service names are deliberate literals, not configuration to copy into another deployment:
+The mobile bundle identifier, the Android package and the keychain service names are deliberate literals, not configuration to copy into another deployment. They are the only exception to the tenant-configuration rule in `AGENTS.md`, and that exception must not grow: no new bundle identifier, package or keychain service literal may be added.
 
 - The iOS bundle identifier and the Android package are both `net.psd401.eoc` in `packages/mobile/app.json`. The App Store Connect app ID and the EAS project ID are also literal in `eas.json` and `app.json`.
-- The SecureStore keychain services are `net.psd401.eoc.auth-marker`, `net.psd401.eoc.auth-vault` and `net.psd401.eoc.installation` (`src/lib/auth/secure-session-store.ts`). Renaming any of them signs out every installed device, because the stored session cannot be found under the new name.
+- The SecureStore keychain services in source are `net.psd401.eoc.auth-marker`, `net.psd401.eoc.auth-vault` and `net.psd401.eoc.installation` (`src/lib/auth/secure-session-store.ts`), `net.psd401.eoc.pending-oidc` (`src/lib/auth/secure-pending-oidc-flow.ts`) and `net.psd401.eoc.start-mutation` (`src/lib/start/start-mutation-store.ts`). Renaming the two session services (`auth-marker`, `auth-vault`) signs out every installed device, because the stored session cannot be found under the new name. The other services hold transient flow or recovery state and are equally fixed; a rename orphans whatever they hold.
 - `AGENTS.md` lists these as the deliberate exceptions to its tenant-configuration rule and says not to add to that set. They are not a pattern to copy: a new deployment or fork that needs its own store identity should treat that as a separate, deliberate decision, never as a template from this app.
 
 ## Verification

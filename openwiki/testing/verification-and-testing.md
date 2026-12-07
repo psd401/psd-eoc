@@ -43,7 +43,7 @@ openwiki:
     - bun run test:unit
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -83,7 +83,7 @@ sources:
     resource: repo://scripts/test.ts
   - id: openwiki-source-d2f770de8297f36f9e24ac19
     resource: repo://scripts/verify-terraform.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Verification and testing
@@ -244,7 +244,7 @@ CI runs on pull requests to `main` (types `labeled`, `opened`, `reopened`, `sync
 - **`workflows`** runs actionlint (in Docker) only when a workflow file changes.
 - **`browser`** installs Chromium, builds the production server, runs `test:e2e:issue-340` with `PSD_EOC_E2E_SERVER_MODE=production` against a Postgres service container, and uploads the Playwright artifacts on failure. It runs when `code` is true.
 - **`mobile`** runs when `mobile` is true: Expo dependency compatibility (`expo:check`), the shared React runtime check (`react:check`), native project generation without installing dependencies (`prebuild:check`), and greps of the generated native safety configuration (bundle identifier, Android notification channel, removed storage and overlay permissions, light interface style, and the iOS push entitlement).
-- **`native-e2e`** calls the reusable `mobile-e2e.yml` only for pull requests that carry the `mobile-e2e` or `direct-push-cutover` label, when `code` or `workflows` is true, or on manual dispatch of that workflow. macOS runners are expensive, so this suite is label-gated.
+- **`native-e2e`** calls the reusable `mobile-e2e.yml` only for pull requests that carry the `mobile-e2e` or `direct-push-cutover` label and where `code` or `workflows` is true. `mobile-e2e.yml` can also be started directly with its own `workflow_dispatch` trigger, which bypasses this label gate. macOS runners are expensive, so this suite is label-gated on pull requests.
 
 `psd-ci.yml` is the organization-standard PSD CI workflow. It runs the static half of the gate (`format:check`, `lint`, `verify:config`, `verify:docs`) and then `bun run test:unit`. It does not run `bun run check`; the `gate` job in `ci.yml` is the pull request check that covers the full gate.
 

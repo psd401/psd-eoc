@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:be8c9430ba70c96a8dd864b80335e7b92b0becc4b6fabe581308f66937f7d986",
+  "claims": [
+    {
+      "id": "claim_3c5be8f818cb471f8f79aeb53af9a5cf",
+      "statement": "Partner web sign-in is two plain form posts to POST /auth/partner: send-code (email) and verify-code (6 to 8 digit code). The first step checks the address shape, charges the send budgets and starts the pool challenge; it never consults the partner admission, which is decided only at the second step after the pool has proven the code.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(auth)/auth/partner/route.ts",
+          "version": "repo-file-v1:sha256:25b1359e1f843c234adb4083f57508088e508d769d71c350c128462b01d0a455"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-otp.ts",
+          "version": "repo-file-v1:sha256:1fe0f3d2b44dfb16493ae319246182bd1b4ab75f4c178561254963eaf466700a"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb0298dd9a4946c88998626f41f433ed",
+      "statement": "The transient state between the two code steps is a sealed AES-256-GCM cookie, __Host-psd-eoc-partner-flow, keyed by HKDF from the transient-cookie secret with its own label and bound to the surface through associated data, with a five-minute lifetime; a tampered, expired, foreign-surface or unknown-factor value does not open and the route answers expired.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-flow-cookie.ts",
+          "version": "repo-file-v1:sha256:7780715fb253925f05d4f8b42636997919bba6a7998dce3cea377207c9b5f8a7"
+        }
+      ]
+    },
+    {
+      "id": "claim_845be9b9177d4228b00bfff07a660e75",
+      "statement": "The Cognito partner code provider calls AdminInitiateAuth with USER_AUTH and PREFERRED_CHALLENGE EMAIL_OTP, then AdminRespondToAuthChallenge with the code; SDK retries are off and the app-client secret is read once per process from Secrets Manager, with failed reads not cached. An UserNotFoundException yields a flow whose code is always refused, so an unenrolled address is answered like an enrolled one.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-otp.ts",
+          "version": "repo-file-v1:sha256:1fe0f3d2b44dfb16493ae319246182bd1b4ab75f4c178561254963eaf466700a"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb5fc97da36e42bcba8792b67ff6723f",
+      "statement": "Every partner sign-in refusal (wrong code, expired flow, disabled account, bad identity token, unenrolled address, provider refusal) is one PARTNER_SIGN_IN_REFUSED error that reaches the browser as the single refused status and one generic message, so the form does not reveal whether an address holds partner access.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(auth)/partner-sign-in/status.ts",
+          "version": "repo-file-v1:sha256:9db6765535c749ee77bcf415a39170a7a636a8108d3bf1d507df0a6286eec444"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-otp.ts",
+          "version": "repo-file-v1:sha256:1fe0f3d2b44dfb16493ae319246182bd1b4ab75f4c178561254963eaf466700a"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-sign-in.ts",
+          "version": "repo-file-v1:sha256:696c77eb56e90226473e456a57e06bb8c3b302667b2af2f9fbae79d3c8e717dd"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c7cb63ef11244c89a0ae09775d1656e",
+      "statement": "The partner identity token is verified against the pool's JWKS: RS256 only, issuer and audience pinned to the configured pool and app client, token_use must be id, sub and email must be present, and the token digest (not the raw token) becomes the claims digest.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-otp.ts",
+          "version": "repo-file-v1:sha256:1fe0f3d2b44dfb16493ae319246182bd1b4ab75f4c178561254963eaf466700a"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ed0405a8c9741f2a1a06da968e9ee37",
+      "statement": "The synthetic partner pool stand-in is selected only when PSD_EOC_PARTNER_USER_POOL_ID is SYNTHETIC; that pool id is a configuration error unless PSD_EOC_SYNTHETIC_PARTNER_SIGN_IN is allowed and the database is loopback. Its issuer is an RFC 2606 .invalid name, and it derives the code from the address.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/identity-providers.ts",
+          "version": "repo-file-v1:sha256:757d49dd652831c76b62e569458ed737d777fe82526266e93cdcb9fb512b21e9"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-otp.ts",
+          "version": "repo-file-v1:sha256:1fe0f3d2b44dfb16493ae319246182bd1b4ab75f4c178561254963eaf466700a"
+        }
+      ]
+    },
+    {
+      "id": "claim_76a5cd6fb0874c2fac033852dc810bf9",
+      "statement": "The partner pool configuration needs all three PSD_EOC_PARTNER_USER_POOL_* values; the issuer is derived from the region-prefixed pool id. When no pool is configured, resolvePartnerOtpProvider returns null, the sign-in routes answer unavailable (or NOT_FOUND on native), and the login page links to partner sign-in only when partnerSignInConfigured() is true.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(auth)/login/page.tsx",
+          "version": "repo-file-v1:sha256:0f34db8904878d0405ca4c86a726a359987a2b9abe750e4750524cda9f695421"
+        },
+        {
+          "resource": "repo://packages/server/app/api/auth/mobile/partner/_lib/http.ts",
+          "version": "repo-file-v1:sha256:6b78335bffc7bd5397e95d55500a280bd77ac2c7ee7a596de5a3f23d8ba6215d"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/identity-providers.ts",
+          "version": "repo-file-v1:sha256:757d49dd652831c76b62e569458ed737d777fe82526266e93cdcb9fb512b21e9"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-otp.ts",
+          "version": "repo-file-v1:sha256:1fe0f3d2b44dfb16493ae319246182bd1b4ab75f4c178561254963eaf466700a"
+        }
+      ]
+    },
+    {
+      "id": "claim_859048c3718c476880733f3af1ca561b",
+      "statement": "Partner attempts are charged against a process-local sliding 15-minute window per kind: sends allow 5 per address and 20 per caller, verifies allow 10 per address and 40 per caller; both budgets must admit an attempt, both are decided before either is charged, keys are SHA-256 digests, and a refusal returns rate-limited with a retry-after.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(auth)/auth/partner/route.ts",
+          "version": "repo-file-v1:sha256:25b1359e1f843c234adb4083f57508088e508d769d71c350c128462b01d0a455"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-otp-limit.ts",
+          "version": "repo-file-v1:sha256:90fb2193a8ca250b514267db3f526b74c89c0381b2a3a48a3906d71b3c4e5529"
+        }
+      ]
+    },
+    {
+      "id": "claim_647b8af061d1453d83619cf304cae80a",
+      "statement": "Passkey starts, passkey verifies and passkey registrations each have their own per-address and per-caller budgets, separate from the emailed-code budgets, so exhausting a passkey budget never spends the code allowance a partner needs as a fallback.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(auth)/auth/partner/passkey/steps.ts",
+          "version": "repo-file-v1:sha256:26e850258d0dce7ce6f31033376be13e168586398f189d2a6bcb493cc924fa8e"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-otp-limit.ts",
+          "version": "repo-file-v1:sha256:90fb2193a8ca250b514267db3f526b74c89c0381b2a3a48a3906d71b3c4e5529"
+        }
+      ]
+    },
+    {
+      "id": "claim_79430a5a149c4baaadea9b4795a4424b",
+      "statement": "authorizePartnerSignIn refuses a non-partner issuer and any address in the district staff domain, asks decidePartnerAccess whether a current admission exists, then in one transaction finds or creates the account keyed by issuer and subject with a null googleSubject, refuses an address already bound to another identity (IDENTITY_MISMATCH or STAFF_ADDRESS), refuses a disabled account even under an active admission, and returns a User whose only role is partner.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-sign-in-authorization.ts",
+          "version": "repo-file-v1:sha256:1c2b94f7a2facc69dd8891470ebdf15ccc5e2fa209488fd180912f08fb623ab6"
+        }
+      ]
+    },
+    {
+      "id": "claim_3addceb813b1466bac505ee1dfbe429f",
+      "statement": "Every refusal of a partner sign-in is written to the access-gate audit as a denied sign-in with its exact reason, never shown to the partner; an audit write failure does not turn a refusal into a session.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(auth)/auth/partner/route.ts",
+          "version": "repo-file-v1:sha256:25b1359e1f843c234adb4083f57508088e508d769d71c350c128462b01d0a455"
+        },
+        {
+          "resource": "repo://packages/server/app/api/auth/mobile/partner/verify/route.ts",
+          "version": "repo-file-v1:sha256:621df32305f82c68eb147eae968da966b256409260bc4ab1f849e5d96e7bc135"
+        }
+      ]
+    },
+    {
+      "id": "claim_f830f72a507c49fca72cfc3d8dffd47a",
+      "statement": "A partner session expires at the earlier of now plus the session lifetime policy and the admission's expiresAt; the partner lifetime policy is capped at PARTNER_SESSION_LIFETIME_SECONDS (86400 seconds) and validatePartnerSessionPolicy refuses any larger or non-positive value, so the staff session lifetime variable cannot lengthen a partner session.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-session.test.ts",
+          "version": "repo-file-v1:sha256:158ac29963aee05619758acd2808f18800204becf45855721f38bb35985e4fe0"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-session.ts",
+          "version": "repo-file-v1:sha256:7122f5b85ff4faede07833d13177cfb3ab8e943f1b0cfc1780ed1b1d4610d21d"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a7622450fca4fb697df7076c83e9a81",
+      "statement": "The partner session authorizer refuses a new session whose admission has already expired (MEMBERSHIP_NOT_CURRENT), requires the credential transport to match the device (web cookie sink for the browser, bearer sink for native), and checks that the verified claims, the authorized user and the admission agree; persistence runs in a serializable transaction that writes the session, device enrollment, credential digest and audit entry together.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-session.ts",
+          "version": "repo-file-v1:sha256:7122f5b85ff4faede07833d13177cfb3ab8e943f1b0cfc1780ed1b1d4610d21d"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d2fb44d2020428fb8647b142f8056e7",
+      "statement": "The browser partner session is the __Host-psd-eoc-session cookie (HttpOnly, Secure, SameSite=lax, path /, maxAge equal to the computed lifetime) carrying a 48-byte random credential stored only as a digest; the native partner receives the same opaque credential as a bearer instead of a cookie.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-session.ts",
+          "version": "repo-file-v1:sha256:7122f5b85ff4faede07833d13177cfb3ab8e943f1b0cfc1780ed1b1d4610d21d"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/session-cookie.ts",
+          "version": "repo-file-v1:sha256:49c05b96b84d8447fe0218abcb0228631ad878e1e35abb631dae391054df5f2a"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0ad7765edc449eb91af40807e84dc23",
+      "statement": "Replay of a completed partner sign-in is refused: the idempotency key is oidc:<responseDigest>, where the response digest commits to the subject digest and claims digest (and, for native, platform and installation), and the request id is excluded from the digest.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/partner-session.ts",
+          "version": "repo-file-v1:sha256:7122f5b85ff4faede07833d13177cfb3ab8e943f1b0cfc1780ed1b1d4610d21d"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-sign-in.ts",
+          "version": "repo-file-v1:sha256:696c77eb56e90226473e456a57e06bb8c3b302667b2af2f9fbae79d3c8e717dd"
+        }
+      ]
+    },
+    {
+      "id": "claim_d05f6a5deea6473e989221a0469e0ce4",
+      "statement": "Completion transport evidence names the factor the pool proved: partner-email-otp records otpVerified and signatureVerified, while partner-passkey records passkeyVerified, userVerified and signatureVerified and never records a verified one-time password; the contract accepts only these two partner transports for partner sessions, never Google callback transports.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/capability.ts",
+          "version": "repo-file-v1:sha256:70329129a165b7ddc62b7a61284b64838e5cf7d932b05de62bc5b3922d469a8f"
+        },
+        {
+          "resource": "repo://packages/contracts/src/partner-passkey.test.ts",
+          "version": "repo-file-v1:sha256:321c44f7c142b1ba1fd770046f641f71f0d619349c5514cd0307db571ac8df85"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-sign-in.ts",
+          "version": "repo-file-v1:sha256:696c77eb56e90226473e456a57e06bb8c3b302667b2af2f9fbae79d3c8e717dd"
+        }
+      ]
+    },
+    {
+      "id": "claim_904135f481a2421ab23ca6ed038a5b8d",
+      "statement": "The passkey sign-in probe asks the pool with AdminInitiateAuth and no PREFERRED_CHALLENGE; a passkey is offered only when the pool answers SELECT_CHALLENGE, lists WEB_AUTHN and returns CREDENTIAL_REQUEST_OPTIONS for this relying party. Any other answer means use a code, and a pool that issues a message-sending challenge is treated as having sent a code, which is charged to the send budget and recorded so later probes stop asking when the address cannot afford mail.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(auth)/auth/partner/passkey/steps.ts",
+          "version": "repo-file-v1:sha256:26e850258d0dce7ce6f31033376be13e168586398f189d2a6bcb493cc924fa8e"
+        },
+        {
+          "resource": "repo://packages/server/app/api/auth/mobile/partner/passkey/steps.ts",
+          "version": "repo-file-v1:sha256:0c4e02c32a749201f4e9c8f01ab3c033dd10122520f71de2078aab204cc2e599"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-passkey.ts",
+          "version": "repo-file-v1:sha256:0ac604502cf7924740d08108c7ca7ee41ed6e44efac0fc88ed94b1ffe95a8839"
+        }
+      ]
+    },
+    {
+      "id": "claim_39817e0318de442c83b501b6ea79cb1a",
+      "statement": "The passkey relying-party id is the hostname of the application origin, and the server refuses pool request or creation options naming any other relying party; passkey ceremonies are accepted only when the client data is the expected webauthn.get or webauthn.create type, from this origin, with no cross-origin or foreign top origin.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-passkey.ts",
+          "version": "repo-file-v1:sha256:4f25cb4eda695071ae49ef8653d2487d32b59bf229f2636f68e67197cbfe1b6a"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-passkey.ts",
+          "version": "repo-file-v1:sha256:0ac604502cf7924740d08108c7ca7ee41ed6e44efac0fc88ed94b1ffe95a8839"
+        },
+        {
+          "resource": "repo://packages/server/lib/config/deployment.ts",
+          "version": "repo-file-v1:sha256:de9282ad2a21b6c8cae6a8640dd60a8c24fca357dff42dfafecae7d83dad19d6"
+        }
+      ]
+    },
+    {
+      "id": "claim_b788ec5ff4b4475b8ebf9eff64e28ddf",
+      "statement": "Passkey enrollment is offered only after a code sign-in whose pool returned an access token: the token is sealed in a ten-minute __Host-psd-eoc-partner-passkey cookie (native: a sealed hand-off in a response header), and it is the only authority for register-start and register-finish; register-finish clears it, so a second passkey needs a new code sign-in.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/(auth)/auth/partner/passkey/steps.ts",
+          "version": "repo-file-v1:sha256:26e850258d0dce7ce6f31033376be13e168586398f189d2a6bcb493cc924fa8e"
+        },
+        {
+          "resource": "repo://packages/server/app/api/auth/mobile/partner/verify/route.ts",
+          "version": "repo-file-v1:sha256:621df32305f82c68eb147eae968da966b256409260bc4ab1f849e5d96e7bc135"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-passkey-enrollment.ts",
+          "version": "repo-file-v1:sha256:bc9e3e6862e1f9d0a74c3767921d4f07965842bb5998e6b203efd496e3c94bde"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7e951dd0c814fb0acc76975ae6df46d",
+      "statement": "The native partner sign-in is two JSON endpoints, POST /api/auth/mobile/partner/start and /verify: start never consults the admission and returns only a sealed flow token (the address is not returned), verify reads the address from the sealed flow, and a refusal returns one UNAUTHENTICATED message after a fixed 750 ms delay while success returns a bearer session with no-store headers.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/auth/mobile/partner/_lib/http.ts",
+          "version": "repo-file-v1:sha256:6b78335bffc7bd5397e95d55500a280bd77ac2c7ee7a596de5a3f23d8ba6215d"
+        },
+        {
+          "resource": "repo://packages/server/app/api/auth/mobile/partner/start/route.ts",
+          "version": "repo-file-v1:sha256:145ec51897eefdf74dcf2635b15b2766850194a23298790364c640e3812eb996"
+        },
+        {
+          "resource": "repo://packages/server/app/api/auth/mobile/partner/verify/route.ts",
+          "version": "repo-file-v1:sha256:621df32305f82c68eb147eae968da966b256409260bc4ab1f849e5d96e7bc135"
+        }
+      ]
+    },
+    {
+      "id": "claim_986ef4919b87498fb2e0274f1e71a3f6",
+      "statement": "Native passkey ceremonies are checked against platform origins: iOS accepts https://<relying party id>, and Android accepts android:apk-key-hash origins built from up to four configured signing-certificate fingerprints; with no Android fingerprint configured no Android ceremony can complete. The platform comes from the sealed flow, so an Android assertion cannot be presented as an iOS one.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/auth/mobile/partner/passkey/steps.ts",
+          "version": "repo-file-v1:sha256:0c4e02c32a749201f4e9c8f01ab3c033dd10122520f71de2078aab204cc2e599"
+        },
+        {
+          "resource": "repo://packages/server/lib/auth/partner-passkey.ts",
+          "version": "repo-file-v1:sha256:0ac604502cf7924740d08108c7ca7ee41ed6e44efac0fc88ed94b1ffe95a8839"
+        },
+        {
+          "resource": "repo://packages/server/lib/config/deployment.ts",
+          "version": "repo-file-v1:sha256:de9282ad2a21b6c8cae6a8640dd60a8c24fca357dff42dfafecae7d83dad19d6"
+        }
+      ]
+    },
+    {
+      "id": "claim_16bf9c924907415c9b947d9653e9b7ac",
+      "statement": "A partner session may run only the 22 capability IDs in PARTNER_CAPABILITY_IDS (live events and facility, threat and event-type reads, event room, join, journal append, media, the partner's own session, devices, push registration and text consent); partnerAllowlistPermits returns true for every non-partner scope and only allowlisted IDs for a partner scope, and it is a UI hint, never authorization.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/partner-capabilities.test.ts",
+          "version": "repo-file-v1:sha256:0f58ad9d012304f09c2aa3198dc64fc0681abc761f06983582f980b751d6df77"
+        },
+        {
+          "resource": "repo://packages/contracts/src/partner-capabilities.ts",
+          "version": "repo-file-v1:sha256:c37566f47c1af8abd8da967dd3b2cbedb578dd35f4d001744bcbc1524be94771"
+        }
+      ]
+    },
+    {
+      "id": "claim_564061d3e5614866a6b7d86317e317ca",
+      "statement": "Partner sign-in is not a deployed readiness proof: the pool was created and its parameters supplied on 2026-11-01, but no partner has been invited or signed in, so the emailed code and passkeys have not been exercised against Cognito or a platform validator; only the synthetic stand-in and Chromium's virtual authenticator prove the flows.",
+      "evidence": [
+        {
+          "resource": "repo://docs/INTEGRATIONS.md",
+          "version": "repo-file-v1:sha256:a612a4bb98a0da284e01064772249144b720efc69cf61a1624ff11a75dbb59ca"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:07:26.159Z"
+  }
+}
