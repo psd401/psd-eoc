@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1bee2a258a5ddd1cac24c253895dfe63ece97ea896b16d604445435449d078ae",
+  "pageVersion": "sha256:abe6d032cc655a3d1a1c01e8136a41c4f12a13f3e5550cd1052a685a771f5cb2",
   "claims": [
     {
       "id": "claim_fd08953fa86a4d61b05c93e452989956",
@@ -257,10 +257,20 @@
           "version": "repo-lines-v1:sha256:d61f7a47ffd781895d56040d4b4c5b70cb9d753824f73f927b306cd3e3ee175a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI1YmU3MzkyZjM2Y2MwN2FjNTZjMjFmYmRjNWNkZjlmYTIwZTJmYzkxZWJkMDFhMjA5MDllMGI3YmUzNGI5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGUxNmQ3OTY0Mjk2YjZlOTIyYTg5YTZlNWZkN2FhNTBlMTMzNzJlYTBhMGFkNzk0OWRiZTMyZDEwOGY2YmQxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA3NjIyODVmMzliMmY5ZDU2YjUxNzMyZjA1N2EwN2UyYjk3NGM3OTRjYTdhYWUzNjQ1ZGYxNjZjZDdmZTUzZCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_af2e52b7198b4045b89ab0c7e666a223",
+      "statement": "Trusted Google Groups are not hard-coded in source: decideAccess reads the active group_sources rows (access and connected building groups) and their group_members rows from the database at each sign-in, so group identifiers and purposes are configuration stored in the database.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/auth/trusted-group-access.ts",
+          "version": "repo-file-v1:sha256:215b3815e34f7ed1b534271cc32d936fad0ae01d4e09f9b5dc41e8a992b7560b"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

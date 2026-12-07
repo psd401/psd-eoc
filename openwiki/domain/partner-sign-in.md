@@ -3,7 +3,6 @@ type: Domain Concept
 title: Partner web sign-in
 description: Partner (first-responder) sign-in on the web and in the native app, with an emailed one-time code or an optional passkey, admission-gated sessions of at most one day, the native bearer sign-in endpoints, and the partner capability allowlist.
 tags: [partner-access, identity, sign-in, sessions, cognito, passkey, webauthn, mobile]
-timestamp: 2026-11-01T10:45:46-08:00
 openwiki:
   roles: [domain, integration]
   change_kinds: [identity, sign-in, sessions, rate-limit, passkey, mobile]
@@ -68,6 +67,63 @@ openwiki:
     - A native passkey ceremony is accepted only from the origin its platform reports (an https relying party on iOS, the configured Android signing certificate on Android); an unconfigured Android certificate completes no Android ceremony.
     - A native passkey sign-in and enrollment never widen access: each goes through completeNativePartnerSignIn or the same enrollment check, and refusals are one message.
   validation_commands: [bun test packages/server/lib/auth/partner-otp.test.ts packages/server/lib/auth/partner-session.test.ts packages/server/lib/auth/partner-passkey.test.ts packages/contracts/src/partner-sign-in.test.ts packages/contracts/src/partner-passkey.test.ts packages/contracts/src/mobile-partner-passkey.test.ts packages/contracts/src/partner-capabilities.test.ts]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-07T08:07:26.159Z
+sources:
+  - id: openwiki-source-a44d362c55971b591e98557a
+    resource: repo://docs/INTEGRATIONS.md
+  - id: openwiki-source-9eefd17ac029a9f2130e1d7c
+    resource: repo://packages/contracts/src/capability.ts
+  - id: openwiki-source-be69882e38990c4336de11ed
+    resource: repo://packages/contracts/src/partner-capabilities.test.ts
+  - id: openwiki-source-bf21987539ac49cb1fedff1d
+    resource: repo://packages/contracts/src/partner-capabilities.ts
+  - id: openwiki-source-fcbe2dcb1533769f614376ae
+    resource: repo://packages/contracts/src/partner-passkey.test.ts
+  - id: openwiki-source-f712b60e3fc397c44bd42e3a
+    resource: repo://packages/contracts/src/partner-passkey.ts
+  - id: openwiki-source-5a996f9016a75edd798ecdf9
+    resource: repo://packages/server/app/(auth)/auth/partner/passkey/steps.ts
+  - id: openwiki-source-edf7b893302bbdbbe8a53a73
+    resource: repo://packages/server/app/(auth)/auth/partner/route.ts
+  - id: openwiki-source-cd9d77fe51cab47eebd4ea06
+    resource: repo://packages/server/app/(auth)/login/page.tsx
+  - id: openwiki-source-9373052ce6d7e7c4076c68d3
+    resource: repo://packages/server/app/(auth)/partner-sign-in/status.ts
+  - id: openwiki-source-15b399e5e97888fe16d21156
+    resource: repo://packages/server/app/api/auth/mobile/partner/_lib/http.ts
+  - id: openwiki-source-7dbcdfd9cfd364e46e233323
+    resource: repo://packages/server/app/api/auth/mobile/partner/passkey/steps.ts
+  - id: openwiki-source-d9b1361557e99ac5d2357e7f
+    resource: repo://packages/server/app/api/auth/mobile/partner/start/route.ts
+  - id: openwiki-source-4eea73c56b995f8956171e3c
+    resource: repo://packages/server/app/api/auth/mobile/partner/verify/route.ts
+  - id: openwiki-source-85bf96b2f1df2671f32f8eda
+    resource: repo://packages/server/lib/auth/identity-providers.ts
+  - id: openwiki-source-ba18b1a230d9aba3d7c7716d
+    resource: repo://packages/server/lib/auth/partner-flow-cookie.ts
+  - id: openwiki-source-e08a9196fe8eb9065ab28176
+    resource: repo://packages/server/lib/auth/partner-otp-limit.ts
+  - id: openwiki-source-8bdb285a1023fc8fb01d2e0c
+    resource: repo://packages/server/lib/auth/partner-otp.ts
+  - id: openwiki-source-aec2a5c57d00d020cf01dba6
+    resource: repo://packages/server/lib/auth/partner-passkey-enrollment.ts
+  - id: openwiki-source-801cda658221cbf69ae680e7
+    resource: repo://packages/server/lib/auth/partner-passkey.ts
+  - id: openwiki-source-2abd0a6f5118dce2d9a61856
+    resource: repo://packages/server/lib/auth/partner-session.test.ts
+  - id: openwiki-source-093449f27fec40f81cc7a65c
+    resource: repo://packages/server/lib/auth/partner-session.ts
+  - id: openwiki-source-00a94be5152cbb2d817230a6
+    resource: repo://packages/server/lib/auth/partner-sign-in-authorization.ts
+  - id: openwiki-source-cc67a59d55a40e8e2039502e
+    resource: repo://packages/server/lib/auth/partner-sign-in.ts
+  - id: openwiki-source-46d090a87bee53cbbbc9810d
+    resource: repo://packages/server/lib/auth/session-cookie.ts
+  - id: openwiki-source-577d0b0d3900929871192147
+    resource: repo://packages/server/lib/config/deployment.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Partner web sign-in
@@ -102,10 +158,10 @@ sequenceDiagram
   R->>L: charge verify budgets
   R->>P: verify (AdminRespondToAuthChallenge, then ID token check)
   R->>A: authorizePartnerSignIn, then persist session
-  R-->>B: 303 to / with session and CSRF cookies, flow cookie cleared
+  R-->>B: 303 to / (or to the passkey offer) with session and CSRF cookies, flow cookie cleared
 ```
 
-Caption: the browser gets a session only at the last step. Every other outcome is a 303 back to `/partner-sign-in` with one status and the flow cookie cleared.
+Caption: the browser gets a session only at the last step. Every other outcome is a 303 back to `/partner-sign-in` with one status. The flow cookie is cleared after every outcome except a malformed code, which keeps it so the partner can retry, and a sent code, which replaces it with a new one.
 
 ## The flow cookie and the provider boundary
 
@@ -114,9 +170,9 @@ The transient state between the two steps is `__Host-psd-eoc-partner-flow` (`lib
 The provider interface (`PartnerOtpProvider` in `lib/auth/partner-otp.ts`) has two implementations:
 
 - `CognitoPartnerOtpProvider` calls `AdminInitiateAuth` with `USER_AUTH` and `PREFERRED_CHALLENGE: EMAIL_OTP`, and `AdminRespondToAuthChallenge` for the code. Both use a `SECRET_HASH` derived from the app-client secret, which is read once per process from the Secrets Manager ARN in `PSD_EOC_PARTNER_USER_POOL_CLIENT_SECRET_ARN`. A failed read is not cached. SDK retries are off. The pool's app client hides user existence, so an unenrolled address normally receives a challenge too; if the pool ever reports `UserNotFoundException`, the route returns a flow whose code is always refused.
-- `syntheticPartnerOtpProvider` is the browser-test stand-in. Its code is derived from the address, and it is selectable only when `PSD_EOC_PARTNER_USER_POOL_ID` is `SYNTHETIC`, `PSD_EOC_SYNTHETIC_PARTNER_SIGN_IN` is `allowed`, and the database is loopback (`readPartnerPoolConfiguration` in `lib/auth/identity-providers.ts`). Its issuer is an RFC 2606 `.invalid` name, so a synthetic run cannot reach a real pool.
+- `syntheticPartnerOtpProvider` is the browser-test stand-in. Its code is derived from the address. It is selected when `PSD_EOC_PARTNER_USER_POOL_ID` is `SYNTHETIC`, and that pool id is a configuration error unless `PSD_EOC_SYNTHETIC_PARTNER_SIGN_IN` is `allowed` and the database is loopback (`readPartnerPoolConfiguration` in `lib/auth/identity-providers.ts`). Its issuer is an RFC 2606 `.invalid` name, so a synthetic run cannot reach a real pool.
 
-`verifyPartnerIdToken` accepts only an RS256 identity token whose issuer and audience are the configured pool and app client, whose `token_use` is `id`, and whose `sub` and `email` are present; a claimed email that differs from the flow's address is refused. Every failure, including a wrong code, an expired flow, and a disabled Cognito account, becomes the same `PARTNER_SIGN_IN_REFUSED`.
+`verifyPartnerIdToken` accepts only an RS256 identity token whose issuer and audience are the configured pool and app client, whose `token_use` is `id`, and whose `sub` and `email` are present. The Cognito provider then refuses a claimed email that differs from the flow's address. Every failure, including a wrong code, an expired flow, and a disabled Cognito account, becomes the same `PARTNER_SIGN_IN_REFUSED`.
 
 `resolvePartnerOtpProvider` returns null when the pool parameters are absent or `UNCONFIGURED`. The route then answers `unavailable`, and the login page shows the partner link only when `partnerSignInConfigured()` is true.
 
@@ -153,7 +209,7 @@ Every one of those refusals reaches the browser as the same `refused` status. Th
 - `createDrizzlePartnerSessionStore` commits the replay evidence, admission confirmation, device enrollment, session, credential digest, connectivity epoch, and access-gate audit entry in one serializable transaction.
 - A repeated submission of the same completed exchange is refused by the idempotency reservation (`idempotencyKey` is `oidc:<responseDigest>`, and the request id is kept out of the digest), so one code cannot issue two sessions.
 
-On success the route redirects to `/` with status 303, sets the session and CSRF cookies, and clears the flow cookie. Session reads then re-check the admission on every request, as described in [partner access](partner-access.md#sessions-and-access-decisions).
+On success the route answers with status 303 and redirects to `/`, or to the passkey offer (`/partner-sign-in/passkey`, `PARTNER_PASSKEY_PATH`) when the pool returned an access token. It sets the session and CSRF cookies, clears the flow cookie, and sets the sealed enrollment cookie when it makes that offer. Session reads then re-check the admission on every request, as described in [partner access](partner-access.md#sessions-and-access-decisions).
 
 ## Passkey sign-in and enrollment (issue #599)
 
@@ -185,7 +241,7 @@ sequenceDiagram
 Caption: the probe never names a preferred challenge, because asking the pool to issue the email challenge would send a code. Only a pool answer that lists a passkey and returns its options starts the ceremony; every other answer is `code`, so the first step cannot be used to ask who holds a passkey.
 
 - **Endpoint.** `app/(auth)/auth/partner/passkey/route.ts` takes one JSON body with four steps (`sign-in-start`, `sign-in-finish`, `register-start`, `register-finish`, `PartnerPasskeyRequestSchema` in `packages/contracts/src/partner-passkey.ts`). It accepts only a request whose `Origin` is this application's own origin, caps the body at 24 KB, and its handlers live in `steps.ts`. The page script (`app/(auth)/partner-sign-in/passkey-ceremony.ts`) is the only browser code here; it runs the WebAuthn ceremony, which only the page can run.
-- **Relying party.** `partnerRelyingPartyIdFromOrigin` derives the passkey's relying-party id from the application origin (`GOOGLE_OIDC_APPLICATION_ORIGIN`) and refuses an origin with a port, path or address literal. The provider refuses pool options for any other relying party (`requestOptionsFor`, `creationOptionsFor`). The same hostname must be the Terraform `passkey_relying_party_id`; see [configuration and readiness](../operations/configuration-and-readiness.md#partner-passkey-relying-party).
+- **Relying party.** `partnerRelyingPartyIdFromOrigin` derives the passkey's relying-party id from the application origin (`GOOGLE_OIDC_APPLICATION_ORIGIN`, validated by `applicationOrigin` as an https origin with no path). It takes the URL's hostname, so a port is not part of the id, and it refuses a hostname that is not a domain name, such as an address literal. The provider refuses pool options for any other relying party (`requestOptionsFor`, `creationOptionsFor`). The same hostname must be the Terraform `passkey_relying_party_id`; see [configuration and readiness](../operations/configuration-and-readiness.md#partner-passkey-relying-party).
 - **Client data.** `readPasskeyClientData` is the only part of the authenticator's response the server reads. It requires the expected ceremony type (`webauthn.get` to sign in, `webauthn.create` to enroll), this origin, and no cross-origin or foreign top origin. Everything else is opaque and only the pool can verify it.
 - **Flow.** A passkey flow is the same sealed `__Host-psd-eoc-partner-flow` cookie with `factor: 'passkey'`. A flow opened for a code is never answered with an assertion, and the reverse is refused before any budget is spent.
 - **Enrollment.** After a code sign-in whose pool returned an access token, `route.ts` (`passkeyEnrollmentOffer`) sets `__Host-psd-eoc-partner-passkey`, a sealed ten-minute cookie holding that token. It is the only authority for `register-start` and `register-finish`: a session cannot change a passkey inside the pool. The hand-off is spent on a successful enrollment, so a second passkey needs a new code sign-in.
@@ -200,7 +256,7 @@ Caption: the probe never names a preferred challenge, because asking the pool to
 The native app uses two JSON endpoints that mirror the code steps: `POST /api/auth/mobile/partner/start` (`MobilePartnerSignInStartRequestSchema`) and `POST /api/auth/mobile/partner/verify` (`MobilePartnerSignInVerifyRequestSchema`). Both are guarded by `resolvePartnerOtpProvider`, so a deployment without a pool answers `partnerSignInAbsent`.
 
 - The start step never consults the admission. It returns only a sealed flow token, bound to the `platform` and `installationId` the app named (`sealPartnerSignInFlow(..., 'native')`), and the address is never returned.
-- The verify step reads the address from the sealed flow, never from the request, and calls `completeNativePartnerSignIn`. Success returns a bearer session (`MobileSessionResponseSchema`) with `Cache-Control` private headers; every refusal is the same `UNAUTHENTICATED` message after a fixed delay (`PARTNER_REJECTION_DELAY_MS`), and the exact reason is recorded as `source: 'mobile'`.
+- The verify step reads the address from the sealed flow, never from the request, and calls `completeNativePartnerSignIn`. Success returns a bearer session (`MobileSessionResponseSchema`) with `no-store` cache headers; every refusal is the same `UNAUTHENTICATED` message after a fixed delay (`PARTNER_REJECTION_DELAY_MS`), and the exact reason is recorded as `source: 'mobile'`.
 - The contract admits a partner from both the web and the native sources with the same transport, because the evidence is the same and the source only decides how the credential is delivered (`AuthenticationCapabilityEnvelopeSchema` in `packages/contracts/src/capability.ts`). The app-side session rules are in [mobile app](../integrations/mobile-app.md#partner-agency-sign-in).
 
 ## Native passkey sign-in and enrollment (issue #647)
@@ -261,12 +317,12 @@ With all three `PSD_EOC_PARTNER_USER_POOL_*` values set to a real pool, the serv
 
 The `passkey_relying_party_id` Terraform variable and the server's derivation from `psdEoc:applicationOrigin` must name one hostname; if they differ, passkey sign-in and enrollment are unavailable while the emailed code still works. The rule and the change procedure are in [configuration and readiness](../operations/configuration-and-readiness.md#partner-passkey-relying-party).
 
-The code flow, the passkey flow and the native flow (including native passkeys) have not been exercised end to end against a real Cognito pool or a platform's association validator. `docs/INTEGRATIONS.md` records the readiness: the code and passkey paths are proven only against the synthetic stand-in and Chromium's virtual authenticator. Its newest dated entry records the pool created and the parameters supplied on 2026-11-01, but no partner has been invited or has signed in, so the pool's email one-time code and passkeys remain unexercised. Whether the real pool returns `CREDENTIAL_REQUEST_OPTIONS` alongside its selection is the open question the first real pool must answer; without it every partner keeps using the emailed code.
+The code flow, the passkey flow and the native flow (including native passkeys) have not been exercised end to end against a real Cognito pool or a platform's association validator. `docs/INTEGRATIONS.md` records the readiness: the code and passkey paths are proven only against the synthetic stand-in and Chromium's virtual authenticator. Its partner-sign-in readiness entries record the pool created and the three parameters supplied to the deployed stack on 2026-11-01, but no partner has been invited or has signed in, so the pool's email one-time code and passkeys remain unexercised. Whether the real pool returns `CREDENTIAL_REQUEST_OPTIONS` alongside its selection is the open question the first real pool must answer; without it every partner keeps using the emailed code.
 
 ## Change navigation
 
 - **Where to start:** `lib/auth/partner-sign-in.ts` for the orchestration, `lib/auth/partner-sign-in-authorization.ts` for who may enter, and `app/(auth)/auth/partner/route.ts` for the HTTP steps. Provider calls are in `lib/auth/partner-otp.ts`.
-- **Invariants to keep:** one refusal text for every refusal; no admission-dependent output in the first step; the flow cookie is the only state between steps, and it is always cleared after an outcome; sessions are at most one day and never past the admission; the provider stub is unreachable from a deployed configuration.
+- **Invariants to keep:** one refusal text for every refusal; no admission-dependent output in the first step; the flow cookie is the only state between steps, and it is cleared after every outcome except a malformed code, which keeps it for a retry; sessions are at most one day and never past the admission; the provider stub is unreachable from a deployed configuration.
 - **Changing the code step or a limit:** the constants in `partner-otp-limit.ts` and `OTP_CODE_PATTERN` in `partner-otp.ts` must match the page's `pattern` attribute in `app/(auth)/partner-sign-in/page.tsx`.
 - **Changing a provider call:** `CognitoPartnerOtpProvider` calls (and, for passkeys, `CognitoPartnerPasskeyProvider` in `lib/auth/partner-passkey.ts`), the web task's IAM grant in `infra/src/stack/psd-eoc-stack.ts`, and the pool settings in `infra/terraform/stateful/main.tf` change together. The passkey grants are `StartWebAuthnRegistration` and `CompleteWebAuthnRegistration` beside the sign-in actions.
 - **Changing the passkey probe:** keep the probe free of a preferred challenge and keep the mail-on-probe accounting. A change that lets a probe issue a message-sending challenge without charging the send budget reopens the bypass the tests in `partner-passkey.test.ts` pin.
@@ -327,4 +383,3 @@ Escalate to the browser flow (`bun run test:e2e:issue-340`, which runs `packages
 - Partner access policy (who is admitted, how long) belongs to [partner access](partner-access.md); this page covers only the sign-in mechanics.
 
 Related: [partner access](partner-access.md) (admissions and the sweep), [identity and access](identity-and-access.md) (the staff path and shared session rules), [capability engine](../architecture/capability-engine.md) (the allowlist gate), [event lifecycle](event-lifecycle-and-activation.md#event-room-and-journal) (what a partner does once signed in).
-

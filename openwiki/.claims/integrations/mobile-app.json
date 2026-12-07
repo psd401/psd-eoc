@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:58f2c651371521c0454cbc31d0e3ff8e2911b53141912a48a8772f0a5deecd32",
+  "pageVersion": "sha256:969baa7bfd43f44e042df5336a80aab1c66aef6d1a25782e14bb3f6938ce8c52",
   "claims": [
     {
       "id": "claim_fe275cf3e58440bdb316613ce327867d",
@@ -46,7 +46,7 @@
     },
     {
       "id": "claim_971e6f8c7c384c8b9ec474c9e9c51bc2",
-      "statement": "The iOS bundle identifier and the Android package are the literal net.psd401.eoc, and the keychain service names are deliberate literals whose renaming would sign out every installed device; they are not a pattern to copy.",
+      "statement": "The iOS bundle identifier and the Android package are the literal net.psd401.eoc, and the keychain service names (net.psd401.eoc.auth-marker, net.psd401.eoc.auth-vault, net.psd401.eoc.installation, net.psd401.eoc.pending-oidc, net.psd401.eoc.start-mutation) are fixed literals; renaming the session services signs out every installed device. These literals are the deliberate store-identity exceptions to the tenant-configuration rule and are not a pattern to copy.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
@@ -57,8 +57,16 @@
           "version": "repo-lines-v1:sha256:4e2566b74da527dd8a0b8aed8a2b3a34a9e715d85e4c379ed9a21dcb039ab98f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NDlkYmQ3YWI3MDE5NTExMjBmZmM2NWQ0NDljZGRjMDcwZmNhYzg5NjliNjAxMmEzOTU1ZmM0MjE0ZDljZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMGU4NDMyY2Q5OGQzMDIwMGNiZGYzMWE2YjZhMTkwNzQ5MDAwOWQ5YTZhZGRkZGU0ODBiNDRhYTA3NDQ1MTkifQ"
         },
         {
+          "resource": "repo://packages/mobile/src/lib/auth/secure-pending-oidc-flow.ts#L14-L20",
+          "version": "repo-lines-v1:sha256:264cfda4836ca7483edd607751a75da4ad72064a53e9de2616c30098e4cd924b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E5MzBmYWFmYmIyZDA4ZDgxZjA3NjA1OTBmYzJmYTAwOTI1YjkxNmRmMzIyNWVjMDIzNGFhMTY0MTg4YjE4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTkwMzcwMWIyZmY5NzI5YjllNmRiOTViOTcxNDI2ZWJkOTBiMjhkNjgwMjU0ODBkNjYxM2NlNWYwMWY0YjgxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmY3MTRmNTAyYmJhMzhlYTAzOGYwYmE2Mjc5NGNjY2VkMGZiMWZlNWE4OGM5MTE0ZmExZmFmNDk3ZTViMTQwZSJ9"
+        },
+        {
           "resource": "repo://packages/mobile/src/lib/auth/secure-session-store.ts#L8-L30",
           "version": "repo-lines-v1:sha256:cc0b5cec65a60d3c73c6303a48a53a2104a04a25508d0c49b5abf3a0afc4d242:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZWYyZjZhYTIzMjE0ZjU5MjJkNmRlZjZmOWRlMDk0ZjllMWQwYjJjM2U4MzA3OWMzNDkxOThlNWI4MDI3ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4Zjk2ZjYwYjdmYjkzMTVkYTE1ZmJjZGU2NDJiOGZiNGY5NDcwOGVkNTkwYjliMDhlYTE0YjQ5NWFlMDBmNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MmExYTUxODE1ZTM4MmZkY2NkMmUwOTYwYWYxZTJkYmM3MmYyNzRhYmQ3ZjYxZmJiMTgwYWE2OGU1ZDYwYWEifQ"
+        },
+        {
+          "resource": "repo://packages/mobile/src/lib/start/start-mutation-store.ts#L31-L34",
+          "version": "repo-lines-v1:sha256:ab25bf7aba656ff5db3a699fab9904a29dd8b15f809ad9791fb025de748785a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRlMTgzODgzNTEyN2NiMjQwNjE3OTUzNDhiYWRmNjZiOTdkMTg5NmQwNmFjM2RlNjE5Y2VhYzc1MWQ4NWJlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM4YzY5ODU3ODQ5YTUzNzYzNTgxZDhkMmMyYzk5NjE2ZjgxYWRjMWNiNjcyOGUyZDY3NGRkYjgxMmZhYTY0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGM2ZjQ1MzkzYzZkOTYyMzI0N2M3NTE0ODUxM2QyZDRkMmYwZGE2ZDFjNjRhNzU0NWU2OGM0ZDdhMzI4N2I1MiJ9"
         }
       ]
     },
@@ -437,10 +445,24 @@
           "version": "repo-lines-v1:sha256:4e2566b74da527dd8a0b8aed8a2b3a34a9e715d85e4c379ed9a21dcb039ab98f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NDlkYmQ3YWI3MDE5NTExMjBmZmM2NWQ0NDljZGRjMDcwZmNhYzg5NjliNjAxMmEzOTU1ZmM0MjE0ZDljZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMGU4NDMyY2Q5OGQzMDIwMGNiZGYzMWE2YjZhMTkwNzQ5MDAwOWQ5YTZhZGRkZGU0ODBiNDRhYTA3NDQ1MTkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_7dd55bc0743d42699536074275cafe47",
+      "statement": "The store-identity literal set (bundle identifier, Android package and keychain service names) must not grow; adding a new literal of this kind is not an accepted change, and a new deployment needing its own store identity is a separate deliberate decision rather than a copy of this app's values.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/mobile/app.json#L17-L32",
+          "version": "repo-lines-v1:sha256:11a059533d7a229092c7289ff0b1492bccc64ab9c4f6019a23616798a89a80ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNTRhZjExYjFjNGQxNGRiNzQ3NTI1MWQ5MTFjZmEzMDI1OWY3ZjJkMzgwZWNkOTM4YThmZWI2MDBmNjY2YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMDUyNzU0MGU5Y2Q4NzZlMmQ5OTU1NTVmZWQ4MjhjNjUwNmY2ZDQ1ZjY5NWZjNmI2ZjIyOTIwYmU5YTc1MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3ZjRkZGZkZWVlMWY3OGJhNjVkODlhNzMxMjQzMTg3NzcwN2IxZWI5ZjA4ODMyMWRlN2RmNTk5NmQ0NDQ3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZmEzYmQ4MTI4NTE3ODMzYzU1NWEzYjA5NWJjZGNlOGY5NTJiNWM4NTllYmQ0M2Y5MDkwM2VkYmQ4M2ZiNzQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

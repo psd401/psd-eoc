@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a1e47062a93ca2beac07a8b1d18c0f5f85d29aebb13ea835f6e87540da712310",
+  "pageVersion": "sha256:1d69f32c854a6f9c236efbc6ae8b68a24803a3671d061a61babc298df4a3b452",
   "claims": [
     {
       "id": "claim_f4f676c0c9384aa991cde59c28d4a4fe",
@@ -225,10 +225,52 @@
           "version": "repo-lines-v1:sha256:11394b7d5b1c760b0410d83a9c4cd289e822462d13273bcb80d0f6806b829234:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MTNjZTlhY2ZlMGM0MDFmZWM1NDdiOTdlYTMyNWNiMzBmZDgzYjAwNjZiYjU2ZmIyMGYwNjMwMTZlN2U3ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YTNjYjc5MWExMmE4MzA3NjBlYTNlYmRkMzg1YTUxNWQ4MTRhMGZjYTRiOGRjNWU1YzA4MTgzMzExN2Q3NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzOTM0Y2I3MGM0ZmY5NjE1Y2U3MmE5ZjAyZjY3NWMzYjJkZTUzYmI3ZjA5YmVlNTA5MTA0MTRlY2IzZWJkZWEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_fe4211114b48442bb08325ace8badf0a",
+      "statement": "The repository's Automation never does rule forbids any agent, script, scheduled job, webhook, link preview, or test from starting a real incident, sending a real notification to a real person, issuing a real all-clear, or closing a real event; these require an authenticated human in the app, and mocks and synthetic targets are allowed.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/contracts/src/human-only.ts#L1-L31",
+          "version": "repo-lines-v1:sha256:fba187e217f782c1a52fbec7021e71d0b31a0a67b2b24fb8ff457196b1dd08a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYmQzZTgyYTAwZWJjNDY5OGMyZTQzODY3YTAxOTg3YTNkYjcxN2NkMTFmNzhhMTE5ZTJlZjBkMjY0ZmRlNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a8caeb78db944fe8c435857a23bfe19",
+      "statement": "REST and MCP mutations have no side-door path: the agent REST gateway dispatches each grantable capability to the same canonical capability runtimes (the shared server capability engine, and the event-type, prepared-activation, records, and administration handlers) that web and mobile use, and the MCP package reaches state only by calling the agent REST surface.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+        },
+        {
+          "resource": "repo://packages/mcp/src/agent-client.ts#L100-L160",
+          "version": "repo-lines-v1:sha256:9dd629a66a4a1347f5aa17de9568c0d2d3e821c5105449fb6205277f849c4f55:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1YTZjZDkzY2U2ZTcyZWNmNjk0NWZmZjhkMzAxMDVkMmE2ZjdkMGQ3MDgzODlhNDA5ZjJlNjE5OTdjM2ZlMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MzJkMTY2Mzg3Y2IzMjMyNmU4NTg2NDQ1ZjFkMjRhODRiMWUyZDRiOTZjNWU3NjI4MDcwYTAyNzY5ZjM0YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZjhlOTVhYWZlNTMxNWQ1YjU2YWI5OWQ5ZTUzZmI4YTI5NWZiNzgwNmM5OWZmZjdkZmI0ZDZkN2JiMWI0ZDQifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/agents/dispatcher.ts#L150-L200",
+          "version": "repo-lines-v1:sha256:d7056b82f2c59bc22d9bf0cb8df1893fdf94cb89eb90f4635314914a9b67dec5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMzY5NTE4NjI4MDNlNDgzM2NiMjU2M2JjZjZhZDhhOGE0ODExZjkwZTk3ZDRlNWQwOWZjMzJhMWM3MWRlNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZWE0NzJmOGU3NTI0ZTgyZTJjMjUxMDY4ZDZkYTUyOGY1ZWFhMDJlMjg5YzhiMjgyOWFkNmFkMDhjMzQ3YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMTI5ZjRmMWIzMzA0MzdiZjZhYjJmZDQzZDk5MGY4NGEyNjQxNmIyODE0YzNjNTA3MGYwNGYwZGFhYjhmMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwNTE1MTVhOTdiNTFkMjgxNzk2YTQ2OWVmYWFiYjQ4NjM4NGU2MjkyZjhkZWI1OGNiNjVjZjZhOWI1NWM3NmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf9b924d29774e00ae0723b49a22d702",
+      "statement": "The MCP adapter's content-derived Idempotency-Key is an unsalted SHA-256 digest of the capability ID and canonical input, stored as the server-side idempotency key without expiry; this is acceptable only while the adapter's mutations carry no student or recipient data, and the source calls for salting the digest per agent key before exposing mutations that carry such fields.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/agent-client.ts#L60-L150",
+          "version": "repo-lines-v1:sha256:81273c8d54a9033ed162512ac59ccf46dfd375965725c625e356c43862003b6e:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZDQ4NDU1ZDA5ZGExYWNmZWEyMzM3MDlkZWEzYjk4Y2QxYjdmMzZhMWMxZTg2YmZlNTc1YzNlNDg1MDA4ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MTNjZTlhY2ZlMGM0MDFmZWM1NDdiOTdlYTMyNWNiMzBmZDgzYjAwNjZiYjU2ZmIyMGYwNjMwMTZlN2U3ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MjQ3ZDk3OWVjYmViNTM2MWQ2NjFjYjY0NjZjY2FiODk3ZDc1YjYwYjViOTk3MzQzZWYyNDA1MDJkM2FlNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzOTM0Y2I3MGM0ZmY5NjE1Y2U3MmE5ZjAyZjY3NWMzYjJkZTUzYmI3ZjA5YmVlNTA5MTA0MTRlY2IzZWJkZWEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-07T08:07:26.159Z"
   }
 }

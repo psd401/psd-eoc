@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c53294c4c1724054979b8f01089f0d03e2e9603c0993589d22e6ced3a4b37097",
+  "claims": [
+    {
+      "id": "claim_ae66aa4cf20f4bb597d7b68ca612902a",
+      "statement": "Channel workers are the at-least-once boundary after authorization: they may record delivery attempts and hand rendered copy to one provider, and they may not start, reactivate, all-clear, close, or otherwise mutate an event.",
+      "evidence": [
+        {
+          "resource": "repo://workers/README.md#L1-L6",
+          "version": "repo-lines-v1:sha256:03e146463c4eeaa3440dd3fa8de0a085fed492b3c7b0515c5f7d0ad685b79f79:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhjMDI0ZmMwMDBjYjlmMTZmZGJlOGQwNThlNjRkNTYwYmZmNDU5NTBhMDI1MjNhNTRkNGI0YzY0MjFhNzE2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJkZTgxMjk5MmFhZDJjZTZlNDFhYzcyNGI2NzQ4ZDdhYzZiYzkwNTE4OTU1NzRlM2Q4N2NhNzdjZjVjNGI2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTE1ZDFkZTY3OWNkYzkyZGM1ZDFkZTRmOGJlMzg5NWRiZjI4MzE3ZTQzOTZhMTIzYTkwNTgzODg3OGMyMDRkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe6a2ac3f1e04e64a89020a7cedec57b",
+      "statement": "A worker accepts a queue batch only as the raw canonical DispatchBatch body, with no wrapper, and rejects bodies larger than 256 KiB, invalid JSON, unknown fields, classification drift, or unknown channels.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/batch-message.ts#L1-L59",
+          "version": "repo-lines-v1:sha256:21f8171435e45174db412724ca8e01a64de0edc395f7ff85a0128c67d05a1f8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZTAxZDc0NTU4YTk5MzUxNDMwY2U1ZGIxYmEzYjhlOTcyM2VkMzhhMTg3MGNmNGFkNDdjMGJmNmFmMTkwMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17f5ed49eb544ac1b5b0c6472a23c75a",
+      "statement": "parseWorkerAttemptWorkItem requires exactly the batch, attempt, and endpoint keys and proves that the attempt agrees with the batch on event, template mode, purpose, event-type version, roster snapshot, population, and channel, and with the endpoint on identity and channel; it rejects inactive endpoints and routable synthetic endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/attempt.ts#L1-L161",
+          "version": "repo-lines-v1:sha256:40005a779d2937d58ac5f4815efb4a3e7563ebd330526e9add70212f1b605d45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlOTlhMjQ1ZGQ2YTQzOGJjYWViMDEyZWQ5MTBhYTdmNTg1YmIxZmY3NTcxMDk3ODJlYWYyOWY4MmFjNDc4YThiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_addced3491c2409a9f1e893ffb03a554",
+      "statement": "workerAttemptFingerprint is a SHA-256 over a stable JSON serialization of the validated work item, binding a stable attempt ID to its exact immutable work without storing destinations.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/attempt.ts#L140-L161",
+          "version": "repo-lines-v1:sha256:86d120e4f3f6f6835246087f6197069750358191a5a3fae2a44ac1caa4603d35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMDE2MTY4ZTNiN2E4NDAwNGYzNTI3NmJjN2I2NDJlZmE0MTViMTBkYzgxYTk2MDFkZTBhYzU5YzQyZWE1N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_23eb41691d5d4cbcbc85302b7d24357f",
+      "statement": "WorkerAttemptProcessor performs lookup, optional adapter recovery, claim under a lease, authorization, attempted evidence, provider rate wait, final authorization, send, durable completion, and outcome evidence, in that order, and calls the provider only after the claim and final authorization succeed.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/processor.ts#L540-L720",
+          "version": "repo-lines-v1:sha256:2861a4fe5b626f0484bbb89c730c504be60ae9a8fcd1def0be84e818912fe24a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5YjYyZjYwZDg1OTBhNTc5Y2Y0NmY4ZDY3Mzc4YzRjNTcyYjk2MmNlY2NkYjkwYzdhNWY3YjQyYjk2MDc4MmE0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyMmQxMWNhZjQzZTk3ZWYzNjllNmJlZWQxYTI2OGJkMDU4MzhmMjliOWRkMjU0YmY2OWJhNjQ4ODQxNDcyMzRhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxNDRjNjdkNmM4MDQyNTdhYTg4ZjNmOWYyZTllZTRmMTBkMDYzNDg4ZGNhZTMyZDRhNDkyYWQ5Mzg5YzQ1Y2I5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5MTIyM2QyMzJmNzljZDUwYzYwMDA4OGQzN2JkYzc4ZDRiMzIzOWRmNGI2NzhjOTllZTg1YWZhNTBhNWJhNGZkIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff86587ae79c4e5b883cb1682fb41bdf",
+      "statement": "A completed attempt record replays only its stored evidence writeback without calling the adapter, and an in-progress record returns an in-progress result with a retry delay, so neither path can resend.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/processor.ts#L540-L575",
+          "version": "repo-lines-v1:sha256:dde14701dcaf69877ca6f31f9336da7645f04025ab4096ac2dda77c80067cf74:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0NGM2N2Q2YzgwNDI1N2FhODhmM2Y5ZjJlOWVlNGYxMGQwNjM0ODhkY2FlMzJkNGE0OTJhZDkzODljNDVjYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0MDM4NTg2YTMwODU2Y2VkNjc4OTlmZGMxNjBlMzA3OTJhYzBiZDhlODYyYmFlYTUxNTA4Yzc1MGM2NjcxMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_acc5807c1847419da3aa75028da4561d",
+      "statement": "The processor refuses new sends when providerSendEnabled is false (throwing PROVIDER_SEND_DISABLED after read-only replay) and refuses an attempt beyond the retry budget (RETRY_BUDGET_EXCEEDED) before claiming.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/processor.ts#L600-L625",
+          "version": "repo-lines-v1:sha256:feec27cc581fdae0f35fef6ec569b9ac84927f4597de264eb7d5db480884d6df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiYzM5NzI2N2E5MWE3OTA4MmY2MmE5NThhZDdmYzFiNzY5OTNkOTZjYWIyN2ExZGQ3NjA1NjVjMDU5YWFlZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxM2UzYjU5Nzk2OGFhYWNiZDc2M2U1YmRjYmY0YmVkNThiOWMxYjE3MWU5OTEwMDlmYjAxM2IwNmY4YjY0ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OGY0ZjdlZjRjMDFlODFiNWQ5MjhmMTQ1MWJhNDhjMDQyMzE2NzFhNDVhM2ExMDhkMzMzNWYwZDVhZDhhNDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d9353c70e4d49b381f003e5bf7a17b1",
+      "statement": "An adapter must declare channel, integration ID, safe provider name and attempt-id-idempotent semantics, and the processor rejects an adapter whose channel or integration ID differs from the batch with ADAPTER_MISMATCH.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/processor.ts#L220-L250",
+          "version": "repo-lines-v1:sha256:cd782f48f2fcc976a52153c708a43f87329161fb3a448dac7798f45a06332ab3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzU0NjcwMTBiZmE5NDdjMGQyYWIzNTRkNGE2ZTkwNjVkMmRiN2RlNWQwMWY4MjJiMWEwNjNkNzcyOWZmNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyYjNjMTg3M2U3OWMyNTk3NmI0ODM4MTFhNmZmMWRlOTgwNjhkMGQ0NjI1ODY4Zjg3YmI3M2Y0MjZhOTFlM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MDkwNTc2NmNjNGFiNTVjZjEwODYzYTNkNjAwZDc2NjQ4MzBhOTY3MGRhOTM4ZjEyYzU2ZGNkMDdlNDc0MzQifQ"
+        },
+        {
+          "resource": "repo://workers/shared/processor.ts#L508-L520",
+          "version": "repo-lines-v1:sha256:fd8c728196c6c8b040180d7e0d0b6c835425caf941a9921abd43856bc521f933:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMWQ2YWM1OTgwMTkyZDJmNzMzM2ZiMTlkNTUzZDUzM2U0ZWI3YmQxNTEwODVkNjllNjk2MDhjM2RmY2I1MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNTg2MmVhMzFkNWViY2QzZjRkMzg3MGNlMDM1ZGQyZGI2ZWMzMzhjYjAwMzY5NzhhNWU0NmVkZWM1YWNhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyYWM2OTVlN2NlY2UyODdkNjBiMjQzOTI4NGVkYTVjMWVkYWMxNDc1Y2Y0Yzg3NDI5OGY0YzU3OGI1ZGQ3N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMDliMzE3ZmEwNDEwMDllYjMzMTcwNDgwN2MyNWQzYzA3MWZmOGNjY2VkMjQ5OTAxYzZiOWZmMTJiYThmY2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_73db05fe66f44f80b546496689a0953f",
+      "statement": "A safe-to-retry provider failure below the attempt cap completes the current attempt as failed with the retry schedule persisted in the same completion; the retry uses the next attempt number, and an exhausted safe-to-retry failure is routed to DLQ with PROVIDER_RETRY_EXHAUSTED.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/processor.ts#L650-L690",
+          "version": "repo-lines-v1:sha256:2426884f8059df4c68a88cda0da05276a3dbdae49790a1bd599a2b5b1934d16a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NDM2MjdlZDk4ZTAyYjU3OGY1MjY5Yzc2MGVlNTg0ZWU1NDJjM2UzYzlhNDQwODkxY2QxNTE2MjVhNTlkZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NTY1N2QwMzQ2Nzk2NDQ4NDJkODkyOTU2ZmY3MzA3MjAyM2NkZDE3OWQwZGI3ZTExZWY4YWI2YmI5YWRiYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNWY2MWUwODNiYmIyMzk2MjVmYzM2MjlhNDY4ZjE0YTMxNGFkYzU2ZGNiYzEwZmY3ZTViYWM3NmU5NzQ0ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlOTE4MWYyYmIxN2QxNzhiMzM3ZDE2MzE1NDIwMTFjODc0NzI3NzRmMWY0MjlmNjhlNjBhZjc2OThkNmRkNzUifQ"
+        },
+        {
+          "resource": "repo://workers/shared/retry.ts#L95-L135",
+          "version": "repo-lines-v1:sha256:1fd2fbc39f8915e3da8f19c587b08303338ee9f5f20f2c75c565fc59f177354d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzY2QzMzIwNmVkOTc3M2YwOTAyYjA4M2RjYjM4MjU1ZTVlOWRiYTUxMDhhMTJkY2I3ZmJlYzRjYzI0MDBjYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNzJlZTYxNWM3NjZjODEzNDI2ZTk5ZDc2NmZkM2Q3ZjM1NDQyNWRlYThmODk4Y2VkY2UyMjA0NzMyY2NlMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmY2JiMDJhODRlNmZlZjQ1ZDViNmNlMzFlZWRlOWVmMjUxOTA4M2ZjM2M0MDJjMjZjZDZkYjQ4NjM1YWRjM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNzBmZjg3MDE3ZmM3NGNjZWUzMDkwNzhhMTNjYTNlZTY5MDcwZDAzNzM2MmFjOWNjNTE3ZmFlNzU5Y2UyMzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9eebaf29cccc48c6a8e72a4822ce7978",
+      "statement": "Ambiguous provider failures, unclassified thrown errors, and malformed provider results are recorded as unknown and are never released or resent; a completion-store failure after a send throws IDEMPOTENCY_STORE_FAILED without releasing the claim.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/processor.ts#L700-L745",
+          "version": "repo-lines-v1:sha256:fbeb44653c37f75cebe837b19d978b75b8231c7774591b9800ee939b72be565d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNDhhZGY0ODRlNjcyZDIwYTdhMjM5NzIyNjk5OTg0NjdmZTI5ZGIyZmRlYzc0MzJiNTc1ZDFjNzZiNzJmZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhOTA5NDIyYjc4ZTA5OTFjNGExMTVjMDdjNjdjN2FjMTE0YWRiZmNjYjkxN2ExMjU0ZWZlOTk4YTE2Yjc4YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMmMwMWJiNWI5Y2U1MjZjNTIxNzA1NjY5ZmQ1OTM3NmVjOTExOWNkODM5ZTdjNWQxZDc5N2U3Nzc5MDJjNjIifQ"
+        },
+        {
+          "resource": "repo://workers/shared/retry.ts#L70-L80",
+          "version": "repo-lines-v1:sha256:70c8d58e2a3e6bcaaa806f494ead0884563b9a0fbac7ae43d6aaab33f9e7438e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkOTdmMzJmMzBjNTg2Y2QxZjY1ZGJmZmM2ZWVlZGE0YzY3MTA1YWUyM2I3ZGRlZTcxODI1YzJlNjU0NWIxNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZmRmMWE4MmZhNzZlZjU0OWFlNjc2OGVlYmEwMGNkOWU3OWIzOTZiM2IxYmMxMGM5Njc5ZjM1ZjdhZGU3YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0MzZmOTQ5ZmE2OTQxZDEzMjU1OTcwNDM4NDc3NGM4YzkzZGQwNDQwN2EzYWU2ZTdlNDQyZTVhMTk3YTQ1ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMTQ1YjMyNmMxNDlmN2VlZmQ2NTA3ZTkzM2QwYjg5YTdhOGQ5MzZiNjNjZTQ1MDg5NDhlMWVjNTMzMjYyYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb3e9aac27a84249a3788f28f029db4d",
+      "statement": "The default retry policy allows 5 attempts with a 1 s base delay, a 30 s cap, multiplier 2 and 20% jitter, and parseRetryPolicy rejects overrides outside bounds such as more than 10 attempts.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/retry.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:b5645ea3a2b1d02de30b30be81a111015b02119b34426e0a65146b93a9475bfa:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZjRhOWFiY2M4MDllNjgzZjIzZWMyZjVlMzQ0MjNiN2U5YmMyZDc5OTk3OGQxZjcwZmU1MDllNDI0YjdkOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDQzNWI1ZWM5MTJkZmZhMmNiOTNjYmZiNjQ0ODNkM2EwMThlMWU1YjUxMTIxYTljNGIyNGFkZTIyMGRjNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYTAxMTY3NzcxMTUxN2Y2YjRlYWQ0NTE2ZTBhZjkwYTg4ZGY5NTJiMzZkOTQzNWQxYzU2N2RjMzBmMmE1YjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5de1f2045b294deda2401af33b0c2f2b",
+      "statement": "External provider errors are normalized to bounded uppercase reason codes with an optional SHA-256 digest; any non-ProviderDispatchError is classified as ambiguous with PROVIDER_OUTCOME_AMBIGUOUS.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/retry.ts#L30-L95",
+          "version": "repo-lines-v1:sha256:df1e5799d393590787f17acdd91b14b531cb67da589c5c113340e26b7dcbbfe2:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOGRkNDEyMzBjNTdkMzhjMTNkMjZiMTBiMDcxNzAxMmMyNmViMmE2NDk4NDI2MzcxMDBhYzdjZmQwYjQ4NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzY2QzMzIwNmVkOTc3M2YwOTAyYjA4M2RjYjM4MjU1ZTVlOWRiYTUxMDhhMTJkY2I3ZmJlYzRjYzI0MDBjYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMmQ0MDJiZTM2ZTQ5OTllOTk5YzJmZWIyYTdkNDI0ZmFlYTQ5MGQzNGM0MzY1NzgyYjk2NzE0ZWY2ZGFlZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMWRlNWFiMGIxYzdiZDlmMDNlMTFiZjk0NmE3Y2RjOWY3NzAwMWMxZjY2M2M5ZWU0MjY2ZWRkN2ZjNjIxMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5daddbfce57640e88eb7cdd8a207d5ee",
+      "statement": "DeliveryStateWritebackClient is the only worker writer of delivery evidence; it posts only to /api/internal/delivery-state, refuses accepted and recorded as input states, caps responses at 64 KiB, and does not include tokens or response bodies in errors.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/delivery-state-client.ts#L1-L120",
+          "version": "repo-lines-v1:sha256:8c8d1168da24677887e7a651cb7003ac1a8187339111b2b929f9d5b5dd88652f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlODIwMDk2NGE5Nzg2MzU1MjJiMmFiMDkwYzY1MDY1ZDhlZjhlODVjNDczMGJiMmViMDQ2MGQzNGM2NzdkZGJiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwNjY1ZTEyYjUwNmZiNTUzZmE2YjMwYzUwYTZmNWFmNzYxNmZiYzBkZDhjMTUxNWEzMDUwMDE3NThhNGJmMzZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwNWFmMTU2NWU1ZjNiNjY0NTU3M2ZhYjNkYjcyYjc2MjYzYzNjOWYyMGE2M2JlZmU3MWZhMGU4YjA1YmZlMDkxIn0"
+        },
+        {
+          "resource": "repo://workers/shared/delivery-state-client.ts#L150-L185",
+          "version": "repo-lines-v1:sha256:24a5c8b148156d0e0a4864048bc531bceb198182d469774eda2d9a35c7317ec9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiYWU5ZGNhOWVlMWY0YWQ1ZjcxMjA0ZDcxN2JiMDZhM2FmYmY0ZWMzNDdkMGEyMjhhZGQ4NTVmNGJjNGVkNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmZjUyMjNjMTc3MmVkMzFiOTM1YmU0MGQ5MTE1YjRiZTYzNDYxMzVkY2QxODE4MjJmMGY5OGNjNTE0ZjA1N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxODg3MGE4MDQwOWY4YzRjOTk0ODA3YWY4MjU5Y2MwNGJkMGM1Y2EyZTlmMWMzYjEzZGVmMTBiMTYyNzg2ZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4122ce793e91456ba924698a978e9d51",
+      "statement": "The durable attempt-execution store is server-backed through AttemptExecutionClient posting to /api/internal/attempt-execution, and no in-process map is used as a production store.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/internal/attempt-execution/route.ts",
+          "version": "repo-file-v1:sha256:84c1801a2e123e59ba3207fd961c2ea20c1b23f685353cb52e18452cc6ec73f8"
+        },
+        {
+          "resource": "repo://workers/shared/attempt-execution-client.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:f370d9ffd574bc2e1ac5aa39974130b3e0ea4de5b5249627ec38a0bbc3b07454:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMTg0OTc5MTc5Mjc0OTJkOWQyOTY0NDkyMzkwNjZmZTg5MDU2MzE2NmQ0YWQzMDg4NjAxMmI3MWRmMzkwYTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74de75b01a544a5b847d3e0b564c6ea0",
+      "statement": "Email service startup requires PSD_EOC_EMAIL_RUNTIME_MODE=enabled, PSD_EOC_SES_PROVIDER_AUTHORIZED=true and PSD_EOC_SES_CREDENTIAL_STATUS=verified, and fails with FEATURE_DISABLED otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/service.ts#L119-L135",
+          "version": "repo-lines-v1:sha256:8206e7e86edebe10c2f43e9e46c05560f67261e24cb3c2f6135a23d6a3acc457:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YzI2NzliZDBmOGM4MmExZTk0ZGVkMTE0YjQ0NzRlNjdmOGMxOWEwMTc4MTNkYzQ2ZTMzNzZiYWEzOGViY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZDEyODRiOGMwNjE3MmI2Y2MzMjUzOTM2ZjkwNjk0OTg0YzczN2Q5ZDFmY2MwNGE2NTA3MTk5Zjk5ZjBmNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3NWI0MDI0MTViZjYzMWY4NGQwNDI0ODNjNTFkYTAwYTEyOWRmYTY2NDJmMTUyMGMyNWQ5OTI1ZjE1YWM5M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMjA3MGU4ZmE1NmE0YjA5OWRiMzM4ZDJkNDdjMjcyMjY1ZmRkODVjMGNlZmIwMTBkMmJkMmFmODRjOTE5MzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e79e184cebcb4d269d545973c2a556ef",
+      "statement": "runEmailService runs EMAIL_WORKER_CONCURRENCY (4) independent SQS poll loops in one task; a throwing loop stops its siblings, and the service rejects only after every loop has returned so the task restarts whole.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/service.ts#L30-L30",
+          "version": "repo-lines-v1:sha256:e525be447a85444c37439b61c4bfe68ff8c29bc9d28e3c7254277eccda8ee462:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTUyNWJlNDQ3YTg1NDQ0YzM3NDM5YjYxYzRiZmU2OGZmOGMyOWJjOWQyOGUzYzcyNTQyNzdlY2NkYThlZTQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTUyNWJlNDQ3YTg1NDQ0YzM3NDM5YjYxYzRiZmU2OGZmOGMyOWJjOWQyOGUzYzcyNTQyNzdlY2NkYThlZTQ2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdjZTgxMmViNjk5ZTY1YjNhZGRmNDc4MmVjZThjNTRmM2U5ZWRhNGRjMzI2MDUxM2NhNTRiNmY2N2NiZjZhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZjNzQ3NjhmYjhmNGVhZjA5YTYyYjE1ZTc2MTQ0ZDQxMDAyNmUwMGNlODVmNGMyOTk1MjZlM2I1NTBhYjc2ZSJ9"
+        },
+        {
+          "resource": "repo://workers/email/service.ts#L444-L467",
+          "version": "repo-lines-v1:sha256:cd9f2fb668690016a4c20b3671f5cbd4bc11e69502c70bfe2ee0c5d6596ec21e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZGI3NDYwODE4MmNiN2NhNGQ5ZmJhNDlhMzk0OTlhN2YzOTA3YjRlYTAzM2IxNDkyYWQ1Y2YwYmVlZWVjZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhMTJlNmE2NTgyYTQ3Y2RlMmI4YWEwMTI4MDE4ODBlNWQ5YTRkYzQ3MWM4Njg1ODFhOGU5OWNlODAzZDVjMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d40759ecc0fb4cc5991efae0073124ef",
+      "statement": "The SES adapter claims each attempt in a durable send ledger before calling SES, returns the stored outcome for a completed claim, treats raw transport or explicitly ambiguous failures as unknown, and does not release a claim after a ledger completion failure.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/ses-adapter.ts#L484-L560",
+          "version": "repo-lines-v1:sha256:4533244b68cf2f05de51e500862a51875ea46781360e059eebd0e44884dee9f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NDc0ODE0YWExNzhjYjdiMjIyOWMwYTNmNzJkZGU3YTAxMWRhOTlhZDExYmZkNTBlZTdmYmZjYmY1YWNlMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NGVjZTA5ZDJkYjIzZDc3MjhhZWIxOGI3YWJlYzE5OGM4MDJkM2U5YTg1ZThlYzNjOWU5MmMyM2VmYTg5NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOGE3ZWZlZWIxM2M0ZGI0ZjA3MDExOTFmZWVlMDJhMDgzNzIyZDZjNWZiNzNhZGJjODg1M2ZlOGZjYThiZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxN2E4ODQzZTkwYzMwOGU3ODFjMzgzYzE0NjA3Nzc4OTkwYjE0NWZmMGIxZGM5MjM3ZjdjZTE1OTU2YTQyYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_554a88025b12498e84b588877b2e9130",
+      "statement": "SES sends use a client with maxAttempts set to 1, so throttled calls become ledger retries rather than immediate SDK retries.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/aws-client.ts#L50-L60",
+          "version": "repo-lines-v1:sha256:968124487fb1e72f0e004088fb9a38fc68c6183e93ca9981a92af8c763f34823:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZTNlZWE3NDUwN2Y0NGViY2E1NzIwMmVhM2RmN2MzNGE2NzMzOTUxZDk1YjIwNDAwZDZlNDdlOThhOWI4YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNzY2ZWY1YjNmODM0YjhiODE5YjgzODA5YmJiNGE4ZjI0MDllNTZhN2RlZTE5YTUxOGQ3Yjg3YThiN2VkZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2ZjhlYmI3OWRjZWMxODI0MDcwZjFmYTUyZWU5MTMwOGIyNGUwODM1NTA1YzU4MjIwYjA2YmQ3YTBmODY3NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3M2QwZDJjMjY3MGU2NDI3OTcyYTA4OGQzOTM2NjRkMTNkNzA0NzZiMWRlMWQ2YTkyZjdmM2U5NjlmZjEyYjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9af8030530a4e2eb900cb38a16e91a9",
+      "statement": "Partner alert email (#597) is sent under the partner SES configuration set so that its bounces and complaints are recorded as partner facts rather than alert-set facts.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/ses-adapter.ts#L330-L345",
+          "version": "repo-lines-v1:sha256:39d03c9c9bf08b0d2565739ef17d66d348e197f3912e184bb15f8ec93d1023bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZDE0OTExZWU4YTY4NjJhZjNjMjhkMTA4YzNmMmQ1ZTgxOTRhZjgzMGFhYzg3ZWRiNDhhMjNmYmFkZTM4YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxMDRhZDE3OTcwOWI2YWU3ZTlhZjJmN2Q1YTA5NGFlYzJmMGEwNWZlNGNhNGQyYzdlNmE3ZjAwNDU0NTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5MWU0YWQ4ODA5ZWE2MjFjY2RiNGQwOTUyNGUwMWZjOTkzZDM2NGIwMTNmNGFhNGQxYTIxNzY5NzM3OWJiNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfc3a436f9024f0383da0945e996f63e",
+      "statement": "The email callback worker validates the SNS envelope shape and topic ARN, forwards the raw body to the server's /api/webhooks/ses route without following redirects, and deletes the SQS message only when the server answers 204; the SNS signature itself is verified by the server route using workers/email/sns-signature.ts.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/webhooks/ses/runtime.ts#L50-L60",
+          "version": "repo-lines-v1:sha256:8034fbc49b33528dbbeec61370012d84e599380173c1b0fd4d088308238026be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4Njc1MTNhYWMwOTljYTUwM2M5ZTJkM2U2YWY5NGM1NjI5MjRlNGZkNDFjYzhkNDI0Mzc2YzA5MjMwMGE2NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNmM0ZWRmOGViMDVjOTk3ZDU3OWUxNWZjNTk5ZDNlZjEzNWIyMWExNDNlNzI1N2M3NTQwNDE3MjgwYThhZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyMTMyMTIyZGIwZWRlY2Q2NTZjN2QyOGMwMjMwM2YxNGRkYzc3MDdjZjllNDk5Mjk3NTZkYWM0ZmIwZGU0ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxYzgwNTRhOTVjZmRhOTZkZmFhNjZkODg5ZGZkYmNiYTZjNDAzNmU1NGRmN2M4MThhZDVhZjc0MDI5ZDViNjcifQ"
+        },
+        {
+          "resource": "repo://workers/email/callback-service.ts#L122-L175",
+          "version": "repo-lines-v1:sha256:8b8fd6edc09957e4d2d7f82843291cc94d52394597e558e0b8ba33c6f44a3dca:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZjMxYzA4NjVjZmM3NzE2YWVlZTU3NzE4Zjg4ZDc1M2VhOTI0ZGNiZjE4NjMxZjU5ZjA0MTU4NGNlNmZmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5OTFlZWEyNmMyMjU0NjUzMzFmNjNjNjBhOWE2MzViYzY3YjUyNTdiYTY1OWUzMzUxY2NlOWJmNjMyNzg2MDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a585e77913542a3a4d53e7822ca63f2",
+      "statement": "SesEmailRuntime is dark unless an enabled mode is supplied with a durable ledger, attempt execution, evidence writer and fresh send authorizer, and queue invocations must carry the configured queue ARN and a verified SQS-source authorization.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/queue-runtime.ts#L195-L215",
+          "version": "repo-lines-v1:sha256:1250324dc478819182c608c379459624bdaf0315806206b3ac0b1dd5c6305167:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViOTljMjJiMTRiNzJlMTQ3ZjRkMDUzZTcyNzVjMGU1MDZjMTY2MWVhNTg4ZTdlMjYwMjIxZDRlYjg4N2MyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NzRlYzBmMGNiYzVmM2RlNDEyY2I4Yjg1ODFlZTgxOTMyNjU4MWZhNTc3YzJkODU1YjM4MTQ2MTFhOTk3NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNDdjYzdhNmZlYzg1NDhlMWQ4MzNhZjA0YTgwNGM0MjViM2ZkNGEyMmZhMGI1OGI3N2VjZjVhZGQ0YTAyZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMzQ2ZmI2Nzg3YjAwMzNlOTgxNWI1NDkyMTJjYTg3MGQ0OTgyNmRlYmFjYWU3NTJmYTI2OGU0NDdjMGQ4MTIifQ"
+        },
+        {
+          "resource": "repo://workers/email/runtime.ts#L60-L125",
+          "version": "repo-lines-v1:sha256:c25e26a0db3cba6a8ca4deb35ea5d2c6c8280f8c8c0c087160f86ba698f7f5b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyZDU0ZWUyZGZiY2IzNjkxYzExZTM4ZTFhMTgzMGViZmQzMjk5ZDU3MjBkM2MyNWU2N2I1N2Y2N2YzZTNmMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NDMyMGM1NDZiOGRhYjU3OTU2YzllYWYzYWM4MTcxYjYwZDIxZjRjMWIxN2JlOGJiYTAzNmUxMmQxOTViZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyZWFkZjkyNTU5ZWQyMmQ0MDE0MDgwMTg0ODgwMzY3OWJlMmU1YWYwMGVmNTcxNDU1NGQzNWFlYWIzZTc0M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMjkyZTNkZGI3NjBlNzlmYjMyZjkxODlkZTMzY2YwOWFlMDQzZDM1OWUzNDM2MWFjOWY4Yjk4NDY1Zjc1NWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f71e710277c546248fb7f12d1e2eb5fe",
+      "statement": "runSmsService runs two independent long-poll loops, one for the work queue and one for the receipt queue, so an idle queue does not delay the other, and a throwing loop fails the service only after both have returned.",
+      "evidence": [
+        {
+          "resource": "repo://workers/sms/service.ts#L790-L835",
+          "version": "repo-lines-v1:sha256:6dbccae2c376996e1815097725376a24ea3c6ce9a7938dd8e6c7ea584d4079ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZmM1ZTJiYzJhNzE5YTE1MWRhYzRmYWM2ZjEyZWI5YWMwNzAxODljZTBlZWEyZWVjMGMyMTMxYWJlYWMzY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MzRmMzM3NGQ0MTk1OGU2MTFiZWNlMmZhZDE1MzQ4YjdhZjRhNGE2OTJiNWIyNmQ0NjJkOWE2Y2U1MTc4YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYTk5MjU2OWNhMWViMmM0NDI1N2U2YTg0ZGJhNGJhNGJhYzk5MTQ0ZTY3NzI2ODg2MTI2MjkyY2NhMWJmZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZThkNzJlZDU1MGJkOWU2NDM0MTUzYjVkOWQxMTZkY2Y1ZDY4M2MyNWFiNGRhNTY2MDJhZGVjYTE3YTcxOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0eca2fe50f246c08607917f36bff5f6",
+      "statement": "SMS delivery receipts are correlated by the retained provider message ID rather than an attempt ID in the event, and events older than seven days or more than five minutes in the future are rejected.",
+      "evidence": [
+        {
+          "resource": "repo://workers/sms/delivery-events.ts#L20-L30",
+          "version": "repo-lines-v1:sha256:036fddc3e1fae14b73627bfd4569d473ab2b03552480ee5d036d13bf971d4fa8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YjZlOGU3NWYyNDBlZjc4YmIxMDMyNmNjMDk0ZmFhZTI1ZWI1YWRhMjM2ZjgzZmVjYzhjMGMyMjZkZGZjZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MTRhNGFlMWE4YzFhN2VmMmUyYzMyOGY1OTQ2YmMwNjQwMjI0YzE5MTliZDExNTEyZjFiMDdhMzUxZGU0OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMmMxYzQwNjgyNjY1YTA0NzE4MmY5N2VmNTNjYmM5ZDA3YTdiMDMxNTE4NjA2MGY4ZGU1ZWQzZDVlMzkyMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZDNkOGFmODQ1ZWQ4ZWE2NDM2NWU4MjgxZjc0Yjk0Y2QxZTdhOTFlYmI2MzZiYWQxM2Q3YjNjZTdlZmFkM2EifQ"
+        },
+        {
+          "resource": "repo://workers/sms/delivery-events.ts#L515-L545",
+          "version": "repo-lines-v1:sha256:e0bea8e7dbffd6f5b18987deed06b34698fcb05b983d7e4802241ef5dbb87891:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNGZkYmRkNDNiOGYzZWM0YmQ1OTc0NzI3NzYxNmI3NzRiNDRhZTMzM2U5ZjA1NmE2NzM5NGEyNjQ2ZjdjZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZDUzMWUyNDAyOTc0ZmQyMGMyMzE5ODNiNzNkYzhhYzE1ZDliNDgxOWZiNTA5YWQ1ZDUyZjI5MDQ3MTE5MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NDFhZjNkZTBmOTAzM2UzYzdlNDcwNjhlNWVhMzc2NzlmNWQ3ZGZiNGNkYWM1ZjIzMDM2YTZlMTliNzA4NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cf4298b98fb400db826c7fe7235353c",
+      "statement": "An SMS receipt that names no retained send and carries no attempt ID is treated as unmatched: it is deferred on a 15, 30, 60 and 120 second schedule and then acknowledged without writing evidence, and it never goes to DLQ.",
+      "evidence": [
+        {
+          "resource": "repo://workers/sms/service.ts#L30-L40",
+          "version": "repo-lines-v1:sha256:94af158c6c2e34444c378af15e46e5b44920b4732351f90fa3a39cf9748cc142:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZDVlZDUxYzMxYzFkNTJkYjJjY2IyZTQ1MmNjNWFhMzZjNGNkNTU0MzliMTBmYmIzMzU5NGUwOTNlMzAwYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmYTU5NWM3NDc2YjdlZWFiYmRkYTlmNzk5YWRhMGU3NzZiYzNkNzczZTQxNGFjOGEwNWE5NjhiYTZkNGZjNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMzJlMjNhZTBiMDUwZGYzZTMwNjUzNTkwNTY3YTdmMzYxYWM2ZWIyOTIwZDM1YWEwOGYyMWE4NjY0MzgyN2EifQ"
+        },
+        {
+          "resource": "repo://workers/sms/service.ts#L600-L640",
+          "version": "repo-lines-v1:sha256:8aeea57dc1a814804f581a70153244c0efce573befd352f7d9c1c35e0551047e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1N2IwYTVhMjBhNzNhOWJhNTQxZjZiODNkZDQ4M2FlNDM2Mjk2NzczZTVlNjk5MmQ2OWEwNmU1ZmU1MzVmM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNWU3YWIzMmM3ODE4N2MzNThmMDZkNzc2NmQwMDI2NDYxNDU3OWI1YTgxZGEzNzMzM2RjYjFmMDdiYTlkZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNDVkYzhkZjJkY2JlOTI0NjAzMzA0YTViNjFmMDQ0MzkwYWYzNTI4NGFkZGU3NGJkNmY0YmE2OTEwYzM2MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2Nzk0OWIwNmIyYzFjZWU5ZDdjOWEwODgyMGQ4MjAxODY1NDIxZDFjMGVjODcxMTJjYzU2MTY2ZjQ2MWE4OWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_696f62f2b32041879efd99080385f78b",
+      "statement": "After a provider failure with reason DESTINATION_PHONE_NUMBER_OPTED_OUT, processSmsWorkItem records the managed opt-out through the record-sms-opt-out lifecycle capability, and a failure there makes the invocation fail so a replay completes only the idempotent append.",
+      "evidence": [
+        {
+          "resource": "repo://workers/sms/worker.ts#L1-L85",
+          "version": "repo-lines-v1:sha256:34f521f6b6e3e9a94410df1f495657e7c93c9e1c1500a20479930db2823dfeae:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZDU3YmRkZWQwMTIyZmU5ZmExNTBmMTEyYzNhMjBiNTIxZDJiM2Y5NGZmZWYwZjc5ODliMzA2ZTIxMzczYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f10e6108a974e0ebc751302e7629aa2",
+      "statement": "AwsEumSmsRuntime is dark by default, constructs no network client I/O, enables provider sends only with a fresh authorizeProviderSend check, and refuses scheduled opt-out reconciliation outside enabled mode.",
+      "evidence": [
+        {
+          "resource": "repo://workers/sms/runtime.ts#L250-L345",
+          "version": "repo-lines-v1:sha256:57f0af38795842a39763c87f3c396dd9efed33b2e074ebf14cf99abb3fc17adb:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZTAzOTVhYjhjN2ViMDIzNjYxODA2ZWViYTM2MmUxM2JhMzkxNmNhNTVlYzU4NzY2NWMxODE5NTEwNTIzNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZDJmNGE1MDU1ODM4ZmQ3MzM4MjdjYzU2ZGJhNTczYjIxZDY0NGI2ZDA0MThjN2IyZTg0YmI2YjQwNTYwMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YzhhZjdhNjUyMWZlZWM0ZmU5MzQyZmIyNjhjZWU1ODRhMmRlZmNhM2I2MTI5NTkyYjgwM2Q5NTBkMTY4YzYifQ"
+        },
+        {
+          "resource": "repo://workers/sms/runtime.ts#L381-L400",
+          "version": "repo-lines-v1:sha256:72b97c444497d7f1c40125178602b981e5c856bce17c6933514288c5754e0b05:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYWE0Mjk3NzA3YmViYTVkNTAwNTI3YTg4N2U2MmRkYjM0NTg0MWMyNzY0NjllY2RjM2UwMjk3MDY5NGI1N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2MTJjZWM5ZTM0ODA4NDZhMTY2OTExZWZiNzBjYmQyNzA0OGNiOWQ5ZGM2YWI5ZmYzYjA0ZDUzYjI0NTA0NzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fb183a073404a029a7ddf4f63568417",
+      "statement": "The push service requires PSD_EOC_PUSH_PROVIDER_CUTOVER to be canonical JSON choosing expo or direct per platform, and direct selection requires PSD_EOC_DIRECT_PUSH_PROVIDER_AUTHORIZED=true with verified APNs and FCM credentials, otherwise the service fails closed.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/push-provider-cutover.ts#L1-L35",
+          "version": "repo-lines-v1:sha256:40a7bcd158736940cafabab2c98a69edbe81098de4cb0be35f5cf883baddba1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://workers/push/service.ts#L231-L262",
+          "version": "repo-lines-v1:sha256:74520cd7e4432d9bf3e0da3f1909b984cee82e64390e980ac15d9295f37c5a8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYjUzMTE5NWY3M2MxYmU4NGZlNzkxODlhMTZkMjI4YWZmNjEzYzZiMjNjNGY0ZmIzZTg1Mzk1YTFiZmNhOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NzdkMmYwMzFlOThiNWU5MTFjNWFkNGZiOWIyMTg2YTkzMjUyMmU4ZjQ2ZWU0MGJhYmZhZTNkYTAwZmMxMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3NjM3ZmM3MzBlMjBlNjM3NThkNzYyNGJjYjI2MjRjNGY2YjgzMTE5N2NlN2M4ODU5NmI2MzhiMTZlZWM4OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MGRlN2ZlMzg1MzZlNzA5NmI2MzZmZmU5NDA0YTg2YTdiMDliZmYxODBiOTIxOGNmMGY0NDY5ZDhiYjNlMDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_839fcf2f255c43f08056be6e01fb85e5",
+      "statement": "PushProviderRouter selects the worker from the endpoint's immutable provider and platform and never from token shape, and a disabled direct worker rejects with FEATURE_DISABLED.",
+      "evidence": [
+        {
+          "resource": "repo://workers/push/direct-worker.ts#L163-L200",
+          "version": "repo-lines-v1:sha256:eb03679407035cffa066fd34beda5d899e029078e71118d75d39cb2e36aa79df:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNDNhZDUxYTc4NzMyMDY0ZWU1NTlhZDBkOTE1Mjc1ZThlNTU4ZjIyOTgwOTMyNTQxZjhlMWVjN2VhZGRjN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OTE4OGNjYzZkYTEyYzU3Y2JlNDM2YjQ4NGNhYmYwNjhmY2NiMzVkMjhhN2I4ODhjYjhjOTViMGQ3YmE0OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MDNhNDdkNjQxODg4ODJkMjMxZDU3Mzc1Y2IzYjdiODE0NjY5ZmE3YmU1NjhlMmYzZjQxNWYwYzVlMDQ5ZDkifQ"
+        },
+        {
+          "resource": "repo://workers/push/service.ts#L418-L424",
+          "version": "repo-lines-v1:sha256:b449062f949675ded5cc9b874d7281167880dbfc68b38b6c2401254d4b167ff1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzOGM3ZTRiN2ZhYzczNTJkYTZmNjkyOGRhNGZjMmI4NmE3MzczODJmOTJmZTI0ZjI2MjY4ZmIxYjIyNDQ1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk3Y2EzYTNmZDNhNDU1ODAxNDBkMTNhZjEwM2QyMzA2NjA0NTJmM2Y2MWYxY2M3ZGVkOTc4NzE3ZDc5YzQ1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDIzM2RhMGYzZjhmY2FjN2U3MzI2NTNhMGViYjMxOTUzNjUzYTY4MDNiYmIxOTIyMjc0YjQ2OTk5MGJjODMwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bd6f303d1134e7bbfa0eb80892e6cf1",
+      "statement": "Before provider I/O the Expo and direct push workers check endpoint eligibility through the server's push-endpoint-eligibility route, and an endpoint whose device token is rejected by APNs or FCM (or EXPO_DEVICE_NOT_REGISTERED) is invalidated only after the failed evidence is durably recorded.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/devices/internal/push-endpoint-eligibility/route.ts",
+          "version": "repo-file-v1:sha256:a072b8fc3e260c71c72ee018e2157a707dd1cffb33e6d8bb3dd01d8d570313f7"
+        },
+        {
+          "resource": "repo://workers/push/direct-worker.ts#L100-L140",
+          "version": "repo-lines-v1:sha256:cb0f2186f108eb0087bcd20873da4b182f19a67f2652df8e15bf2b1303176cbe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjY2Y0M2YzOTNhNzMxNTFmNzk5Mjg3NzFkNGE1ZGNjNjFlMzlmODI3NjI2MTM4ZWExMzg5OGM3OWRlMjY4MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwODZhNTg1MjgzZDMzZDI5NjhjM2RmZGM0MGQzNzA3ZGZjOWQxYWNmZTg2ODA2ZjQxMTVmNGRmMjUwMTg3MGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NDliYzY2OGMwZDE1YzU0MTE2NDQ2ZWFiYWM5YzQwN2NiYzE4MWVlNjMyNTcyNGZjNGMyNzJjZTgzYjE5MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NGE2OTEyZjUxZTFjODlkYjI0OWE2N2FhYWQzYjY0YmRlMmRjNzk5ZGU1OTNjM2IxNDg4ZGFjMjAyMjNjZTgifQ"
+        },
+        {
+          "resource": "repo://workers/push/direct-worker.ts#L37-L60",
+          "version": "repo-lines-v1:sha256:20c21f0ce02843550fe13d7c3cf7168b227a96aee7423afaf9c6324ab0cc76ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMmZlMDUwNjNlZjE1Nzg0ZDZlNjMzMjNkZDRkZjQ2Mjg1Y2MzZWQzMTRmZjU1NzRjYzY0N2VkMWZiNDczNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyNzQwYzI2MGI4OThkNTdhMjU4ZmVlZDVjZjgyZjQ5YWJmY2Q3NzY5NGNjNDk2YWFiMTdkYWY1ZmQwMTg0MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMjQwMjExMzA3ZWU1Mjk4MGM5MTM4YzEyNzM1ZjgxNWVmZWVjZWJiMWQwOGYwZjY5OTExNzFhOTI4Y2ZjZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNTc0ZDI1MDU1Njk4ZWY5ZmU0ZjYzNDJmMjE0YWQ0ZWZiZDY3OTEzNjc3MzNmMTEwMDgwOGY4OWFhYjJlMDQifQ"
+        },
+        {
+          "resource": "repo://workers/push/worker.ts#L760-L800",
+          "version": "repo-lines-v1:sha256:e181c5fe99dc40c05b2af8577cd67bc1f23389f6d7e7cc910d975482b3ee138c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjYzFhMGJmOTI1ZWUxZDA4NGEzODE4MTQ4NGEyMTRhY2U2MGIxYTU3YzU5YjA4YWUyNTdjNDc0NWEyMjc1NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0M2Y4MDhhMGJlNjBjNWM3MTZiOTE1MTJjMzM1NzAyM2IyZDNmNGRhNDllMzMwNzFlNDMyNTU2Y2UzZWUzYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzMjAzNTY5NjliYjk4N2Q0MTQyNTFlZDdhZTA1ZmY2NTkyNDM5ZWY3YjU3MzYxYTg5ZTQ2NzFjODI0YWM2NWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47e46eb0a6f543a59fc14f51e077173e",
+      "statement": "Push workers never record delivered: an Expo ticket completes as provider-accepted and schedules a receipt poll, a receipt with status ok completes without delivered evidence, and the Expo and direct workers throw if an adapter returns delivered.",
+      "evidence": [
+        {
+          "resource": "repo://workers/push/direct-worker.ts#L113-L120",
+          "version": "repo-lines-v1:sha256:f4630379a7ca76abbf63e780ad61fa20dc3f811d45b226cd698ebcb44caa4af5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU4YjAwMGM4N2Y3MzdmZGFhZjgwN2UzNzQ1ODQxOTEyM2UwNjVjMDdjOGM3MTc0MTI5NjhhZjQ1NTc4MTM1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1MGJlY2YyMTA3YzQ3YzMwMzE1MTExNjg3Mzc4ZWY2ZWE5MTcwZTdkMmIxZjk4M2RmMTQ1YTE4MzI2M2ZjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE3YWZhZjg0MzM1ZjNmMTJmZDM2MzdiMTRiMTcwZDljNGE5YWZlMGYyOThlNDQ4OTFjMzg2YjJjMDZjZjIzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZiODgyNGE2ZjAyZWMyOWY4MzY5NTJlN2Q1YzQ4ODg1OTc5ZGJiZTNlZTg2Yzc0OGE5MGU4MTQzNzE4NDI1NCJ9"
+        },
+        {
+          "resource": "repo://workers/push/receipt-lifecycle.test.ts#L1304-L1335",
+          "version": "repo-lines-v1:sha256:5bad3fe93e16325d7a013d5f49500fb34517f92e4c177ef9463513d6a3027b63:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNDg0NmU2Y2I3YjY2ZTMwY2JjY2FjNmY2MzRlOWMwOTIyYzM3OTkxM2U4YmNkNTU0Zjc3ZDc0YjgwMzdhNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZGJmMmE1NDcxNDIzNWI1N2ViNjg2YjI4NDhjYTk0MjU0YjhmZmE1ZjhkZDIzMjUwZTcyYzIxOTc0ZjE3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZmFlZDVkNDgzZjJkNzVlZTJiOTRiY2JmNzc0MjIxNjI0OWNjMTFhZDk0ZThmMmUwZmRlYTU2NmQ5YWIyYzIifQ"
+        },
+        {
+          "resource": "repo://workers/push/worker.ts#L760-L790",
+          "version": "repo-lines-v1:sha256:17b428f8c570250fa1319f99673e3b7b7b1d27fff4a4f1128eddc57ebdf1e28d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZGE3ZTkzYTU1Nzg0OWFlYjhjNDRjNmZmOTA1NjRkOTcxYzE4NzAxMDVkY2EzYzI1ZDE0YzQ0NGZjODBhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0M2Y4MDhhMGJlNjBjNWM3MTZiOTE1MTJjMzM1NzAyM2IyZDNmNGRhNDllMzMwNzFlNDMyNTU2Y2UzZWUzYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkZmE1NTIzZjRhYTIzOWM1NzM3NzI2ODhmZDNiZDhiNmQ5YWNmNzk5YmE4OGYyMmUyNjRjOTk1YTAxNmU3NjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f42a6f2eabd499f8d14b577fb70e9e6",
+      "statement": "Push adapters and transports refuse only the synthetic population, and the mock Expo transport accepts only synthetic work, so staff and live partner alert push go through the real provider path.",
+      "evidence": [
+        {
+          "resource": "repo://workers/push/adapter.ts#L675-L690",
+          "version": "repo-lines-v1:sha256:71b6752194da3c6fb29a20ec022bd0adf92ee837929a08365f2de38eaddb687c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OWNhYjM4ODI1ZmZhMDRlYTQyYjViYTcyNWE2ZjcwODAzMGNhOWFlZGViYTExYzc5NjVkYTU3ODZmZjQxZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZjVhYzA0MTg2MmMyYTM5YzkxYzBjNmE3MDc1ZjMwNDhhZDVkMjdhYzg1Mzc2ODExMDE0MDRkMTYyYmM5ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNDJmNjJjZGI3YzA3Y2E4YzhmMjNjNzdmMzc1ZjgwMGZhOGY0YTE5M2E1ZDVlZTBmYjFiZGIxZThmNjJlNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxYWQyNDk0MDQzZmI4YTdhMWI3NThjYmE4MWNkYTAyOGI1MzVlOTkyOGRjNjRkN2IyY2E4ZmJiZTkwZTgxZDkifQ"
+        },
+        {
+          "resource": "repo://workers/push/mock.ts#L40-L50",
+          "version": "repo-lines-v1:sha256:f5284d67044179ff9230eb264c08896cc672dddbb40573a6a11d72b9bfc88974:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMDM5MzdjYmFjYWM0YzNlZDFlZTBmYTE5NzEzYjNjMmI1OWMzMzExYTA1ODMwNWQ0YWI5OTc1NzUxMDQ3OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNDZlMjVlYjIwYTMzZjc3NTAyYWUyMTRmN2Q2YTU3MDc5ODhlYjg4ZGY0MzBlMGZkMDJmNTk5ODRkNWI4ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4ZTViNmUzYTc0OWNkNmVhNzRjNzg5ZTRjMWQ2MDdiZDY3NzNjNDE0NDRhMjkxOTM2YWVmMWNkNmY4MTk5NTgifQ"
+        },
+        {
+          "resource": "repo://workers/push/transport.ts#L135-L145",
+          "version": "repo-lines-v1:sha256:200fa68a7ef8b30ec769396f8c523f3ecd273eb1f24c1ca4de679ed7d008c79e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NTFjZjVlZmExNmY4YmY5ODIzMzgyZjhlMzY3YTMwMTI2OGY3MjQ3YTNiMjBmYWQxYzI4ZGNlOGY3MzZjNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZTE2NDJhYjk5NzhmNWI0OTdmMGU3M2YyMjIxZTE5ZjRjNWRkOGM2NDBjNjI2NjM4MmMzODI0NTY3OTdlNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYzEyZWJmNmI3MjRjZTZkYTg1NzM5YTc1ZTYxNmYwY2QyMzgzMGI5NWNhOGNmNjVjZGQ4YzE1NTM0NzAyODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYjIwY2I1NGU1ZTMwMWQ2OGZjZGNhYTRkOWQ1YmIyOGVkZWYzZmY1MzM1ZjdkMjQyMjU2ODAyNGQ3N2U0ZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38952062b31e448f93a59e50a24b9d4f",
+      "statement": "forEachConcurrently runs at most a fixed number of recipients at once, starts no new item after one throws, and rethrows the first error, so one batch's recipients run side by side without changing error semantics.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/pacing.ts#L43-L76",
+          "version": "repo-lines-v1:sha256:556844fedae51da9f0c30641dbc5209e7604ba71f73c749411d5c16fc152d558:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZmVjNzZhMTQ3NDlhOTU2ZjEzMGI5ZjMzNzdmZGI3ZmQyZjMwODRkN2M4OWU1ZTgzOWUyOGM5YTA2MmVmNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0e83018d90c47c6b49e77ab50da7b23",
+      "statement": "createSendPacer spaces provider calls evenly so that a runtime starts no more than its configured calls per second, and the processor waits for that slot after attempted evidence and before the final authorization, releasing the claim if the wait fails.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/pacing.ts#L18-L42",
+          "version": "repo-lines-v1:sha256:26f99c0f8718237af9cd3f1d42d58b845396f9c3d9c3b0072c220c0cf79daabd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNGM5NjdjYTJkN2YyYzFkZTdlOTE2ZjkwZWY0ZDgwOGRjZmQxYzk2NjA2NDYxMDNjZmE1YTkxNDgxMmRkNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZGQxNjM4ZDU2MDY5OWJmMjFkODUzZDUxMGIxN2JmYjM2YTFiYzc5NjViMjZjYjcwMTQzZmJkNTc2ZjNkNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxOTAxYWNmZDg5NWQ4ZjFkZmM2MmUxZWEzMjQ1MWM4MjQ3MWE0ZWViN2YyMDI1YzgzYzgxZGRhMDI3NTQ4YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAifQ"
+        },
+        {
+          "resource": "repo://workers/shared/processor.ts#L605-L640",
+          "version": "repo-lines-v1:sha256:ff502610d283c2ce144029651b9d8e0db55391a751791661f374af43d744bdf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NTQ4OTM5YWNlOTE4OWMwYmRiMzljNzMyNjUwYTMxZjkzYjhkN2FjM2Q5ZDUxNmYxYmQxYTFhODU5OWRjYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzVjNzBkOTQ2MzYyNWUxMDc5ZmQ4ZmM4ZWU2MmFkMmU5MmM0MmJlYWFiZmQ4NWI3OGQ4ZTBhNDk3OWI5NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZmVjYTQxNzdmNjQ4MjcyYjRhNTRlMjg0YTkzMWNlYzFjMDQ4OWZhZmNjMGViOWQxZTRkNjQ1YjZkOTE1NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNTQ1MTU4ODU2NzU1MDQ4MzUzOWI0ZTc2YjJjOWNjYWJiYjVmMDY4Mjc3MjBiNmY1ZjI0MWFlNjhjMDI4MDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c902d0fc13e433195bfa4498010924c",
+      "statement": "The SES and AWS End User Messaging send rates are configured as 10 and 3 per second per runtime, and SMS and email send concurrency are fixed at 4 recipients per batch.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/aws-client.ts#L40-L50",
+          "version": "repo-lines-v1:sha256:47325d85bc51bd45511cf8db4de8ce86093dae50f646b2f30e777b0233cb775f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWUyMGQwOGRjZjQzZGYwYzNiYjIyOTllM2Y0OGRjOGRjNzJiMmQ1MmIyNzA1NzU2NDk4YmQ3ZTMwMjY1MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZTNlZWE3NDUwN2Y0NGViY2E1NzIwMmVhM2RmN2MzNGE2NzMzOTUxZDk1YjIwNDAwZDZlNDdlOThhOWI4YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNDAxZTdjMGRkNjdhYWIwM2E1MWNiNjQwZTZmNjc0OTIzMzYwM2FiODVkYzBhM2FlNjdhM2JjMzk5NmU4NGUifQ"
+        },
+        {
+          "resource": "repo://workers/email/queue-runtime.ts#L15-L22",
+          "version": "repo-lines-v1:sha256:e7752ac08647ecc71a23f49532e6b8b078c91d92451620a80c0802e2a91c8047:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ5ZGYzMzk0NDQ2YjNjYWViNjNlZGE0YmQwZjQwM2I3MjA3YjY3MGJiY2UxN2MwNjU2NDVlMTk3NDc4MTc2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM3NWI0MzNkMzBlMWEwMmNlNWNiZmJhYzNiOGNiZTQ2MzE5YTE1NjE1Mzc0OWYyNjllOTZmNzViOGViNjVkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNjYzkxMzQ2MmM5YWE5OGMyNWY0MDlmN2M4NDY1ZDIwMWY2MzUzY2U2OTNlMmYxMzg1NGY5ZDk4NGVmYzAxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzU0MjU5ZjdjZGE5YjViZDAyOThiZTU1ZTZlNDIwMDhhZTczZTBlZDExMmNlM2VkYWNlNmYxNDEyMTVlMGU3MCJ9"
+        },
+        {
+          "resource": "repo://workers/sms/aws-eum-client.ts#L30-L40",
+          "version": "repo-lines-v1:sha256:a6f68df9f59186613c27f4fb6ab8b3be39950a9f979478006e2ca6649435938a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzODIzMTM1ODI0MWRjMzU4ZTYzZWFkN2Y5NjM4NTBhN2ZjYWY2ZTIwOWViMTVjODMwOGRiM2U3OGE2ZGMwNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmY2YwZjY3OWRiYmEyMmI2YjljZGQ1MGQ1ZWIxYTI4ODkxNTE0NTkwN2FlZjA2ODIxNzhkNDNhOTI3Yjc0Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwM2VlY2YzZTg3YzY0Y2Q5OTdiODY0ZDIwY2VlZDNhZTI2MTdmMzhhYTk0YTQ1MmIyMzVlM2UzMzEyZjkwNWUifQ"
+        },
+        {
+          "resource": "repo://workers/sms/service.ts#L50-L56",
+          "version": "repo-lines-v1:sha256:35a4214652a17913fc09cc8b081bc52944f6f3062174d4e0e3c1ae88eaef6894:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU1YjQyNGY5OTgwYjEwZWJjYmVmZDk0NDdhYmZjOTczYjlkM2FkNmRhNmZkNzY1NDAzNGUwN2I2ZmYzZThhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ1MzkxNGYzOWMyZTE5ZGU0MDhhMjI2YjQ5NDE3ZThmNDAxODZiMDNmYjdiNzhlOWM1NTM0ZmExMTkyNDE5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZmZTdiM2QyZDYwODMzZTQzYmRmOGJiZDNhZGFhNGY1Y2FiYmM5NzRjYjY4MTE5OTMwMGVjNzc0NDdhNGMxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTVkZWQxMTQwMTc0MzNlNTcyMTE2YTM3ODVlNDhkYzk2ZjI2NGFmZjc4MzM5NTczYTJlNjY3MDEwODk2MTNlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a471c9804d54d3fba396d88570f49dd",
+      "statement": "Terminal failures are retired immediately: a message whose error declares retryable false is copied to the dead-letter queue before it is deleted from the source queue, and other failures are left to the queue redrive policy.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/service.ts#L426-L458",
+          "version": "repo-lines-v1:sha256:2371c217976a8e056e3acaa3dcbf0ad108074bf65aba34444799deaff71236dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZmZmNGU3MDA1NjQzOGYyMmRmMzM0ZTM2NTU5NDA0ZjJlZjRlM2IwYWE0ZWJhM2EyMTM0OTQzZjMzMjJlOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlYzRjZTI5OWY5NDhmOTg1MzhmMTI1ZmQzNjRlN2E0OGQ3YmFlZTMwMzkyY2NjYmUxN2M5MWUzZGYyNmE5MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZmFhZjBmOTRjYjg1N2U0ZTJmYWU2OWJhYmY3MzliMGZjMWMzODEyMmU3MTM3NzZjMDY2YzNjZjI2M2Y3YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MTFhNjJhMWZjZDI3NGI3OGZmNzIwOGY3OWMwYWRiM2M4Y2I5YTVlMTk1YmUwODA3YjI4YWFmMzZiMDhlOTEifQ"
+        },
+        {
+          "resource": "repo://workers/shared/terminal-failure.ts#L29-L83",
+          "version": "repo-lines-v1:sha256:feef3ba69a2a81d55b1217df252759a747f154e57270b14805c4f8ba0822e1ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWYyNjNjNTUzYmE2ZDViOWExZTk3NDc4MGFhNGRmZDAxNDBiYzRhMGYwOWEwYWZiZjExOGNkMDA5YTE3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZmNlOWMwZGUxZjI1YmRjM2E3MTFkYWU2ZGVkMGNhYTAzZmEwMDU3NGI1MDdjMzU5YWQ2MzExZjllZjEwZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37c7682d12c74348acd9797335f130ea",
+      "statement": "Drill copy keeps its distinct marker through workers: email renders a drill heading and keeps the drill marker in subject and body, SMS sends the exact drill body, and push drills use the PSD_EOC_DRILL category, so a drill is never rendered or transmitted as real.",
+      "evidence": [
+        {
+          "resource": "repo://workers/email/email-message.ts#L100-L115",
+          "version": "repo-lines-v1:sha256:8d70e955cc92beb9d51adf0605b3ead89ebce96cd020c5b22ac085d595631072:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwY2QyYzhlZjUzNmQxZDQxODAzZDU2ZDU2ZTIyYzE0ZGVmZGQ0M2U0NmI2ZTc2YjZjNmZkNjQ2NWE4NGRlNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3OTY2OWY3MmNkMjEwMGVlMWFmM2Q2OTM4MzhjZDlhMzM1YTIwZjRhMmJkNzU0ZGNkNGI2ZDllNjNlZDkxYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ODRiMjIxMWNkMzEyNzBjZTAzNmZhMDU5ZjY1M2MyOTVkOTczYzE3NGY4MzM2ZGVjN2Q0MzExZTc3NWUzNzIifQ"
+        },
+        {
+          "resource": "repo://workers/push/protocol.ts#L620-L630",
+          "version": "repo-lines-v1:sha256:06403b2562b3ea36f15ab73e04d76a2cca5d12bdb2fd85a90c5d52c71351c723:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGVjN2E0NjUyNWVhODBkZjYxYTc1Y2RmNWNjMDc4NGJlNjQwZjZjNjlkMGFkYzk3Mzc4NDYzMDYyZDNiMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MzA1NTQ3M2QzNDYxZjM4M2JhNjI3N2E4ZjU3NjAwNTBkM2E2OGIzYWEwMzk4NTdlZDE2YjkwZjA0YzZmOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0NjE5ZjkzODk2NWU0YWYyNjA3NWYwMWNlYjJkOGIzNmY1MGE3ODc2NzUyOWIxY2JiNTNkMjE4NGJmMjRhOGEifQ"
+        },
+        {
+          "resource": "repo://workers/sms/aws-eum-adapter.test.ts#L325-L345",
+          "version": "repo-lines-v1:sha256:d7b382e655fe81b3da06b00ecb12faa229d55f9931a0a9454bfc1293a201bcd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNGYxNTI1YjUyM2Q3YWU4MTg0N2JkNTRlMjE0YTQzNjc0MWJkODRjNmY0MzIwOTAyZTg0MTJiNThkMDBhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkOTk0ZWZkNzE1ZWQ0Y2IzOGYyMDc2NTkwZDNhNTI4NjMyN2U2ZTBjOGE4NjJjMzk1NzY4OGJkYmRiYzk3YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyYzBiY2E2ZWRiZmQ0NDBkZmE4NzczMWQ3MjFmYjNlNGMxNjE2YjU1ZTVjYTg5MzQ0MjRlMzFmOTE3YTViYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2OTEwYmRkYTE4N2U4ODQ5MzJiNmY2YzBhNTE4NWQ2MWQwYzc3ZTNjMTQ4YjllNDVjMDU0YTkwZmNkNmQ2NWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cd7f105bb284a98b2081bf70fcbbf47",
+      "statement": "Shared worker code imports no channel provider SDK; the only AWS SDK import in the shared directory is the SQS client used by terminal-failure retirement.",
+      "evidence": [
+        {
+          "resource": "repo://workers/shared/terminal-failure.ts#L19-L19",
+          "version": "repo-lines-v1:sha256:aa12990d2a2fc87204ec4d5ebc6a8e42e637fb8e380a3d512586e899fe6a3c95:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExMjk5MGQyYTJmYzg3MjA0ZWM0ZDVlYmM2YThlNDJlNjM3ZmI4ZTM4MGEzZDUxMjU4NmU4OTlmZTZhM2M5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExMjk5MGQyYTJmYzg3MjA0ZWM0ZDVlYmM2YThlNDJlNjM3ZmI4ZTM4MGEzZDUxMjU4NmU4OTlmZTZhM2M5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRlNDVhNDQwMjA4ODk0ZTk0NmZjYWI4YjAxMzE0NGJlZTIwNmJmOTdlNzdhOTZhMTE2MzUzNTBjMDJjMzQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0OGUwNWRmODkxZGM5OTdlMTczNGE1MDkwM2NhYmJkMDM3YWI4ODIwOGFhZjI5OWU4ODc3MDI0NDUxMzExYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d8f5da57c4043e2b582861e0fbe89ab",
+      "statement": "Per docs/INTEGRATIONS.md, Expo Push, Amazon SES and AWS End User Messaging SMS are live-verified, while direct APNs/FCM handoff is mocked; this register governs current readiness.",
+      "evidence": [
+        {
+          "resource": "repo://docs/INTEGRATIONS.md#L28-L50",
+          "version": "repo-lines-v1:sha256:d88e13eabc2475445e77f7adbf59d2fb59590614fb8c5569a612b336916dcfdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxODFmM2M4MjY4NzU1MTRhMGM4NmNmOTFjY2ExMzU3ODU4MDUxYjNjMTAxODY5ZWFlMDU0NzFiYzRiZGVhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNWY1NWJlNzBhODdkYjU5MjVhNzQ0YmEzOTU0MzY1NjE0MjRmN2UzNzMxMDEyZWFmM2Y4OGYwN2M1N2RkMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNDBjYzdmNDM2NzZiMjU5NDAwNDJlZWYxNzlmZWYyNTdiNWZjOWMxNTkzMjU4ZWViMDkxZGFlYWU2MzU1NjUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:07:26.159Z"
+  }
+}

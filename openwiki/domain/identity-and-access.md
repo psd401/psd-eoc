@@ -30,7 +30,7 @@ openwiki:
   validation_commands: [bun test packages/server/lib/auth/trusted-group-access.test.ts packages/server/lib/auth/sessions.test.ts]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
   - id: openwiki-source-f6d8d2317352d47afc2de551
     resource: repo://infra/src/stack/psd-eoc-stack.ts
@@ -72,7 +72,7 @@ sources:
     resource: repo://packages/server/lib/config/deployment.ts
   - id: openwiki-source-07567532871c3ceaa634e0ac
     resource: repo://packages/server/lib/config/staff-email.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Identity, sessions, roles, and facility scope
@@ -118,7 +118,7 @@ Staff sign-in path from callback to session. Refusals carry only a bounded reaso
 
 ## Who may sign in: groups and admissions
 
-Access is derived from Google Groups membership captured by the scheduled access-membership sync (`sync-access-membership` capability; `access-membership-sync.ts`, `google-access-membership.ts`, ops script `packages/server/scripts/operations/sync-access-membership.ts`). The ECS scheduled task `AccessSyncSchedule` in `infra/src/stack/psd-eoc-stack.ts` runs `cron(0 */2 * * ? *)`, every two hours. Group sources (`group_sources`) have a **purpose**: `access` (grants district-wide access), `building` (a facility's staff roster, granting `staff` at that school), or `others`. `grantedRole` is `staff` or `admin`.
+Group identifiers are not source literals: each trusted group is a stored `group_sources` row that an administrator configures, and `decideAccess` reads the active rows at sign-in. Access is derived from Google Groups membership captured by the scheduled access-membership sync (`sync-access-membership` capability; `access-membership-sync.ts`, `google-access-membership.ts`, ops script `packages/server/scripts/operations/sync-access-membership.ts`). The ECS scheduled task `AccessSyncSchedule` in `infra/src/stack/psd-eoc-stack.ts` runs `cron(0 */2 * * ? *)`, every two hours. Group sources (`group_sources`) have a **purpose**: `access` (grants district-wide access), `building` (a facility's staff roster, granting `staff` at that school), or `others`. `grantedRole` is `staff` or `admin`.
 
 `decideAccess` (`lib/auth/trusted-group-access.ts`) grants a sign-in on any one of three bases:
 

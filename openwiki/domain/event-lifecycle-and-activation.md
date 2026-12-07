@@ -39,8 +39,10 @@ openwiki:
   validation_commands: [bun test packages/server/lib/capabilities/events.test.ts]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-f3797d6b13bab046eabc34da
     resource: repo://packages/contracts/src/capability-catalog.ts
   - id: openwiki-source-9eefd17ac029a9f2130e1d7c
@@ -51,6 +53,12 @@ sources:
     resource: repo://packages/contracts/src/event.ts
   - id: openwiki-source-5cc19039a2a3fd12c19a62a0
     resource: repo://packages/contracts/src/human-only.ts
+  - id: openwiki-source-8302fb41316de36a144fcfb9
+    resource: repo://packages/contracts/src/journal.ts
+  - id: openwiki-source-95f25e2d0ea2980acce1d416
+    resource: repo://packages/server/app/(app)/events/%5Bid%5D/event-room.tsx
+  - id: openwiki-source-69f438440b093ae510f85c38
+    resource: repo://packages/server/app/(app)/start/components/activation-confirm.tsx
   - id: openwiki-source-d9f86bf25756427b854b8eff
     resource: repo://packages/server/lib/capabilities/engine.test.ts
   - id: openwiki-source-e9ba3ba5d386919c0f0cf2bc
@@ -81,7 +89,7 @@ sources:
     resource: repo://packages/server/lib/notify/default-templates.test.ts
   - id: openwiki-source-2ad8cfe482039735e52b92b1
     resource: repo://packages/server/lib/notify/render.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Event lifecycle, activation, and event room
@@ -106,7 +114,7 @@ stateDiagram-v2
   closed --> draft: reopen-as-correction
 ```
 
-Caption: `all_clear` stands for the status string `all-clear`. Each edge is a distinct audited capability (`start-event`, `all-clear-event`, `reactivate-event`, `close-event`, `reopen-as-correction`). A `join-event` does not change status; it is allowed only while the event is `active`.
+Caption: `all_clear` stands for the status string `all-clear`. Each edge is a distinct audited capability (`start-event`, `all-clear-event`, `reactivate-event`, `close-event`, `reopen-as-correction`). The `reopen-as-correction` edge does not move the closed source event; it creates a new correction event in `draft`, so the diagram's `closed --> draft` edge describes the correction record, not the source row. A `join-event` does not change status; it is allowed only while the event is `active`.
 
 - **Reopening never rewrites history.** `reopen-as-correction` takes a `closed` event and creates a new, distinct correction event in `draft` that points back at the source (`correctionOfEventId`, `correctionReason`). The source stays closed, and both records are retained.
 - **Transition evidence is append-only.** `EventTransitionSchema` (`packages/contracts/src/event.ts`) is a sequence-numbered row recording actor, invocation source, request ID, occurrence time, confirmation reference, consequence digest and targeting. Its refinements require a human actor and exactly one confirmation reference for every protected transition, and refuse a synthetic authorization on a staff transition.
@@ -175,9 +183,20 @@ Agents reach lifecycle capabilities only for synthetic targets. The `start-event
 
 `event-room.ts` (`sync-event-room`) returns the header plus an ordered, cursor-paged projection of journal entries. Clients (web `app/(app)/events/[id]/event-room-*.ts[x]`, mobile `features/event-room`) sync by cursor and reject discontinuous sequences (`fails closed instead of skipping a discontinuous journal sequence`). The header reports `viewerManagesLifecycle`: it is `true` for the viewer who manages the event and `false` for a campus participant and for a partner, who may follow and join but not end it (`event-room.database.test.ts`, `tells a campus mate the event is theirs to follow, not to end` and `tells a partner the event is theirs to follow, not to end`).
 
-The journal is append-only. Ordinary posts (`append-journal-entry`) have an input schema, `AppendJournalEntryInputSchema`, that refuses any `supersedes` value. Corrections (`correct-journal-entry`) and redactions (`redact-journal-entry`) are new entries that reference the earlier entry and sequence with `correction` or `redaction` provenance, and `buildJournalEntry` refuses a correction of a redacted or already-superseded entry and any supersession of a `system` fact. Journal posts are refused on a `draft` event, and ordinary posts are refused on a `closed` event (`assertJournalWriteState`). The read path (`projectJournalEntryForRead`) presents a redaction without destroying the source. Entry kinds: text, location, photo, system. Photos go through the [media pipeline](media-records-and-audit.md). A partner session ([partner web sign-in](partner-sign-in.md)) may follow the room, join it and post, but not start, end or correct events; the engine refuses every lifecycle capability for that session ([capability engine](../architecture/capability-engine.md#partner-sessions-and-the-allowlist)). Author display names are resolved at read time (`journal-author-names.ts`), including agent labels.
+The journal is append-only: this is a repository invariant (`AGENTS.md`: event journals are append-only, corrections are superseding entries, and history is never rewritten). Ordinary posts (`append-journal-entry`) have an input schema, `AppendJournalEntryInputSchema`, that refuses any `supersedes` value. Corrections (`correct-journal-entry`) and redactions (`redact-journal-entry`) are new entries that reference the earlier entry and sequence with `correction` or `redaction` provenance, and `buildJournalEntry` refuses a correction of a redacted or already-superseded entry and any supersession of a `system` fact. Journal posts are refused on a `draft` event, and ordinary posts are refused on a `closed` event (`assertJournalWriteState`). The read path (`projectJournalEntryForRead`) presents a redaction without destroying the source. Entry kinds: text, location, photo, system. Photos go through the [media pipeline](media-records-and-audit.md). A partner session ([partner web sign-in](partner-sign-in.md)) may follow the room, join it and post, but not start, end or correct events; the engine refuses every lifecycle capability for that session ([capability engine](../architecture/capability-engine.md#partner-sessions-and-the-allowlist)). Author display names are resolved at read time (`journal-author-names.ts`), including agent labels.
 
 **Location entries** are journal entries of kind `location` whose `LocationPayloadSchema` (`packages/contracts/src/journal.ts`) has three explicit states: `known` (latitude, longitude, an accuracy radius in metres and an optional label), `ambiguous` (a label and reason, no coordinates) and `unknown` (a reason). Coordinates are never inferred from photo EXIF, and an ambiguous or unknown location stays a first-class fact. The web room's editor (`app/(app)/events/[id]/event-room-location.tsx`) builds a draft with `locationPayloadFromDraft`, which validates it against the same schema before submission. The map is an enhancement over a permanent text equivalent: `formatLocationTextEquivalent` (`packages/server/lib/map/geometry.ts`) always states the coordinates and accuracy and that browser GPS does not establish room-level location (`GPS_PRECISION_DISCLAIMER`). `packages/server/lib/map/location-map.tsx` (`LocationMap`) renders a `known` location on an OpenStreetMap raster style that is vendored in code (`createOsmRasterStyle`, no remote style fetch). `createLocationMapGeometry` draws the accuracy circle as a 64-segment polygon around the point. If the map fails, `LocationMapBoundary` shows "Map unavailable. The complete location text remains available." In edit mode a dragged marker reports new coordinates through `onCoordinatesChange`. Focused tests: `packages/server/lib/map/geometry.test.ts` (accuracy ring, vendored style, text equivalents for all three states), `packages/server/app/(app)/events/[id]/event-room.test.tsx`, and `packages/server/lib/capabilities/event-room.database.test.ts` (redacted location payloads are omitted from pages).
+
+## Accessibility of activation, timeline and all-clear
+
+Activation, the event timeline and the all-clear control are used under pressure, so they must be operable from the keyboard alone and understandable with a screen reader. The current implementation follows that rule in these ways:
+
+- The web event-room "End event" control is a real `button` that declares `aria-haspopup="dialog"`; the all-clear confirmation is a native `dialog` labelled by its heading, Escape is routed through the dialog's cancel handler, and Escape is suppressed while a command is pending (`event-room.tsx`).
+- Lifecycle, status and recovery messages sit in polite live regions (`aria-live="polite"`, `aria-atomic="true"`), and the timeline is a labelled `ol` with `aria-label="Chronological event journal"` that reports `aria-busy` while history loads.
+- The start flow's consequence preview is a live region with `aria-busy` (`activation-confirm.tsx`), and the classification banner is labelled with its presentation label, so the real, drill or test status is announced.
+- The mobile event-room screen assigns `accessibilityRole` to its controls. Any new step in activation, timeline or all-clear must keep these properties and must not rely on colour or an icon alone (the decorative classification icon is `aria-hidden`, and the classification is also stated in text).
+
+Accessibility never relaxes the human-only boundary: an assistive-technology user is still a human actor, and automation may never start, all-clear or close a real event.
 
 ## Change guidance
 

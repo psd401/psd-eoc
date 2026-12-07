@@ -32,10 +32,12 @@ openwiki:
     - bun scripts/check-applied-migrations.ts origin/main HEAD
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-07T08:07:26.159Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
+  - id: openwiki-source-f317ee207e1653d2033c81a4
+    resource: repo://CONTRIBUTING.md
   - id: openwiki-source-afb48608afe2befba83eaadd
     resource: repo://packages/server/db/schema-enums.test.ts
   - id: openwiki-source-55c41761921534f88ad15cba
@@ -60,7 +62,7 @@ sources:
     resource: repo://packages/server/drizzle/migrations/meta/_journal.json
   - id: openwiki-source-bc9df061952283f0d572961d
     resource: repo://scripts/check-applied-migrations.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
 ---
 
 # Database schema, migrations, and append-only rules
@@ -115,8 +117,8 @@ Event journals and most operational truth are append-only, and the rule is enfor
 - Drizzle SQL files live in `packages/server/drizzle/migrations`. The journal `meta/_journal.json` has 67 entries, `0000` through `0066`, and there is exactly one `.sql` file per entry. Snapshots are kept in `meta/` for most entries but not all: some hand-written migrations, such as `0002` and `0015`–`0022`, have no snapshot, and the chain test accepts that. Generate with `bun run --cwd packages/server db:generate`; apply with `db:migrate` (`drizzle/migrate.ts` `migrateDatabase`).
 - Migrations `0059`–`0062` add the partner identity, admissions, provider sync, access review, and alert-settings tables. Migrations `0063` (the `partner` notification population, partner endpoints, and the generated `event_roster_population` column) and `0064` (partner counts and the pinned preview partner set) are the partner notification path described in [partner audience](partner-audience.md). Migration `0065` revokes UPDATE on delivery facts, and `0066` adds a partial index on `delivery_evidence(provider, provider_reference)` for receipt lookups and enables `pg_stat_statements`.
 - Migration `0000` creates the application role with `IF NOT EXISTS`; the test runner pre-creates cluster roles to avoid a parallel-shard race ([verification](../testing/verification-and-testing.md)).
-- **Never edit an applied migration, and never add a down migration.** Rules for history are enforced by two checks:
-  - `scripts/check-applied-migrations.ts <base> <head>` compares the merge base with the head. It fails when any `.sql` file under the migrations folder that the base carries is modified or deleted, and when a journal entry that exists at the base is removed or changed. Adding a migration is always allowed. The script explains that Drizzle stores a hash of each applied file and never re-checks it, so an edit would silently diverge the file from what ran. The only exception is a commit carrying a `Migration-History-Override:` trailer, which is meant for restoring a file to the text that was actually applied.
+- **Applied migrations are preserved byte-for-byte, and down migrations are never run or written.** Editing, renaming, reordering, or deleting an applied migration, or changing an existing journal entry, rewrites history. Rules for history are enforced by two checks:
+  - `scripts/check-applied-migrations.ts <base> <head>` is the guard for migration history. It compares the merge base with the head. It fails when any `.sql` file under the migrations folder that the base carries is modified or deleted, and when a journal entry that exists at the base is removed or changed. Adding a migration is always allowed. The script explains that Drizzle stores a hash of each applied file and never re-checks it, so an edit would silently diverge the file from what ran. The only exception is a commit carrying a `Migration-History-Override:` trailer, which is meant for restoring a file to the text that was actually applied.
   - `migration-chain.test.ts` guards the chain without a database. It requires journal `idx` values numbered contiguously from zero, a strictly increasing `when` timestamp for every entry (Drizzle applies a migration only when its timestamp exceeds the highest one already recorded, so a non-increasing stamp would be skipped forever), exactly one SQL file per journal entry, a snapshot for the newest entry and none beyond it, a single unbroken `prevId` chain among the snapshots present, distinct parents, and the `postgresql` dialect at snapshot version 7.
   - `migration-0049.integration.test.ts` and `capability-value-retirement.integration.test.ts` show patterns for data-rewriting and enum-retirement migrations.
 - Enum and capability lists in the database mirror the contracts catalog. Adding a capability or agent grant requires a migration extending the persisted enums (`mutationOrderAfter` / `agentGrantOrderAfter` in the catalog control insertion order) and passing `schema-enums.test.ts`. See [engine](../architecture/capability-engine.md#change-recipes).
@@ -126,7 +128,7 @@ Event journals and most operational truth are append-only, and the rule is enfor
 ## Rules for changes
 
 - Every record is retained, and the written policy prohibits any automated disposition of them (policy in `docs/ARCHITECTURE.md` records-retention section, enforced as text by `verify:docs`). Corrections are superseding rows with provenance, never edits or deletes.
-- Schema changes go in a new migration. Do not edit a migration already on the base branch, do not add a down migration, and do not reorder or renumber journal entries. Run `bun scripts/check-applied-migrations.ts origin/main HEAD` before merging.
+- Schema changes go in a new migration. Applied migrations are preserved byte-for-byte: do not edit a migration already on the base branch, do not run or add a down migration, and do not reorder or renumber journal entries. The event journal is append-only in the same way: corrections are new superseding rows. Run `bun scripts/check-applied-migrations.ts origin/main HEAD` before merging.
 - Prefer extending an existing table/file over creating parallel structures; keep contracts schemas the source of truth and map rows to contracts with `*Schema.parse` in stores.
 - Tests that need a database are named `*.database.test.ts` or `*.integration.test.ts` and read `TEST_DATABASE_URL`; they run in the full gate only. Start the synthetic DB with `bun run test:db:start`.
 - Narrow check after a schema change: the three `bun test` files in `validation_commands`, then the owning store's `*.database.test.ts`.
