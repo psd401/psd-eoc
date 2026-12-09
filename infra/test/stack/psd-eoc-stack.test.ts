@@ -543,6 +543,7 @@ describe('deployment boundary', () => {
           deploymentTarget: {
             account,
             accountAlias: 'example-district',
+            databaseVpcCidr: '198.18.0.0/24',
             monitoringRunbookBaseUrl:
               'https://operations.example.invalid/runbooks',
             region,
@@ -1218,7 +1219,7 @@ describe('minimal isolated resource shape', () => {
       properties(
         asRecord(resources.DatabaseNetworkDatabaseSubnet1Subnet13C96DD5),
       ).CidrBlock,
-    ).toBe('10.43.0.0/26'); // docs-boundary: allow (infrastructure code, 22 rule 20)
+    ).toBe('198.18.0.0/26');
     expect(resources).toHaveProperty(
       'DatabaseNetworkDatabaseSubnet2SubnetDA89C5FC',
     );
@@ -1226,7 +1227,7 @@ describe('minimal isolated resource shape', () => {
       properties(
         asRecord(resources.DatabaseNetworkDatabaseSubnet2SubnetDA89C5FC),
       ).CidrBlock,
-    ).toBe('10.43.0.64/26'); // docs-boundary: allow (infrastructure code, 22 rule 20)
+    ).toBe('198.18.0.64/26');
     expect(resources).toHaveProperty('DatabaseB269D8BB');
     expect(resources).toHaveProperty('DatabaseWriter7794273E');
 

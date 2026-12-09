@@ -89,6 +89,8 @@ const app = new App({
     'psdEoc:applicationOrigin': exampleConfiguration.applicationOrigin,
     'psdEoc:awsAccount': exampleConfiguration.account,
     'psdEoc:awsAccountAlias': exampleConfiguration.accountAlias,
+    // RFC 2544 benchmarking range: a placeholder, not a district network.
+    'psdEoc:databaseVpcCidr': '198.18.0.0/24',
     'psdEoc:awsRegion': exampleConfiguration.region,
     'psdEoc:facilities': exampleConfiguration.facilities,
     'psdEoc:displayTimeZone': exampleConfiguration.displayTimeZone,

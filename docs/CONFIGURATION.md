@@ -29,6 +29,7 @@ changing a key in code without updating this index fails `bun run verify:docs`.
 - `psdEoc:awsOperatorProfile`
 - `psdEoc:awsRegion`
 - `psdEoc:awsSsoStartUrl`
+- `psdEoc:databaseVpcCidr`
 - `psdEoc:displayTimeZone`
 - `psdEoc:facilities`
 - `psdEoc:gcpBillingAccount`

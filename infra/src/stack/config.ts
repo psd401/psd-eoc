@@ -80,6 +80,12 @@ export const IMAGE_DIGEST_SENTINEL = `sha256:${'0'.repeat(64)}`;
 export interface DeploymentTarget {
   readonly account: string;
   readonly accountAlias: string;
+  /**
+   * The Aurora VPC's address range. Tenant configuration, not code: a VPC
+   * range is network detail that standards/22 Part E keeps out of a public
+   * repository. Changing it on a deployed stack replaces the VPC.
+   */
+  readonly databaseVpcCidr: string;
   readonly monitoringRunbookBaseUrl: string;
   readonly region: string;
   readonly sesFromAddress: string;
@@ -127,6 +133,10 @@ export function readDeploymentTarget(node: {
   return Object.freeze({
     account: read('psdEoc:awsAccount', /^\d{12}$/u),
     accountAlias: read('psdEoc:awsAccountAlias', /^[a-z0-9][a-z0-9-]{1,62}$/u),
+    databaseVpcCidr: read(
+      'psdEoc:databaseVpcCidr',
+      /^(?:\d{1,3}\.){3}\d{1,3}\/(?:1[6-9]|2[0-8])$/u,
+    ),
     monitoringRunbookBaseUrl: read(
       'psdEoc:monitoringRunbookBaseUrl',
       /^https:\/\/[^\s?#]+[^\s?#/]$/u,

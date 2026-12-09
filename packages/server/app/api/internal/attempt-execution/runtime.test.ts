@@ -221,7 +221,8 @@ describe('attempt execution route', () => {
 
   test('never leaks an unexpected failure to the caller', async () => {
     const { handler } = recordingStore({
-      claim: () => Promise.reject(new Error('connection to 192.0.2.42 refused')),
+      claim: () =>
+        Promise.reject(new Error('connection to 192.0.2.42 refused')),
     });
     const response = await handler(
       post({

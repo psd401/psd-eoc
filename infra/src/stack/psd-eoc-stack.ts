@@ -186,6 +186,7 @@ export class PsdEocStack extends Stack {
       sesFromDisplayName,
       sesIdentityDomain,
       sourceRepositoryUrl,
+      databaseVpcCidr,
     } = props.deploymentTarget;
     const { sourceSha } = props;
     if (!/^[a-f0-9]{40}$/u.test(sourceSha) || /^0{40}$/u.test(sourceSha)) {
@@ -908,7 +909,7 @@ export class PsdEocStack extends Stack {
 
     const network = new ec2.Vpc(this, 'DatabaseNetwork', {
       availabilityZones: [`${region}a`, `${region}b`],
-      ipAddresses: ec2.IpAddresses.cidr('10.43.0.0/24'), // docs-boundary: allow (infrastructure code, 22 rule 20)
+      ipAddresses: ec2.IpAddresses.cidr(databaseVpcCidr),
       natGateways: 1,
       // Nothing in this stack uses the VPC default security group. Avoid the
       // CDK custom-resource Lambda that would otherwise mutate it; the Aurora
