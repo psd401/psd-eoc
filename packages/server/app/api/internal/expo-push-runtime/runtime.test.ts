@@ -183,7 +183,7 @@ describe('Expo push runtime route', () => {
 
     const unavailable = fixture({
       resolveRetry: () =>
-        Promise.reject(new Error('database 10.0.0.4 password=forbidden')),
+        Promise.reject(new Error('database 192.0.2.4 password=forbidden')),
     });
     const unavailableResponse = await unavailable.handler(
       post({ operation: 'resolve-retry', attemptId: ATTEMPT_ID }),

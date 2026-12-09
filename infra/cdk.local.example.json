@@ -11,6 +11,7 @@
   "psdEoc:awsOperatorProfile": "example-district-prod",
   "psdEoc:awsRegion": "us-east-2",
   "psdEoc:awsSsoStartUrl": "https://example-district.awsapps.com/start",
+  "psdEoc:databaseVpcCidr": "198.18.0.0/24",
   "psdEoc:displayTimeZone": "America/New_York",
   "psdEoc:facilities": [
     {

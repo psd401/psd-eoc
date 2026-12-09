@@ -221,7 +221,8 @@ describe('attempt execution route', () => {
 
   test('never leaks an unexpected failure to the caller', async () => {
     const { handler } = recordingStore({
-      claim: () => Promise.reject(new Error('connection to 10.0.4.2 refused')),
+      claim: () =>
+        Promise.reject(new Error('connection to 192.0.2.42 refused')),
     });
     const response = await handler(
       post({
@@ -232,7 +233,7 @@ describe('attempt execution route', () => {
       }),
     );
     expect(response.status).toBe(503);
-    expect(JSON.stringify(await response.json())).not.toContain('10.0.4.2');
+    expect(JSON.stringify(await response.json())).not.toContain('192.0.2.42');
   });
 
   test('is unavailable rather than open when its credential is unusable', async () => {
