@@ -135,7 +135,7 @@ export function readDeploymentTarget(node: {
     accountAlias: read('psdEoc:awsAccountAlias', /^[a-z0-9][a-z0-9-]{1,62}$/u),
     databaseVpcCidr: read(
       'psdEoc:databaseVpcCidr',
-      /^(?:\d{1,3}\.){3}\d{1,3}\/(?:1[6-9]|2[0-8])$/u,
+      /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\/(?:1[6-9]|2[0-8])$/u,
     ),
     monitoringRunbookBaseUrl: read(
       'psdEoc:monitoringRunbookBaseUrl',

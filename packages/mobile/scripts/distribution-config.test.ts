@@ -270,7 +270,11 @@ describe('mobile distribution configuration', () => {
     expect(signIn).toContain('accessibilityRole="link"');
     expect(stack).toContain('PSD_EOC_PRIVACY_CONTACT_URL');
     expect(`${policy}\n${mobileClient}\n${signIn}`).not.toContain(
-      'eoc.psd401.net', // docs-boundary: allow (public DNS record)
+      // docs-boundary: allow on the next line. eoc.psd401.net has a public DNS
+      // record, so under the public-side test in psd401/psd-dev-standards
+      // standards/22-documentation-and-knowledge.md Part E (approved 2026-12-07)
+      // it is not restricted.
+      'eoc.psd401.net', // docs-boundary: allow
     );
   });
 

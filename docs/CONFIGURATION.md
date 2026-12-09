@@ -68,6 +68,12 @@ identity, target, sender, and facility keys, it holds:
 - `psdEoc:smsSupportPhone` — the E.164 support number in SMS consent copy
 - `psdEoc:awsOperatorProfile` and `psdEoc:awsSsoStartUrl` — the AWS CLI profile
   and IAM Identity Center start URL the GCP operator tooling requires
+- `psdEoc:databaseVpcCidr` — the Aurora VPC's IPv4 range. **On a deployed
+  stack, set it to the range already deployed** (read it from the
+  `DatabaseNetwork` VPC in the console or the last synthesized template); a
+  different value makes CloudFormation replace the VPC and the database network
+  with it. Never copy the example's `198.18.0.0/24` into a deployed config. A
+  config without the key fails synthesis rather than defaulting.
 - `psdEoc:gcpBillingAccount`, `psdEoc:gcpOrganizationId`, `psdEoc:gcpProjectId`,
   `psdEoc:gcpTerraformStateBucket`, and `psdEoc:gcpTerraformAdminEmail` — the
   Google Cloud identity only the tooling under `infra/gcp` reads; it passes
