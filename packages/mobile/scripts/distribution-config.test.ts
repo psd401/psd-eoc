@@ -270,7 +270,7 @@ describe('mobile distribution configuration', () => {
     expect(signIn).toContain('accessibilityRole="link"');
     expect(stack).toContain('PSD_EOC_PRIVACY_CONTACT_URL');
     expect(`${policy}\n${mobileClient}\n${signIn}`).not.toContain(
-      'eoc.psd401.net',
+      'eoc.psd401.net', // docs-boundary: allow (public DNS record)
     );
   });
 

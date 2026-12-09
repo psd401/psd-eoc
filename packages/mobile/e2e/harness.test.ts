@@ -88,7 +88,7 @@ describe('issue-32 mobile E2E harness', () => {
       '',
       'not-a-url',
       'https://eoc.example.invalid',
-      'http://10.0.2.2:34567',
+      'http://10.0.2.2:34567', // docs-boundary: allow (Android emulator host alias)
       'http://127.0.0.1:34567/api',
       'http://127.0.0.1:34567?token=x',
     ]) {
@@ -273,7 +273,7 @@ describe('issue-32 mobile E2E harness', () => {
     expect(runner).not.toContain('android.intent.category.BROWSABLE');
     expect(runner).toContain("await maestro('push-opened-event-room.yaml')");
     expect(runner).toContain('iOS mobile E2E cannot skip the native build');
-    expect(runner).not.toContain('http://10.0.2.2:8081');
+    expect(runner).not.toContain('http://10.0.2.2:8081'); // docs-boundary: allow (Android emulator host alias)
     expect(runner.indexOf('const childEnvironment')).toBeLessThan(
       runner.indexOf('requireSyntheticMobileE2E(childEnvironment)'),
     );

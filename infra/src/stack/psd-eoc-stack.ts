@@ -908,7 +908,7 @@ export class PsdEocStack extends Stack {
 
     const network = new ec2.Vpc(this, 'DatabaseNetwork', {
       availabilityZones: [`${region}a`, `${region}b`],
-      ipAddresses: ec2.IpAddresses.cidr('10.43.0.0/24'),
+      ipAddresses: ec2.IpAddresses.cidr('10.43.0.0/24'), // docs-boundary: allow (infrastructure code, 22 rule 20)
       natGateways: 1,
       // Nothing in this stack uses the VPC default security group. Avoid the
       // CDK custom-resource Lambda that would otherwise mutate it; the Aurora
