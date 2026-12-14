@@ -20,6 +20,12 @@ openwiki:
     - packages/mobile/src/features/event-room
     - packages/mobile/src/features/sms-consent
     - packages/mobile/e2e/run.ts
+    - packages/mobile/e2e/harness.ts
+    - packages/mobile/e2e/harness.test.ts
+    - packages/mobile/e2e/flows
+    - packages/mobile/package.json
+    - packages/mobile/scripts/distribution-config.test.ts
+    - docs/INTEGRATIONS.md
     - .claude/rules/mobile.md
   symbols: [AuthController, EventRoomSyncController, EventRoomTitle, registration-controller, response-controller, start-mutation-coordinator, beginPartnerSignIn, completePartnerSignIn, isPartnerSession, signInPartnerWithPasskey, enrollPartnerPasskey, partnerPasskeyOfferFrom, nativePasskeyPort, withPartnerPasskeyAssociation]
   test_paths:
@@ -46,7 +52,7 @@ openwiki:
     - bun test packages/mobile/src
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:26.159Z
+    at: 2026-12-14T08:08:26.722Z
 sources:
   - id: openwiki-source-312c98635de59af0c05a08b2
     resource: repo://.claude/rules/mobile.md
@@ -54,6 +60,8 @@ sources:
     resource: repo://.github/workflows/mobile-e2e.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
+  - id: openwiki-source-a44d362c55971b591e98557a
+    resource: repo://docs/INTEGRATIONS.md
   - id: openwiki-source-8d0e1a363ac60bb26039d0ee
     resource: repo://packages/mobile/app.config.ts
   - id: openwiki-source-3a37ee42a6b78d0583060478
@@ -62,6 +70,8 @@ sources:
     resource: repo://packages/mobile/e2e/flows/event-room-lifecycle.yaml
   - id: openwiki-source-ddeec6f1a8d352f845578aa2
     resource: repo://packages/mobile/e2e/flows/start-drill.yaml
+  - id: openwiki-source-aaa07af09358a7f2994c8738
+    resource: repo://packages/mobile/e2e/harness.test.ts
   - id: openwiki-source-9a6cbbf175d02291d3123cd3
     resource: repo://packages/mobile/e2e/harness.ts
   - id: openwiki-source-8bab1639c87573c5f4d77225
@@ -70,6 +80,10 @@ sources:
     resource: repo://packages/mobile/e2e/run.ts
   - id: openwiki-source-988bb12a5fc4a4e0edf6454b
     resource: repo://packages/mobile/eas.json
+  - id: openwiki-source-37b91aea9de43fbef05006c8
+    resource: repo://packages/mobile/package.json
+  - id: openwiki-source-01b7357ec5cead40bc261212
+    resource: repo://packages/mobile/scripts/distribution-config.test.ts
   - id: openwiki-source-1c65c1958ef91c7ed6f9fa4d
     resource: repo://packages/mobile/src/components/partner-passkey-offer.tsx
   - id: openwiki-source-1b1cf370cfebe3611c494931
@@ -120,7 +134,7 @@ sources:
     resource: repo://packages/mobile/src/lib/start/start-mutation-store.ts
   - id: openwiki-source-d8420719e1bb97bcf4e4d9e7
     resource: repo://packages/server/lib/auth/sessions.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:26.722Z" }
 ---
 
 # Mobile app (`packages/mobile`)
@@ -138,7 +152,7 @@ One Expo SDK 57 managed app for both stores (README: `packages/mobile/README.md`
 | Event room | `src/features/event-room` (`EventRoomSyncController`, `api.ts`, `model.ts`, `native-photo.ts`, `photo-draft.ts`, `event-room-screen.tsx`) | Polls the event-room sync route (`/events/{eventId}/api` with an opaque cursor), posts journal entries and photos (EXIF stripping is server-side; see [media](../domain/media-records-and-audit.md)). The header is described in [event room title](#event-room-title). |
 | SMS consent | `src/features/sms-consent`, `src/app/(app)/text-alerts.tsx` | Calls `/api/sms-consent*`; the consent rules and disclosure are owned by [staff SMS consent](../domain/sms-consent.md), delivery by [notifications](../domain/notification-pipeline.md). |
 | Push | `src/lib/push`, `src/notifications/alert-channel.ts` | See below. |
-| Release diagnostics | `src/lib/release/update-diagnostic.ts`, `src/app/release-diagnostic.tsx` | EAS Update is `blocked` in the readiness register; builds ship embedded-only. `app.json` sets `updates.enabled` to `false` with `useEmbeddedUpdate` `true`. |
+| Release diagnostics | `src/lib/release/update-diagnostic.ts`, `src/app/release-diagnostic.tsx` | Builds ship embedded-only: `app.json` sets `updates.enabled` to `false` with `useEmbeddedUpdate` `true`. The readiness status of EAS Update is recorded in the [readiness register](../../docs/INTEGRATIONS.md#eas-update), not here. |
 
 ## Session and sign-out
 
@@ -232,6 +246,16 @@ The mobile bundle identifier, the Android package and the keychain service names
 - The SecureStore keychain services in source are `net.psd401.eoc.auth-marker`, `net.psd401.eoc.auth-vault` and `net.psd401.eoc.installation` (`src/lib/auth/secure-session-store.ts`), `net.psd401.eoc.pending-oidc` (`src/lib/auth/secure-pending-oidc-flow.ts`) and `net.psd401.eoc.start-mutation` (`src/lib/start/start-mutation-store.ts`). Renaming the two session services (`auth-marker`, `auth-vault`) signs out every installed device, because the stored session cannot be found under the new name. The other services hold transient flow or recovery state and are equally fixed; a rename orphans whatever they hold.
 - `AGENTS.md` lists these as the deliberate exceptions to its tenant-configuration rule and says not to add to that set. They are not a pattern to copy: a new deployment or fork that needs its own store identity should treat that as a separate, deliberate decision, never as a template from this app.
 
+## Distribution profiles and store state
+
+Store and release state is owned by the [operational readiness register](../../docs/INTEGRATIONS.md) and nowhere else. This page describes the configuration that produces builds and submissions; it does not restate which build is in which store. The procedures are in `docs/runbooks/release.md`, `docs/runbooks/appstore-setup.md` and `docs/runbooks/app-store-review.md`.
+
+- **Build profiles.** `eas.json` uses remote app-version and commit sourcing and requires a commit. `development` and `preview` are internal distribution builds with push registration forced off. `production` is store distribution with `autoIncrement` build numbers and push registration forced on. The Expo SDK 57 dependency set is pinned to one compatibility patch set in `package.json`, checked by `expo:check`.
+- **Submit profiles.** The `internal` Android submit targets the Play internal track with `releaseStatus` `completed` and changes not sent for review. The `production` Android submit targets the alpha track as a `draft` with changes not sent for review, so a closed-test release is staged but never released by the profile. The `production` iOS submit is routed by the App Store Connect app identifier in `eas.json`; that identifier is routing configuration only and is not an approval.
+- **Remote-update policy.** `package.json` records `psdEocReleasePolicy`: remote updates are disabled in the current runtime, re-enabling them requires a new app version and a store build, and store submission requires human approval. Push, auth, native, runtime, persistent-data-shape, start-event, human-only-action, real-drill-classification and live-provider-gate changes are listed as store-build-required change kinds.
+- **No automated submission or update.** `eas.json` has no `autoSubmit` or `groups` keys. The distribution-config test scans every package script and the `.github/workflows` and `.eas/workflows` files for `eas submit`, `eas update`, `--auto-submit` and submit job steps, and fails if any appears. Submission is a human-run step.
+- **Permission surface.** `app.json` lists Android permissions the build must block, including background and foreground-service location, activity recognition, audio recording, overlay, and external-storage read and write. Adding a permission there is a store-facing change, not an incidental one.
+
 ## Verification
 
 - Bun unit tests colocated in `src`; native Jest tests in `native-tests/*.native.tsx` (run through `bun scripts/test-mobile-native.ts` at the repo root and in the full gate; see [verification](../testing/verification-and-testing.md)).
@@ -242,8 +266,36 @@ The mobile bundle identifier, the Android package and the keychain service names
 - **Dual-platform e2e** (Maestro, synthetic only): `bun packages/mobile/e2e/run.ts ios` and `... android`. `run.ts` sets the exact synthetic fixtures (`issue-21`, `issue-32`), `PSD_EOC_E2E_SYNTHETIC_ONLY=true` and `EXPO_PUBLIC_PSD_EOC_PUSH_REGISTRATION_ENABLED=false` itself, and `requireSyntheticMobileE2E` refuses to run unless they hold. It reads the application ID from `app.json`, writes a `classification=drill` safety context, builds and installs the development client on the simulator or emulator, starts Metro on port 8081, runs the start-drill, push-open and event-room lifecycle flows, and captures a final all-clear screenshot that must exist for the run to pass. On iOS, `PSD_EOC_MOBILE_E2E_SKIP_NATIVE_BUILD` is refused because the installed client must come from the same run; a mock push never gets a token. Run both platforms for any behavior, copy, or flow change (AGENTS.md rule). CI: `.github/workflows/mobile-e2e.yml` runs both. These are conditional/expensive checks.
 - Release procedure: `docs/runbooks/release.md`, `appstore-setup.md`, `app-store-review.md`; install guides in `docs/guides/install-{ios,android}.md`. The bundle identifier and keychain service names are deliberate literals (renaming signs out installed devices).
 
+## Dual-platform e2e harness
+
+`e2e/run.ts` is the one entrypoint for the synthetic dual-platform run; `e2e/harness.ts` holds the guards it calls, and `e2e/harness.test.ts` pins them along with the Maestro flow set and the CI wiring.
+
+```mermaid
+flowchart TD
+  A[run.ts ios or android] --> B[Set exact synthetic env and require it]
+  B --> C[Read application ID from app.json]
+  C --> D[Write drill safety context]
+  D --> E[Select simulator or emulator]
+  E --> F[expo prebuild and expo run, unless skip flag on Android]
+  F --> G[Grant notifications and reverse port 8081]
+  G --> H[Start Metro on localhost 8081 and wait for status]
+  H --> I[Open dev client and run Maestro flows]
+  I --> J{All-clear screenshot exists?}
+  J -- yes --> K[Pass]
+  J -- no --> L[Fail the run]
+```
+
+- **Identity from configuration.** `mobileE2EIdentity` derives the iOS bundle identifier or Android package, the Expo URL scheme and the development scheme `exp+<slug>` from `app.json`. The harness never hard-codes an application ID.
+- **Synthetic gate.** `requireSyntheticMobileE2E` accepts only the exact fixture values and disabled push registration. `run.ts` builds its child environment before that check, so it cannot be inherited in a different shape.
+- **Flow set.** The harness test enumerates exactly twelve Maestro flows. Each derives its application ID from `APP_ID`, or from `SYSTEM_APP_ID` for the iOS notification-centre flows, and each names `PSD_EOC_E2E_SYNTHETIC_ONLY`. A flow that hard-codes an application ID fails the test.
+- **iOS specifics.** The simulator is `PSD_EOC_IOS_UDID` if set, otherwise a booted iPhone, otherwise the first available iPhone. The development-client URL is opened with at most three attempts, and each attempt is preceded by launching the installed app, so a timed-out SpringBoard dispatch is retried rather than silently accepted. The skip-native-build flag is refused on iOS because the installed client must come from the same run.
+- **Android specifics.** The emulator is `ANDROID_SERIAL` if set, otherwise the first running emulator, and its AVD name is resolved for `expo run:android`. Notifications are granted and `localhost:8081` is reversed to the host. The runner starts `MainActivity` explicitly before handing it the Metro URL, and the second intent carries no `BROWSABLE` category.
+- **Pass condition.** The run passes only if `<platform>-synthetic-all-clear.png` exists in the artifact directory. Artifacts default to `.verification/issue-32/mobile-<platform>`.
+- **Partner journey.** `e2e/partner-run.ts` is separate. It is not part of the dual-platform run and is described under [Verification](#verification).
+
 ## Change guidance
 
+- Distribution or release configuration changes (`eas.json`, `app.json` permissions, `package.json` `psdEocReleasePolicy`) must keep `scripts/distribution-config.test.ts` passing in the same change; that test is the place where these rules are stated as assertions. Do not add `eas submit`, `eas update` or `--auto-submit` to any script or workflow.
 - New server-facing call: add the contract in `packages/contracts` first, parse with the shared schema (forward-compatible parsing for lists), then client in `src/lib/api` or a feature `api.ts`.
 - Do not add platform-conditional behavior without a stated reason (keyboard insets/system fonts qualify); the path-scoped agent rule `.claude/rules/mobile.md` (committed, applies to `packages/mobile/**`) requires that reason in the PR body. Running one platform's e2e and calling it done is the drift it guards against, so verify both platforms.
 - Accessibility for activation, timeline and all-clear is required in the same PR.

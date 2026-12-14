@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c53294c4c1724054979b8f01089f0d03e2e9603c0993589d22e6ced3a4b37097",
+  "pageVersion": "sha256:00e34b2a828e10c663d859415197cfb6787b5dd8e77ee5eb9a8461a28a2c4888",
   "claims": [
     {
       "id": "claim_ae66aa4cf20f4bb597d7b68ca612902a",
@@ -489,10 +489,100 @@
           "version": "repo-lines-v1:sha256:d88e13eabc2475445e77f7adbf59d2fb59590614fb8c5569a612b336916dcfdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxODFmM2M4MjY4NzU1MTRhMGM4NmNmOTFjY2ExMzU3ODU4MDUxYjNjMTAxODY5ZWFlMDU0NzFiYzRiZGVhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNWY1NWJlNzBhODdkYjU5MjVhNzQ0YmEzOTU0MzY1NjE0MjRmN2UzNzMxMDEyZWFmM2Y4OGYwN2M1N2RkMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNDBjYzdmNDM2NzZiMjU5NDAwNDJlZWYxNzlmZWYyNTdiNWZjOWMxNTkzMjU4ZWViMDkxZGFlYWU2MzU1NjUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5d6dc64580b745dda377853449f6f633",
+      "statement": "The server route /api/internal/expo-push-runtime accepts only authenticated POST requests: it verifies the bearer credential before it reads the body or opens the durable store, returning 401 with a WWW-Authenticate challenge for a missing, short, or mismatched credential and 503 when the expected credential is unreadable.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/internal/expo-push-runtime/runtime.test.ts",
+          "version": "repo-file-v1:sha256:186aa66bc946d905ead478754a8a20d9b3b4be82e7b931b2ed81f0bcbf0da805"
+        },
+        {
+          "resource": "repo://packages/server/app/api/internal/expo-push-runtime/runtime.ts",
+          "version": "repo-file-v1:sha256:cea5573845c46faf6d4b482ddeb967877a5b345e5930101488029a8d77ddb9ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_49f8e42838014ba285c838600775bc9c",
+      "statement": "The expo-push-runtime route parses requests with the strict ExpoPushRuntimeRequestSchema discriminated union, so only the listed operations are reachable; lifecycle verbs such as start-event, extra token fields, non-UUID attempt IDs, and non-JSON content types are refused with 400 or 415, and bodies over 128 KiB are refused with 413.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/push-runtime.ts",
+          "version": "repo-file-v1:sha256:548d341cd926d4a07bc5ba9ee7841c7670e43a6355928173066c160f02994bbd"
+        },
+        {
+          "resource": "repo://packages/server/app/api/internal/expo-push-runtime/runtime.test.ts",
+          "version": "repo-file-v1:sha256:186aa66bc946d905ead478754a8a20d9b3b4be82e7b931b2ed81f0bcbf0da805"
+        },
+        {
+          "resource": "repo://packages/server/app/api/internal/expo-push-runtime/runtime.ts",
+          "version": "repo-file-v1:sha256:cea5573845c46faf6d4b482ddeb967877a5b345e5930101488029a8d77ddb9ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8c206a95f3b4f0e9152a9da17fe250f",
+      "statement": "The expo-push-runtime route maps a store-level ExpoPushRuntimeStoreError to 409 with its code, and any other store failure to a fixed-message 503, so database error text and credentials never reach the response.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/internal/expo-push-runtime/runtime.test.ts",
+          "version": "repo-file-v1:sha256:186aa66bc946d905ead478754a8a20d9b3b4be82e7b931b2ed81f0bcbf0da805"
+        },
+        {
+          "resource": "repo://packages/server/app/api/internal/expo-push-runtime/runtime.ts",
+          "version": "repo-file-v1:sha256:cea5573845c46faf6d4b482ddeb967877a5b345e5930101488029a8d77ddb9ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_c210062f6ccb41018f14bf596f6c7ce6",
+      "statement": "The expo-push-runtime worker credential must be at least 32 characters, at most 4,096, and free of whitespace, and verification requires a Bearer-prefixed value compared in constant time; a bare token without the Bearer prefix is rejected.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/app/api/internal/expo-push-runtime/runtime.test.ts",
+          "version": "repo-file-v1:sha256:186aa66bc946d905ead478754a8a20d9b3b4be82e7b931b2ed81f0bcbf0da805"
+        },
+        {
+          "resource": "repo://packages/server/app/api/internal/expo-push-runtime/runtime.ts",
+          "version": "repo-file-v1:sha256:cea5573845c46faf6d4b482ddeb967877a5b345e5930101488029a8d77ddb9ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_719610506c3144aca74d1ab04296b977",
+      "statement": "ExpoPushRuntimeClient is the Expo worker's only path to durable Expo provider-I/O, receipt, retry, and batch state. It posts the strict operations to /api/internal/expo-push-runtime with a bearer token and redirect set to error, uses a default 15-second timeout, treats 401 and 403 as retryable REQUEST_UNAUTHORIZED, maps 409 to a non-retryable CONFLICT, and treats 408, 425, 429 and 5xx as retryable.",
+      "evidence": [
+        {
+          "resource": "repo://workers/push/state-client.ts",
+          "version": "repo-file-v1:sha256:b6be2ab9900227c75e03fe126b5ab615f22e49f5feaa28ff0d604bae93b66e24"
+        }
+      ]
+    },
+    {
+      "id": "claim_e26f2c6fc562433fb185eeea68c4fd45",
+      "statement": "ExpoPushRuntime resolves a retry reference through resolve-retry, turning a not-before result into a queue visibility delay bounded to 1 through 43,200 seconds, and resolves batches in cursor-paged pages where every attempt in a page settles before any failure is reported with the collected reason codes.",
+      "evidence": [
+        {
+          "resource": "repo://workers/push/runtime.ts",
+          "version": "repo-file-v1:sha256:8bb5cc8c16bd8485772a759fb3dc45445ef6b7436d6ea754e12e9c2130988569"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ef555a91cee438893020500f8ef8f82",
+      "statement": "The push service runs due Expo receipt polls and samples the stuck-outbox count once a minute through the runtime route, logging only counts and bounded codes, and a failure in either is logged without stopping the SQS receive loop.",
+      "evidence": [
+        {
+          "resource": "repo://workers/push/service.ts",
+          "version": "repo-file-v1:sha256:afdb9b67828611ed75bd4b935ae1667dcb320eeb7b5ad3c132b76763878f1db6"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:26.159Z"
+    "at": "2026-12-14T08:08:26.722Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:969baa7bfd43f44e042df5336a80aab1c66aef6d1a25782e14bb3f6938ce8c52",
+  "pageVersion": "sha256:5db626a62bd0ce07eaed21117ed9ee13d18609b919722a4c6a74baa088273562",
   "claims": [
     {
       "id": "claim_fe275cf3e58440bdb316613ce327867d",
@@ -459,10 +459,136 @@
           "version": "repo-lines-v1:sha256:11a059533d7a229092c7289ff0b1492bccc64ab9c4f6019a23616798a89a80ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNTRhZjExYjFjNGQxNGRiNzQ3NTI1MWQ5MTFjZmEzMDI1OWY3ZjJkMzgwZWNkOTM4YThmZWI2MDBmNjY2YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMDUyNzU0MGU5Y2Q4NzZlMmQ5OTU1NTVmZWQ4MjhjNjUwNmY2ZDQ1ZjY5NWZjNmI2ZjIyOTIwYmU5YTc1MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3ZjRkZGZkZWVlMWY3OGJhNjVkODlhNzMxMjQzMTg3NzcwN2IxZWI5ZjA4ODMyMWRlN2RmNTk5NmQ0NDQ3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZmEzYmQ4MTI4NTE3ODMzYzU1NWEzYjA5NWJjZGNlOGY5NTJiNWM4NTllYmQ0M2Y5MDkwM2VkYmQ4M2ZiNzQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_12ab9828347e457f97349ed1715027ed",
+      "statement": "EAS build profiles use remote app-version and commit sourcing that requires a commit; the development and preview profiles are internal distribution builds, and the production profile is store distribution with autoIncrement build numbers and remote credentials.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/eas.json",
+          "version": "repo-file-v1:sha256:c74edf9a3f1852e32ed65316d5e8e2174c5d2423affefa97b82d54bea157b1f4"
+        },
+        {
+          "resource": "repo://packages/mobile/scripts/distribution-config.test.ts",
+          "version": "repo-file-v1:sha256:12553fad0cd4079a0ae966347a826de70f1dc1082f36ce19c2ced4bb6e33f29f"
+        }
+      ]
+    },
+    {
+      "id": "claim_a694779a8d004be59eff47abd783bf90",
+      "statement": "The EAS submit profiles route the internal Android submission to the Play internal track as completed without sending changes for review, and the production Android submission to the alpha track as a draft that is not sent for review, so the profile itself never releases a build to production users.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/eas.json",
+          "version": "repo-file-v1:sha256:c74edf9a3f1852e32ed65316d5e8e2174c5d2423affefa97b82d54bea157b1f4"
+        },
+        {
+          "resource": "repo://packages/mobile/scripts/distribution-config.test.ts",
+          "version": "repo-file-v1:sha256:12553fad0cd4079a0ae966347a826de70f1dc1082f36ce19c2ced4bb6e33f29f"
+        }
+      ]
+    },
+    {
+      "id": "claim_59a203bcca2a471ba21e52624981fb25",
+      "statement": "The package.json psdEocReleasePolicy records fail-closed remote-update policy: remote updates are disabled in the current runtime, re-enabling them requires a new app version and store build, store submission requires human approval, and push, auth, native, runtime, persistent-data-shape, start-event, human-only-action, real-drill-classification and live-provider-gate changes are store-build-required change kinds.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/package.json",
+          "version": "repo-file-v1:sha256:97744556de00d198d17e2e9da71b146985b7c507dcf9ced8b69f2b3de1144bdd"
+        },
+        {
+          "resource": "repo://packages/mobile/scripts/distribution-config.test.ts",
+          "version": "repo-file-v1:sha256:12553fad0cd4079a0ae966347a826de70f1dc1082f36ce19c2ced4bb6e33f29f"
+        }
+      ]
+    },
+    {
+      "id": "claim_eca72552bb8b43f2b0e3469663c53e4d",
+      "statement": "No package script, root script or repository workflow runs eas submit, eas update, --auto-submit or a submit job, and the eas.json profiles contain no autoSubmit or groups keys; the distribution-config test enforces this by scanning those files, so submission stays a human-run step.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/eas.json",
+          "version": "repo-file-v1:sha256:c74edf9a3f1852e32ed65316d5e8e2174c5d2423affefa97b82d54bea157b1f4"
+        },
+        {
+          "resource": "repo://packages/mobile/scripts/distribution-config.test.ts",
+          "version": "repo-file-v1:sha256:12553fad0cd4079a0ae966347a826de70f1dc1082f36ce19c2ced4bb6e33f29f"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2954418a25e47c791998d4d4ab4c32a",
+      "statement": "Mobile store and distribution readiness is recorded only in docs/INTEGRATIONS.md, and the distribution-config test requires its EAS Build and EAS Submit entries to remain live-verified and its EAS Update entry to remain blocked with remote updates disabled, so this page cites that register instead of restating store state.",
+      "evidence": [
+        {
+          "resource": "repo://docs/INTEGRATIONS.md",
+          "version": "repo-file-v1:sha256:f0823cc4400a1d12b685a133420dacda23198e27acec08f2e7b14f79a48c043d"
+        },
+        {
+          "resource": "repo://packages/mobile/scripts/distribution-config.test.ts",
+          "version": "repo-file-v1:sha256:12553fad0cd4079a0ae966347a826de70f1dc1082f36ce19c2ced4bb6e33f29f"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d729945a86c411c847d9e9110a2ff56",
+      "statement": "The Expo SDK 57 dependency set is pinned to a single compatibility patch set in packages/mobile/package.json, and the distribution-config test and the expo:check script guard against drift from it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/package.json",
+          "version": "repo-file-v1:sha256:97744556de00d198d17e2e9da71b146985b7c507dcf9ced8b69f2b3de1144bdd"
+        },
+        {
+          "resource": "repo://packages/mobile/scripts/distribution-config.test.ts",
+          "version": "repo-file-v1:sha256:12553fad0cd4079a0ae966347a826de70f1dc1082f36ce19c2ced4bb6e33f29f"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b360a403e2d414ca550807600e08526",
+      "statement": "app.json blocks Android permissions the app must not ship, including background and foreground-service location, activity recognition, audio recording, system overlay and external-storage read and write, so adding one of them is a store-facing change.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/app.json",
+          "version": "repo-file-v1:sha256:8da9559a6c32c6a247ebe5e4be4801c0037a6f7313ebf8a68a6bef2dc57e29e1"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ac463fa1626482bbb1b15ac1c8f12f4",
+      "statement": "The dual-platform e2e harness enumerates exactly twelve Maestro flows, each derives its application ID from the APP_ID or SYSTEM_APP_ID environment variable and names PSD_EOC_E2E_SYNTHETIC_ONLY, and a flow that hard-codes an application ID fails the harness test.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/e2e/flows/start-drill.yaml",
+          "version": "repo-file-v1:sha256:48e816c3eae0cb727aa953037bef43aedfba9d29028238cbedcba01432184344"
+        },
+        {
+          "resource": "repo://packages/mobile/e2e/harness.test.ts",
+          "version": "repo-file-v1:sha256:4b9542dff9ce4261a737724dcd43da8812b13d5938ff7b9eaa2b9b8718d93be8"
+        }
+      ]
+    },
+    {
+      "id": "claim_661fbdc3299b4494aa970813541ef9f2",
+      "statement": "The iOS e2e runner opens the Expo development client with at most three bounded attempts, launching the installed app before each attempt, and refuses the skip-native-build flag on iOS; the Android runner starts MainActivity explicitly before handing it the Metro development URL and sends the second intent without a BROWSABLE category.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/e2e/harness.test.ts",
+          "version": "repo-file-v1:sha256:4b9542dff9ce4261a737724dcd43da8812b13d5938ff7b9eaa2b9b8718d93be8"
+        },
+        {
+          "resource": "repo://packages/mobile/e2e/harness.ts",
+          "version": "repo-file-v1:sha256:2ca4c22dee3ba0d56c055723b30da80a5adc7623a403050ce2df840f2421d1cd"
+        },
+        {
+          "resource": "repo://packages/mobile/e2e/run.ts",
+          "version": "repo-file-v1:sha256:ef42963bea8051c7929f23cc35f45b34b30846aa623913dedd61a115d87aaaff"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:26.159Z"
+    "at": "2026-12-14T08:08:26.722Z"
   }
 }

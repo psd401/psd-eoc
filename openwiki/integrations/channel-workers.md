@@ -29,7 +29,13 @@ openwiki:
     - workers/push/worker.ts
     - workers/push/direct-worker.ts
     - workers/push/receipt-lifecycle.ts
-  symbols: [WorkerAttemptProcessor, AttemptIdempotentProviderAdapter, AttemptExecutionStore, parseWorkerBatchMessage, parseWorkerAttemptWorkItem, DeliveryStateWritebackClient, DEFAULT_RETRY_POLICY, SesEmailRuntime, SesV2EmailAdapter, AwsEumSmsRuntime, processSmsWorkItem, SmsDeliveryEventProcessor, ExpoPushWorker, PushProviderRouter, DirectPushWorker, runEmailService, runSmsService, runExpoPushService, EMAIL_WORKER_CONCURRENCY, EMAIL_BATCH_SEND_CONCURRENCY, SMS_SEND_CONCURRENCY, createSendPacer, forEachConcurrently, retireMessage, isTerminalFailure]
+    - workers/push/runtime.ts
+    - workers/push/state-client.ts
+    - packages/server/app/api/internal/expo-push-runtime/route.ts
+    - packages/server/app/api/internal/expo-push-runtime/runtime.ts
+    - packages/server/lib/notify/expo-push-runtime-store.ts
+    - packages/contracts/src/push-runtime.ts
+  symbols: [WorkerAttemptProcessor, AttemptIdempotentProviderAdapter, AttemptExecutionStore, parseWorkerBatchMessage, parseWorkerAttemptWorkItem, DeliveryStateWritebackClient, DEFAULT_RETRY_POLICY, SesEmailRuntime, SesV2EmailAdapter, AwsEumSmsRuntime, processSmsWorkItem, SmsDeliveryEventProcessor, ExpoPushWorker, ExpoPushRuntime, ExpoPushRuntimeClient, PushProviderRouter, DirectPushWorker, runEmailService, runSmsService, runExpoPushService, EMAIL_WORKER_CONCURRENCY, EMAIL_BATCH_SEND_CONCURRENCY, SMS_SEND_CONCURRENCY, createSendPacer, forEachConcurrently, retireMessage, isTerminalFailure, createExpoPushRuntimeRouteHandler, ExpoPushRuntimeStoreError]
   test_paths:
     - workers/shared/processor.test.ts
     - workers/shared/retry.test.ts
@@ -49,7 +55,9 @@ openwiki:
     - workers/push/direct-worker.test.ts
     - workers/push/receipt-lifecycle.test.ts
     - workers/push/service.test.ts
+    - workers/push/runtime.test.ts
     - workers/push/provider-comparison.test.ts
+    - packages/server/app/api/internal/expo-push-runtime/runtime.test.ts
   invariants:
     - Workers never mutate events and never receive destinations over SQS; endpoints come from the batch's pinned roster snapshot.
     - ChannelAttempt id is unique per (batchId, endpointId, attemptNumber) and is the provider idempotency key.
@@ -59,16 +67,23 @@ openwiki:
   validation_commands:
     - bun test workers/shared
     - bun test workers/email workers/sms workers/push
+    - bun test packages/server/app/api/internal/expo-push-runtime
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:26.159Z
+    at: 2026-12-14T08:08:26.722Z
 sources:
   - id: openwiki-source-a44d362c55971b591e98557a
     resource: repo://docs/INTEGRATIONS.md
+  - id: openwiki-source-f8cab00eb4f8c16a59021245
+    resource: repo://packages/contracts/src/push-runtime.ts
   - id: openwiki-source-e8df24a43dc49fcdd4c625f5
     resource: repo://packages/server/app/api/devices/internal/push-endpoint-eligibility/route.ts
   - id: openwiki-source-d51e933abb68c29fb27def0a
     resource: repo://packages/server/app/api/internal/attempt-execution/route.ts
+  - id: openwiki-source-228398826d992bc11d7bd0b7
+    resource: repo://packages/server/app/api/internal/expo-push-runtime/runtime.test.ts
+  - id: openwiki-source-7c8a3b47001f537ee500cc8a
+    resource: repo://packages/server/app/api/internal/expo-push-runtime/runtime.ts
   - id: openwiki-source-4b18ec80b70406acd9cdd24f
     resource: repo://packages/server/app/api/webhooks/ses/runtime.ts
   - id: openwiki-source-75a62e45ab1874905b69f789
@@ -97,8 +112,12 @@ sources:
     resource: repo://workers/push/protocol.ts
   - id: openwiki-source-81763a371b3be285dcb0add2
     resource: repo://workers/push/receipt-lifecycle.test.ts
+  - id: openwiki-source-a865c36d4f278159caa99108
+    resource: repo://workers/push/runtime.ts
   - id: openwiki-source-018584a58be51003fc767c43
     resource: repo://workers/push/service.ts
+  - id: openwiki-source-84310b0f0deb725d4f523450
+    resource: repo://workers/push/state-client.ts
   - id: openwiki-source-be42fc722b2001bf19d30909
     resource: repo://workers/push/transport.ts
   - id: openwiki-source-85f33f0aab37556b39893fd4
@@ -133,7 +152,7 @@ sources:
     resource: repo://workers/sms/service.ts
   - id: openwiki-source-e1ac1af508ce76e0f7ed0811
     resource: repo://workers/sms/worker.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:26.722Z" }
 ---
 
 # Channel workers (`workers/`)
@@ -168,7 +187,7 @@ Each channel runs as a long-polling ECS service whose entrypoint is a `run*Servi
 | --- | --- | --- | --- | --- |
 | Email | `email/service.ts` (`runEmailService`), `queue-runtime.ts` (`EmailQueueRuntime`), `runtime.ts` (`SesEmailRuntime`), `ses-adapter.ts` (`SesV2EmailAdapter`) | Batch queue, carrying a raw batch or an `ses-email-attempt-reference` retry | SES v2 `SendEmail` through `aws-client.ts`, guarded by a durable send ledger | Callbacks arrive through a separate SNS-to-SQS consumer, `callback-service.ts`. |
 | SMS | `sms/service.ts` (`runSmsService`), `runtime.ts` (`AwsEumSmsRuntime`), `worker.ts` (`processSmsWorkItem`), `aws-eum-adapter.ts`, `delivery-events.ts`, `opt-out.ts` | Work queue (batches, `sms-attempt-reference` retries, opt-out reconciliation messages) and a separate receipt queue fed by EventBridge delivery events | AWS End User Messaging SMS (single-attempt client, see pacing below) | Delivery truth comes from EventBridge receipts; STOP and managed opt-outs are recorded through the lifecycle capability. |
-| Push, Expo | `push/service.ts` (`runExpoPushService`), `runtime.ts` (`ExpoPushRuntime`), `worker.ts` (`ExpoPushWorker`), `adapter.ts` (`LedgeredExpoPushAdapter`), `receipt-lifecycle.ts` (`ExpoReceiptLifecycle`) | Push queue (batches and `expo-push-attempt-reference` retries); receipt polls run from the same service loop once a minute | Expo Push send and receipt APIs | Ticket acceptance is `provider-accepted`; receipts confirm Expo handoff, not device arrival. |
+| Push, Expo | `push/service.ts` (`runExpoPushService`), `runtime.ts` (`ExpoPushRuntime`), `worker.ts` (`ExpoPushWorker`), `adapter.ts` (`LedgeredExpoPushAdapter`), `receipt-lifecycle.ts` (`ExpoReceiptLifecycle`) | Push queue (batches and `expo-push-attempt-reference` retries); receipt polls run from the same service loop once a minute | Expo Push send and receipt APIs; durable Expo state through the server's `expo-push-runtime` route | Ticket acceptance is `provider-accepted`; receipts confirm Expo handoff, not device arrival. |
 | Push, direct | `push/direct-worker.ts` (`DirectPushWorker`, `PushProviderRouter`), `direct-adapter.ts` (`LedgeredDirectPushAdapter`), `apns-transport.ts`, `fcm-transport.ts` | Same push queue; routed by endpoint | APNs HTTP/2 and FCM HTTP v1, selected per platform by cutover | Handoff only; the worker never creates Expo receipts or delivery truth. |
 
 Two SQS message shapes recur across channels. A batch message is the raw canonical `DispatchBatch`, with no wrapper. A reference message names one retained `ChannelAttempt` to continue after a retry delay. Retries never reuse an ID: the reference points to a new attempt the server has already created.
@@ -278,6 +297,8 @@ Message-level failures are handled in `shared/terminal-failure.ts`. An error is 
 
 **Eligibility and invalidation.** Before provider I/O, both the Expo and direct workers ask the server's `/api/devices/internal/push-endpoint-eligibility` route whether the endpoint is still eligible. Missing or stale truth denies the send. Endpoint invalidation is written through `/api/devices/internal/push-token-invalidation`: a direct worker invalidates the endpoint only after the `failed` evidence for `APNS_BAD_DEVICE_TOKEN`, `APNS_UNREGISTERED`, `FCM_INVALID_ARGUMENT`, or `FCM_UNREGISTERED` is durably recorded, and an Expo worker does the same for `EXPO_DEVICE_NOT_REGISTERED`.
 
+**Expo durable state.** `ExpoPushRuntime` (`push/runtime.ts`) is the queue orchestration for Expo push and keeps no durable state of its own. Provider-I/O claims and completions, receipt schedules and due-receipt claims, receipt decisions, retry schedules, batch pages, and retry resolution all go through `ExpoPushRuntimeClient` (`push/state-client.ts`) to `POST /api/internal/expo-push-runtime`. That server route is a worker-only persistence boundary. It checks the bearer credential before it reads the body or opens the store, accepts only the operations in `ExpoPushRuntimeRequestSchema` (`packages/contracts/src/push-runtime.ts`), maps a store-level conflict to `409` with its code, and answers any other store failure with a fixed-message `503` so database detail never leaves the server. The worker reads each retry reference through `resolve-retry`: a not-before result becomes a queue visibility delay of 1 to 43,200 seconds. A batch is resolved in cursor-paged pages; every attempt in a page settles before any failure is reported, and the reported error carries the collected codes rather than a bare `ATTEMPT_FAILED`. Once a minute the push service runs due receipt polls and samples the stuck-outbox count through the same route, logging only counts and bounded codes; a failure in either is logged and does not stop the receive loop.
+
 **Expo tickets and receipts.** An accepted Expo ticket completes as `provider-accepted` and schedules a receipt poll. `ExpoReceiptLifecycle` polls receipts first after 15 minutes, with bounded retries and a 23-hour-45-minute horizon. A receipt with status `ok` completes the attempt without writing `delivered` evidence, because Expo exposes no device-level delivery signal. `ExpoPushWorker` throws if an adapter ever returns `delivered`.
 
 **Direct APNs and FCM.** `DirectPushWorker` shares the attempt processor with `LedgeredDirectPushAdapter`. APNs and FCM handoffs are `provider-accepted` at most; the direct worker also refuses any `delivered` outcome. APNs uses an ES256 JWT credential refreshed well inside its one-hour limit; FCM uses an OAuth access token refreshed with a five-minute skew.
@@ -312,6 +333,7 @@ Real and drill copy must stay distinct through every boundary. A drill must neve
 - Email poll loops run side by side. Separate queue messages never share an attempt, and each attempt is claimed under a lease. A receive failure in one loop fails the whole email task.
 - Every SMS and SES send waits for its runtime's pacer before the final authorization, never between that check and the provider call.
 - Shared worker code contains no channel provider SDK. Dev and CI adapters are mocks that fail closed.
+- The Expo worker's durable provider-I/O, receipt, retry, and batch state is reached only through the bearer-authenticated `expo-push-runtime` route. A request without a valid `Bearer` credential, a lifecycle verb, a token field, or an extra field is refused before any store is opened.
 
 ## Provider readiness and activation
 
@@ -323,6 +345,7 @@ Provider-live validation is an external, human-run integration (see `docs/runboo
 
 - **New or changed provider adapter.** Implement `AttemptIdempotentProviderAdapter`, keep SDK use inside the channel directory, add a mock, and satisfy the "Minimum channel-worker tests" list in `workers/README.md`: duplicate delivery, crash replay, retry cap to DLQ, `unknown`, and drill marker retention. Declare idempotency only if the provider or a durable ledger really provides it.
 - **Changing batch or evidence shape.** Change contracts first (`notification.ts`, `email-runtime.ts`, `sms-runtime.ts`, `push-runtime.ts`), then server stores in `packages/server/lib/notify/*-runtime-store.ts` and internal routes under `packages/server/app/api/internal/`, then the workers.
+- **Expo push runtime route.** Change the operation list in `packages/contracts/src/push-runtime.ts` first, then `packages/server/app/api/internal/expo-push-runtime/runtime.ts`, `packages/server/lib/notify/expo-push-runtime-store.ts`, and `workers/push/state-client.ts`. Keep `packages/server/app/api/internal/expo-push-runtime/runtime.test.ts` in step: it pins authentication before parsing, the strict operation set, the `400`/`415`/`409`/`503` mapping, and the credential rules that the worker client depends on. Run it with `bun test packages/server/app/api/internal/expo-push-runtime`.
 - **Callback or receipt changes.** The signature boundary is on the server route, so changes to SNS verification belong in `workers/email/sns-signature.ts` and the server webhook route together. Receipt correlation changes must keep the message-ID rule and the unmatched-receipt deferral.
 - **Email polling.** Change `workers/email/service.test.ts`, describe `email service loop`. "works on several queued batches at once" asserts that `EMAIL_WORKER_CONCURRENCY` batches are in flight together; "stops every loop and fails when one receive fails" asserts that sibling loops stop and the rejection reaches the caller.
 - **Send concurrency or pacing.** Check `workers/shared/pacing.test.ts`; the "sends to several recipients of one batch at once" tests in `workers/sms/service.test.ts` and `workers/email/queue-runtime.test.ts`; and the pacing-order tests in `workers/shared/processor.test.ts` ("waits for the provider rate slot before the final authorization", "a failed rate wait releases the claim and sends nothing").
