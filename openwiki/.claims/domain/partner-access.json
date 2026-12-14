@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:63136e07bba3d06b06cb3513c175d0c0b6bbaf31443ae0aa4f8740ab16556a5e",
+  "pageVersion": "sha256:6f169aa35d8fbb14f5a0b55e9a37e34723b6cd006c5fb9eda2fc08d8e94d3e37",
   "claims": [
     {
       "id": "claim_920c98374c7044f9bbbefa65ee592088",
@@ -216,7 +216,7 @@
       "evidence": [
         {
           "resource": "repo://infra/src/stack/psd-eoc-stack.ts",
-          "version": "repo-file-v1:sha256:467234da95600afe610bba6e9d4cfd3afa8d02ce82ecce2c54f9fd16a9364f47"
+          "version": "repo-file-v1:sha256:66ee496c3e84e2744505f74c80e57bbc950573573bbd0d5e2b9e7610367bbbf2"
         }
       ]
     },
@@ -240,7 +240,7 @@
       "evidence": [
         {
           "resource": "repo://infra/src/stack/psd-eoc-stack.ts",
-          "version": "repo-file-v1:sha256:467234da95600afe610bba6e9d4cfd3afa8d02ce82ecce2c54f9fd16a9364f47"
+          "version": "repo-file-v1:sha256:66ee496c3e84e2744505f74c80e57bbc950573573bbd0d5e2b9e7610367bbbf2"
         }
       ]
     },
@@ -292,7 +292,7 @@
         },
         {
           "resource": "repo://infra/src/stack/psd-eoc-stack.ts",
-          "version": "repo-file-v1:sha256:467234da95600afe610bba6e9d4cfd3afa8d02ce82ecce2c54f9fd16a9364f47"
+          "version": "repo-file-v1:sha256:66ee496c3e84e2744505f74c80e57bbc950573573bbd0d5e2b9e7610367bbbf2"
         }
       ]
     },
@@ -323,6 +323,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-14T08:08:26.722Z"
   }
 }

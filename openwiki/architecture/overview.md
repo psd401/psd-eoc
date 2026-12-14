@@ -13,18 +13,20 @@ openwiki:
     - The four human-only actions are never reachable by automation.
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:26.159Z
+    at: 2026-12-14T08:08:26.722Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
   - id: openwiki-source-e8e61d605125cac4d909755e
     resource: repo://docs/ARCHITECTURE.md
-  - id: openwiki-source-a44d362c55971b591e98557a
-    resource: repo://docs/INTEGRATIONS.md
   - id: openwiki-source-39c5b1eb7f5ccde28f75001e
     resource: repo://infra/lambda/delivery-router/index.mjs
+  - id: openwiki-source-862443b88cee5adeb9e4ba55
+    resource: repo://infra/README.md
   - id: openwiki-source-f6d8d2317352d47afc2de551
     resource: repo://infra/src/stack/psd-eoc-stack.ts
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
   - id: openwiki-source-f3797d6b13bab046eabc34da
     resource: repo://packages/contracts/src/capability-catalog.ts
   - id: openwiki-source-9eefd17ac029a9f2130e1d7c
@@ -73,7 +75,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-f779bc63032065a704cb1bdf
     resource: repo://workers/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:26.722Z" }
 ---
 
 # PSD EOC architecture overview
@@ -82,7 +84,7 @@ PSD EOC is an open-source emergency notification and operations platform for sch
 
 ## Workspaces and what each owns
 
-Bun workspaces (`package.json`: `packages/*`, `workers`, `infra`, `infra/gcp`, `infra/lambda/*`, `scripts`, `scripts/ops*`). Ownership table follows `docs/ARCHITECTURE.md`, verified against the tree.
+Bun workspaces (`package.json`: `packages/*`, `workers`, `infra`, `infra/gcp`, `infra/lambda/*`, `scripts`, `scripts/ops`, `scripts/ops/*`). The root package is private and pins `bun@1.4.2`. Ownership table follows `docs/ARCHITECTURE.md`, verified against the tree.
 
 | Workspace | Owns | Must not own | Wiki page |
 | --- | --- | --- | --- |
@@ -186,12 +188,12 @@ No agent, script, scheduled job, webhook, link preview, or test may start a real
 
 - Migration 0000 first attached a `BEFORE DELETE` guard, `psd_eoc_reject_delete`, to every public table. Migration 0029 (`0029_drop_blanket_delete_ban`) removed that blanket guard and drops the function, because it had stranded a production deployment by blocking removal of a bad configuration row. Append-only protection is therefore now targeted: specific immutability triggers on retained record tables, not a database-wide DELETE ban ([migration 0000](../../packages/server/drizzle/migrations/0000_youthful_captain_stacy.sql), [migration 0029](../../packages/server/drizzle/migrations/0029_drop_blanket_delete_ban.sql)).
 - Event lifecycle fields are the only ones a trigger lets change after creation: status, the pinned roster snapshot, and the activation, all-clear, reactivation, and close timestamps and authorization. Corrections are superseding entries rather than edits.
-- Applied migrations are never edited and no down migration is written. `AGENTS.md` states this policy.
+- Applied migrations are preserved byte-for-byte and no down migration is run or written; `AGENTS.md` states this policy.
 - The records-retention policy in `docs/ARCHITECTURE.md` is `record-retention: all`, with automated disposition, deletion, purge, retention timers, lifecycle rules, and down migrations all prohibited. Until a separately approved disposition design exists, every event, journal entry, audit fact, delivery fact, and export is retained.
 
 ### Deny by default, scoped by role and facility
 
-Every capability is authorized on the server, scoped by role and facility. The engine checks the principal kind and the request source against the capability's invocation policy before any handler runs, and a partner session may execute only the partner allowlist, refused with the same generic `CAPABILITY_INVOCATION_DENIED` any other principal receives ([engine](../../packages/server/lib/capabilities/engine.ts)). A facility outside the caller's scope is refused with `CAPABILITY_SCOPE_DENIED`. Client visibility is never an authorization control.
+Every capability is authorized on the server, scoped by role and facility. The engine checks the principal kind and the request source against the capability's invocation policy before any handler runs, and a partner session may execute only the partner allowlist (`PARTNER_CAPABILITY_IDS` in `packages/contracts/src/partner-capabilities.ts`), refused with the same generic `CAPABILITY_INVOCATION_DENIED` any other principal receives ([engine](../../packages/server/lib/capabilities/engine.ts)). Partners sign in through their own identity provider and never hold a staff role, so partner access never widens the staff capability set ([docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md), "Partner access"). A facility outside the caller's scope is refused with `CAPABILITY_SCOPE_DENIED`. Client visibility is never an authorization control.
 
 ### Staff data only, no real data in the repository
 
@@ -210,7 +212,7 @@ Provider acceptance, delivery, and human receipt are separate facts. `provider-a
 
 ### Deployment authority
 
-Deployment follows psd-dev-standards 08. The CDK stack deploys only by a human's local `cdk deploy`, and no workflow deploys it. Terraform applies only from CI behind the GitHub `production` environment approval; that pipeline is built and has run against production several times (2026-10-24 partly; 2026-11-01 failing at pool creation, then creating the partner user pool, per the readiness register) ([infrastructure](../operations/infrastructure.md#deploy-model-and-ordering), [Terraform state bootstrap and CI](../operations/terraform-ci-pipeline.md)).
+Deployment follows psd-dev-standards 08. The CDK stack deploys only through one human-run command, `bun run --cwd infra deploy -- PsdEoc`, from a locally authenticated, short-lived AWS session; no workflow deploys it, and agents prepare the pinned worktree and `cdk diff` but never run the deploy ([infra README](../../infra/README.md)). Terraform roots are meant to apply only from CI behind the GitHub `production` environment approval, through an OIDC role pinned to that environment. Per `infra/README.md`, that pipeline is phase 1 of the migration plan and does not exist yet, so nothing applies the stateful Terraform root today. Current deployed state is kept only in the readiness register, not in this page ([infrastructure](../operations/infrastructure.md#deploy-model-and-ordering), [Terraform state bootstrap and CI](../operations/terraform-ci-pipeline.md)).
 
 Inside the stack, the database cluster and the delivery path are defined as follows. The stack creates an Aurora `DatabaseCluster`, one SQS queue pair per channel (delivery, SMS, SMS receipt, push, plus the email pair), each with a dead-letter queue and SQS-managed encryption, and the `DeliveryRouter` Lambda with reserved concurrency of 5, a batch size of 10, and `reportBatchItemFailures` enabled ([stack](../../infra/src/stack/psd-eoc-stack.ts)). The App Runner service that serves the application is defined in the same stack.
 
@@ -218,4 +220,4 @@ Inside the stack, the database cluster and the delivery path are defined as foll
 
 - Start with the page for the area, then `packages/contracts/src` for the schema.
 - A new cross-package capability touches: contracts schema and `capability-catalog.ts` → server registration/handler → route in `packages/server/app` → consumers (mobile `src/lib`, MCP `manifest.ts`, workers). See [capability engine](capability-engine.md) for the full surface.
-- Narrow check: `bun run --cwd packages/server typecheck` (or the workspace touched); the only complete gate is `bun run check` (conditional, see [verification](../testing/verification-and-testing.md)).
+- Narrow check: `bun run --cwd packages/server typecheck` (or the workspace touched). `AGENTS.md` names `bun run check` as the complete gate; it runs against a test database started with `bun run test:db:start`, and `bun run test:unit` is only a database-free diagnostic subset (see [verification](../testing/verification-and-testing.md)).

@@ -43,7 +43,7 @@ openwiki:
     - bun run test:unit
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:26.159Z
+    at: 2026-12-14T08:08:26.722Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
