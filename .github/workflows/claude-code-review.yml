@@ -56,4 +56,4 @@ jobs:
     name: claude-review
     permissions: {}
     if: github.repository == 'psd401/psd-eoc' && github.actor == 'dependabot[bot]'
-    uses: PSD401/.github/.github/workflows/reusable-claude-review-skip.yml@bf041d7e251023502d143a5af3b19bdf449ac65c # v1.22.4
+    uses: PSD401/.github/.github/workflows/reusable-claude-review-skip.yml@498efc8d277028669f871439e34e0a1998e8e61c # v1.25.0
