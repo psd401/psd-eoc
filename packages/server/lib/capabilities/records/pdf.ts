@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +16,7 @@ import {
   type NotificationPurpose,
   type RosterPopulation,
 } from '@psd-eoc/contracts';
+import { create as createFontkitFont } from 'fontkit';
 import PDFDocument from 'pdfkit';
 
 export const EVENT_SUMMARY_PDF_MAX_BYTES = 25 * 1_024 * 1_024;
@@ -179,15 +179,7 @@ function readFontBytes(): Uint8Array {
 
 const FONT_BYTES = readFontBytes();
 
-interface FontGlyphCoverage {
-  hasGlyphForCodePoint(codePoint: number): boolean;
-}
-
-const require = createRequire(import.meta.url);
-const fontkit = require('fontkit') as Readonly<{
-  create(bytes: Uint8Array): FontGlyphCoverage;
-}>;
-const FONT_GLYPH_COVERAGE = fontkit.create(FONT_BYTES);
+const FONT_GLYPH_COVERAGE = createFontkitFont(FONT_BYTES);
 
 if (createHash('sha256').update(FONT_BYTES).digest('hex') !== FONT_SHA256) {
   throw new Error(

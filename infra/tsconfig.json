@@ -4,7 +4,12 @@
     "lib": ["ES2022"],
     "types": ["bun"]
   },
-  "include": ["bin/**/*.ts", "src/**/*.ts", "test/**/*.ts"],
+  "include": [
+    "bin/**/*.ts",
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "../packages/server/types/**/*.d.ts"
+  ],
   "exclude": ["node_modules"],
   "references": []
 }
