@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9503c2288974951b847f22043ffa48d07b2978f0d97380b2d65ac5f27e568c11",
+  "pageVersion": "sha256:25f38f088e23c4845e0a32304bc8a2dcd37c4dfec1feb0180bdb13f02635ca69",
   "claims": [
     {
       "id": "claim_dfa300ca3d8c4deda6e8807316ba2892",
@@ -38,21 +38,29 @@
     },
     {
       "id": "claim_d3035daa583743a096f9d6ccf387aca0",
-      "statement": "Synthesis fails without the local tenant manifest because readDeploymentIdentity requires its identity and target keys, and a present but malformed optional store or signing value fails the synth rather than being silently skipped.",
+      "statement": "Synthesis fails without the git-ignored local tenant manifest because readDeploymentTarget and readDeploymentIdentity require its keys, and a present but malformed optional store, Apple team or Android signing value fails the synth rather than being silently skipped.",
       "evidence": [
         {
-          "resource": "repo://infra/src/stack/config.ts",
-          "version": "repo-file-v1:sha256:bbbce8aba0cc8b3044a5525e326e22f43b85c23c21cdb524af4a70e0f4c3524f"
+          "resource": "repo://infra/bin/psd-eoc.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:c57d7885eebb6812f0ac84212bdffac03ca05c1cb58f1f85b4807d6581de5787:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZDU2YjdjZTk4YTY1NDQyZTJhNTY1ZWEwN2QyNjljM2Q5ZGM4OWMxNDkwOGMxZGFiOTBiM2IyMWU0ZjVhZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1ZDY5Yzk4MDMyYWE4OWE4ODM4NmIzYjJmMjA5MjM3ZTE5YjdmY2QxYmRiNzZhMzgyNTNiNGIyMGQzYmU1OTQifQ"
+        },
+        {
+          "resource": "repo://infra/src/stack/config.ts#L430-L470",
+          "version": "repo-lines-v1:sha256:fd1d963308c94b15be8787689550ecc9ee605a92d3f75c7786c9ee6d0ad4368d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmM0MTRiNTRjZjg2ZGZiNGY5MGRmZTdkN2JkYmZhNjY2YjdkZGRkMzJmMTI4NmYyMzBhNWI1MzI0MTgxOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZTVjY2Q3ZTI5NzczMzRhMDliYjFlYTZjODNkY2UyYjY2YThjMGQ4MTY3NWNkMjc5NmU0ZDdjODc5N2RlOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3Njk2ZjA0OWVlNWZhZGNiMGE5OTcyZDU5MzU5YjJjZWNmZWYzMWJlYmIxYzE4OWNkZjQxNDQ0MWEwMjU4OWQifQ"
+        },
+        {
+          "resource": "repo://infra/src/stack/config.ts#L99-L131",
+          "version": "repo-lines-v1:sha256:71193000eb74fe45aabb37360d4ab358d1bc4fddc53c526dd017e2886bf6f8bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMDVhMmUyNzMyNGVmNTRkNDU3YWUwMzc1MGFhNDRlYjM4MmZlM2NmNDcxZDc0NTBlMjYyM2FiMjU0ODczZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNzUzODZlMmQ2NmQ4Y2YyYjZjYzFlOWE5YzQwNDg0OWI1OWEyZmYxZjhiNmE1OGFmNWZkZjE2ZTdjYzdiODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMWM1OTY4NGEzODYwZjgxODhiNjg5NDZkYWI0NTNlNDY2ZTMxZmIxNWRiYjQyZmUxYTg1NDIxZGVkN2ZjNTkifQ"
         }
       ]
     },
     {
       "id": "claim_b634e407e09849bfb30ba4a21109c13e",
-      "statement": "AWS operator tooling treats an absent local tenant file as a reserved all-zero placeholder account that matches no live credential, so it refuses AWS mutations until the file exists, while the committed infra/cdk.local.example.json uses a reserved .invalid synthetic tenant.",
+      "statement": "AWS operator tooling treats an absent local tenant file as the reserved all-zero placeholder account, which matches no live credential, so it refuses AWS mutations until the file exists; the committed infra/cdk.local.example.json uses reserved .invalid domains and hostnames together with placeholder account, billing and phone values.",
       "evidence": [
         {
           "resource": "repo://infra/cdk.local.example.json",
-          "version": "repo-file-v1:sha256:86aab62d4812a135133e664323c480bc067e911817dd5f49b9ed1cc185254609"
+          "version": "repo-file-v1:sha256:8018eeb4c96097dff3b513c66f327899cf6f24f63b64574f209fc292eb29baa2"
         },
         {
           "resource": "repo://infra/src/tenant-context.ts",
@@ -72,7 +80,7 @@
     },
     {
       "id": "claim_2a38101262ce444b9d83343a60ec6181",
-      "statement": "docs/INTEGRATIONS.md is the only current source for deployed-stack, DNS, OIDC, alarm, provider and mobile readiness, and the runbook index and runbooks defer to it instead of restating status.",
+      "statement": "docs/INTEGRATIONS.md is the only current source for deployed-stack, DNS, OIDC, alarm, provider, mobile and partner readiness; the runbook index and each runbook defer to it, and the documentation verifier enforces a single register marker and the runbook link rule.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
@@ -80,11 +88,15 @@
         },
         {
           "resource": "repo://docs/INTEGRATIONS.md",
-          "version": "repo-file-v1:sha256:a612a4bb98a0da284e01064772249144b720efc69cf61a1624ff11a75dbb59ca"
+          "version": "repo-file-v1:sha256:f0823cc4400a1d12b685a133420dacda23198e27acec08f2e7b14f79a48c043d"
         },
         {
           "resource": "repo://docs/runbooks/README.md",
           "version": "repo-file-v1:sha256:c96b80b715d4944c3aa4be3f1f507f01f7c3b98cd6ae00943452dcb32aef2fa7"
+        },
+        {
+          "resource": "repo://scripts/verify-documentation.ts",
+          "version": "repo-file-v1:sha256:2e32d5b8de0df221765f4d6d694b0b5ecb222996c9227fe21fc285c7b50c61aa"
         }
       ]
     },
@@ -104,7 +116,7 @@
       "evidence": [
         {
           "resource": "repo://docs/CONFIGURATION.md",
-          "version": "repo-file-v1:sha256:aab8090af6ab1818c11fe71045ae8432fc16956f26b3659faf2c8df7fc3d5566"
+          "version": "repo-file-v1:sha256:8865c0c4d4a560a1ed6301cee3d806fe2a96a22d3977c6d8f446ae1da0d750bf"
         },
         {
           "resource": "repo://scripts/verify-documentation.ts",
@@ -161,7 +173,7 @@
       "statement": "The mobile association documents are built only from configured store identities: the Apple document is served whenever the Apple team identifier is set (the bundle identifier is always required alongside it), the Android document needs both the application id and at least one signing fingerprint, and a deployment lacking the required identity serves no such document, leaving native passkeys unavailable while the emailed code still works.",
       "evidence": [
         {
-          "resource": "repo://infra/src/stack/config.ts#L440-L490",
+          "resource": "repo://infra/src/stack/config.ts#L450-L500",
           "version": "repo-lines-v1:sha256:239d7ee5489854614f3cdc1bd6710c15d88bc57d3b8a77d47b32f1603cde2930:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MWIyODM0YTI1OTZhYzBkZDFhMWNkZmE4ZjU0NDc2NTE0MGEzNGM0NjY3YzFkMWM4OTAxZjA3NzVhNTBlYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YzIwM2NmZDQzN2M4YmY1YWU1ZTdhYTQ3Njk0YzY1NmVmNGZhZWIwYzU3ZGZkYzA4ZmI0ODcyNTgyNjhhZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YTc0ZTdhYTg2M2I4MmE2ZDc2ZjI2ODEzZGVmZTdkNGY0MjU3MGRjN2NkMjU0MWZmNWQ3N2I2MWE2YjEyOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhZDMzMmExMGUzYjlkOWI0OGJiZmUxMDUyZjI3ZWY2NDgxMDczYmZhMmE4MDI2ZWEyNTAxNDRjMTVlMzZhMjAifQ"
         },
         {
@@ -222,7 +234,7 @@
     },
     {
       "id": "claim_6a872c289ce948a8a348eaf7166ad18c",
-      "statement": "Live notification providers (Expo push, direct APNs/FCM, SES email and AWS End User Messaging SMS) are dark by default behind separate fail-closed activation gates documented in docs/CONFIGURATION.md and the readiness register, and write-capable flows must not reach a live provider without the product owner's instruction in the session.",
+      "statement": "Live notification providers are dark by default behind separate fail-closed activation parameters documented in docs/CONFIGURATION.md: EnableExpoPushWorker, EnableDirectPush and EnableEmailWorker default to false, and SES email is no longer gated by a verification reference or truth label; write-capable flows must not reach a live provider without the product owner's instruction in the session.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
@@ -230,21 +242,33 @@
         },
         {
           "resource": "repo://docs/CONFIGURATION.md",
-          "version": "repo-file-v1:sha256:aab8090af6ab1818c11fe71045ae8432fc16956f26b3659faf2c8df7fc3d5566"
+          "version": "repo-file-v1:sha256:8865c0c4d4a560a1ed6301cee3d806fe2a96a22d3977c6d8f446ae1da0d750bf"
+        },
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L238-L266",
+          "version": "repo-lines-v1:sha256:2322230fd8332a83d9b9c0f9afcdde59bcda32039e34d87dc9944524e109c91d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NGQyN2FmNDU0NTUwNTY1MmVmNzdmOWJjMDVmZmQ4NjcwOWExNGU5NGQ3MGQ4NmIzM2Q4OWJlOGI1YWViNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYjQwZjZmZGZlMDE1ODZlMWRjNDljM2NiNDYzMjBiZThhMWVkNzhjZWFiZmM3ODhhZTdmNDhjMDEwNGFmOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5NGRlYzRkMzk0ZGY3MDcyZjA0ZmExYjAwNDFiMTk5NzM0ZjNjNGE1MTU0YTI2YjUxZWRmZGRkMjQ3YTE3Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NDM1MjExMjVkZGQ2ZjJmNmQ0ZWYwZTBlZjljMThiOWVhMzExNGExMzIzMjM4YzVhY2NjYTI3Y2UyYzIwYjMifQ"
+        },
+        {
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L337-L344",
+          "version": "repo-lines-v1:sha256:e28ce7e50b5d0875b773e1f283fd27fa51c34036398ae6c6c9c62fa1e15c3bbb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTc0YThkYjUzNDkwYTBjNzdiMmFlMWY4YjQ3NWUxNmQ1NmNiOGQwYWFmZTk4ZGE4YWZjMzZiM2FmN2IzZWQ2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYzQ3NGIxMjQyNjE1MzFjYmFkZmZmNTcxNDVlOGMxMGMwZTYyYTVlYzU5ZTA0OWMwMjljMWQwNTA0Y2ZmNiJ9"
         }
       ]
     },
     {
       "id": "claim_4ba9a033404541208d7176b19f7ff16e",
-      "statement": "The AWS account ID, the SMS support phone and the Google Cloud billing account live only in the git-ignored infra/cdk.local.json; the committed infra/cdk.local.example.json holds reserved synthetic values for them, as the AGENTS.md tenant-configuration rule requires.",
+      "statement": "The AWS account ID, the SMS support phone and the Google Cloud billing account are supplied only through the git-ignored infra/cdk.local.json (the git-ignored CDK context cache infra/cdk.context.json may also embed the account); the committed infra/cdk.local.example.json holds placeholder values for them, as the AGENTS.md tenant-configuration rule requires.",
       "evidence": [
+        {
+          "resource": "repo://.gitignore",
+          "version": "repo-file-v1:sha256:c0ef41544fd26f734b1dc391b227c757646565c6943c2fed3f3c6665cc1fd155"
+        },
         {
           "resource": "repo://AGENTS.md",
           "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
         },
         {
           "resource": "repo://infra/cdk.local.example.json",
-          "version": "repo-file-v1:sha256:86aab62d4812a135133e664323c480bc067e911817dd5f49b9ed1cc185254609"
+          "version": "repo-file-v1:sha256:8018eeb4c96097dff3b513c66f327899cf6f24f63b64574f209fc292eb29baa2"
         },
         {
           "resource": "repo://infra/src/tenant-context.ts",
@@ -265,10 +289,28 @@
           "version": "repo-file-v1:sha256:8a952afc2e084083ae5ff806f4e97d39294638b265d1be7a849be498707010c7"
         }
       ]
+    },
+    {
+      "id": "claim_5f83a391e40a496ebe17546b142f1111",
+      "statement": "The git-ignored local tenant file carries every psdEoc:* key except psdEoc:syntheticGroups and psdEoc:threats, which stay in the committed infra/cdk.json; readTenantContext merges the two and refuses a key defined in both.",
+      "evidence": [
+        {
+          "resource": "repo://docs/CONFIGURATION.md",
+          "version": "repo-file-v1:sha256:8865c0c4d4a560a1ed6301cee3d806fe2a96a22d3977c6d8f446ae1da0d750bf"
+        },
+        {
+          "resource": "repo://infra/cdk.json",
+          "version": "repo-file-v1:sha256:3a511b973c1a57cfa4a48c6ee0e7ab4cd32206c5eba0b8fc368f13d55601c6f2"
+        },
+        {
+          "resource": "repo://infra/src/tenant-context.ts",
+          "version": "repo-file-v1:sha256:8a952afc2e084083ae5ff806f4e97d39294638b265d1be7a849be498707010c7"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:26.159Z"
+    "at": "2026-12-14T08:08:26.722Z"
   }
 }

@@ -24,7 +24,7 @@ openwiki:
     - bun run verify:terraform
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:26.159Z
+    at: 2026-12-14T08:08:26.722Z
 sources:
   - id: openwiki-source-c42efd60bf03f1830172766a
     resource: repo://.github/scripts/terraform-plan-summary.sh

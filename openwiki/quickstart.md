@@ -5,7 +5,7 @@ description: Entry point to the OpenWiki knowledge base for psd-eoc, an open-sou
 tags: [quickstart, navigation, psd-eoc]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-21T08:06:42.822Z
 sources:
   - id: openwiki-source-312c98635de59af0c05a08b2
     resource: repo://.claude/rules/mobile.md
@@ -13,6 +13,8 @@ sources:
     resource: repo://.github/workflows/ci.yml
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-48b66d532319d4a443905cb3
     resource: repo://.github/workflows/terraform.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
@@ -21,6 +23,8 @@ sources:
     resource: repo://docs/CONFIGURATION.md
   - id: openwiki-source-a44d362c55971b591e98557a
     resource: repo://docs/INTEGRATIONS.md
+  - id: openwiki-source-3262b41f819520586665a8dd
+    resource: repo://infra/gcp/.gitignore
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-5cc19039a2a3fd12c19a62a0
@@ -31,14 +35,14 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-9acb7c1bc2aa9e7635fcbb57
     resource: repo://scripts/test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:42.822Z" }
 ---
 
 # PSD EOC wiki quickstart
 
 PSD EOC is an open-source emergency notification and operations platform for school districts. Authenticated staff activate an incident or drill, the system notifies staff over push, email and SMS, staff collaborate in a live event room, and everything lands in append-only records. It is staff-only: it holds no student data. It documents and notifies; it never contacts emergency services (call 911 first). Any district runs it on its own AWS account and Google Workspace, so district identity is configuration, never source.
 
-Two rules shape every change (details in [architecture overview](architecture/overview.md)): automation may never start a real incident, send a real notification, issue a real all-clear or close a real event (`packages/contracts/src/human-only.ts`), and real versus drill must never blur. Source and tests outrank this wiki; the repo's own docs (`AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/CONFIGURATION.md`, `docs/INTEGRATIONS.md`) remain authoritative for policy.
+Two rules shape every change (details in [architecture overview](architecture/overview.md)). First, automation never does: no agent, script, scheduled job, webhook, link preview, or test may start a real incident, send a real notification to a real person, issue a real all-clear, or close a real event. Those actions require an authenticated human acting in the app; the registry is `packages/contracts/src/human-only.ts`, and server-side enforcement stays intact. Second, real versus drill never blurs: a drill must never render or transmit as real, or the reverse, and tests prove it. Mocks and synthetic targets are always fine. Source and tests outrank this wiki; the repo's own docs (`AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/CONFIGURATION.md`, `docs/INTEGRATIONS.md`) remain authoritative for policy.
 
 ## Map of the wiki
 
@@ -65,8 +69,8 @@ The map follows the hierarchy: architecture, domain, integrations, operations, a
 | Integrations | [Mobile app](integrations/mobile-app.md) | Expo app, secure session, partner agency sign-in with its device passkey, event room title, push registration, E2E |
 | Operations | [Configuration and readiness](operations/configuration-and-readiness.md) | Tenant manifest, env, readiness register, runbooks, doc drift |
 | Operations | [Infrastructure](operations/infrastructure.md) | CDK stack, Lambdas, monitoring, GCP, deploy rules, partner responder Cognito pool (Terraform), Terraform migration plan |
-| Operations | [Terraform state bootstrap and CI](operations/terraform-ci-pipeline.md) | `state-bootstrap` root (state bucket, plan and apply OIDC roles, permissions boundary), the `terraform.yml` plan-on-main and production-approved apply workflow |
-| Testing | [Verification and testing](testing/verification-and-testing.md) | `bun run check`, sharded tests, database tests, CI jobs |
+| Operations | [Terraform state bootstrap and CI](operations/terraform-ci-pipeline.md) | `state-bootstrap` root (state bucket, plan and apply OIDC roles, permissions boundary), and the `terraform.yml` workflow that plans `infra/terraform/stateful` on main and applies the saved plan after `production` environment approval |
+| Testing | [Verification and testing](testing/verification-and-testing.md) | `bun run check`, sharded tests, database tests, the `ci.yml` and `psd-ci.yml` CI workflows |
 
 ## Task routing
 
@@ -122,13 +126,15 @@ bun run test:db:stop
 
 `bun run check` runs formatting, lint with zero warnings, `verify:config`, `verify:docs`, `verify:terraform`, every workspace typecheck, the server build, and the full test gate. It needs Docker, a synthetic PostgreSQL and Poppler's `pdftotext`, and is warranted for cross-package or pre-merge verification. `bun run test:unit` is a database-free diagnostic subset; it is not a substitute for `bun run check`. `bun run test:web` starts a dev server for manual use, never exits, and asserts nothing.
 
+In CI, `.github/workflows/ci.yml` runs the complete `bun run check` in its gate job with PostgreSQL and Poppler's `pdftotext` installed. `.github/workflows/psd-ci.yml` runs only on `pull_request` and calls the reusable PSD CI workflow pinned to v1.26.0; its lint step runs `bun run format:check && bun run lint && bun run verify:config && bun run verify:docs`, and its test step runs `bun run test:unit`, the database-free subset. The OpenWiki regeneration workflow, `.github/workflows/openwiki-update.yml`, runs on `workflow_dispatch` and a Monday 08:00 UTC schedule with no push trigger, under a concurrency group named `openwiki` that cancels in-progress runs; it calls the reusable OpenWiki workflow pinned to v1.26.0 with `base_branch: main`.
+
 ## Working conventions
 
 - Contracts first: change `packages/contracts` (Zod) before consumers; there is one capability layer shared by web, REST, MCP and mobile ([capability engine](architecture/capability-engine.md)). Never add a side-door mutation path.
 - Bun only: use `bun install`, `bun run` and `bun test`; do not use npm, npx or node. Fix the thing you were sent for, and any adjacent bug you find, in the same change.
 - Never edit an applied migration or run a down migration; journals, audit and delivery evidence are append-only, and corrections are superseding entries ([data model](domain/data-model.md)).
-- Tenant configuration: district names, domains, addresses, Google Group addresses, AWS account IDs, regions, bundle identifiers, store IDs, OAuth client IDs and stack names are configuration (environment variables, deployment parameters or database rows), never literals in source. The AWS account ID, the SMS support phone and the Google Cloud billing account live only in git-ignored `infra/cdk.local.json` (shape: `infra/cdk.local.example.json`; see [configuration and readiness](operations/configuration-and-readiness.md)). The remaining literals are deliberate (the mobile bundle identifier and keychain service names, applied migrations, and leak-detector assertions); do not add to them. Test fixtures use invented districts, schools and people.
-- Deployment follows psd-dev-standards 08. Terraform applies only from CI, behind the GitHub `production` environment approval (`.github/workflows/terraform.yml`). The CDK stack deploys only by a human's locally authenticated, short-lived `cdk deploy`; no workflow deploys it. The one local Terraform apply is the product owner's one-time `state-bootstrap` run. Agents never run `apply`, `deploy` or `import` against a real account; they prepare the change and the exact command, and verify afterwards ([infrastructure](operations/infrastructure.md#deploy-model-and-ordering), [Terraform state bootstrap and CI](operations/terraform-ci-pipeline.md)). The readiness register ([operational readiness](../docs/INTEGRATIONS.md)) records the production applies, including the 2026-10-24 partner-pool apply that failed and the approved 2026-11-01 apply that created the partner user pool after those failures.
+- Tenant configuration: district names, domains, addresses, Google Group addresses, AWS account IDs, regions, bundle identifiers, store IDs, OAuth client IDs and stack names are configuration (environment variables, deployment parameters or database rows), never literals in source. District identity is supplied through the git-ignored `infra/cdk.local.json` tenant manifest (shape: `infra/cdk.local.example.json`; see [configuration and readiness](operations/configuration-and-readiness.md)). The AWS account ID, the SMS support phone and the Google Cloud billing account never enter committed files: they live in git-ignored local files, chiefly `infra/cdk.local.json`, and the GCP tooling also reads its own git-ignored `infra/gcp/aws.config`. The remaining literals are deliberate (the mobile bundle identifier and keychain service names, applied migrations, and leak-detector assertions); do not add to them. Test fixtures use invented districts, schools and people.
+- Deployment follows psd-dev-standards 08. Terraform applies only from CI: `.github/workflows/terraform.yml` plans `infra/terraform/stateful` on main, and its apply job runs in the GitHub `production` environment, so a reviewer's approval gates each apply. The CDK stack deploys only by a human's locally authenticated, short-lived `cdk deploy`; no workflow deploys it. The one local Terraform apply is the product owner's one-time `state-bootstrap` run. Agents never run `apply`, `deploy` or `import` against a real account; they prepare the change and the exact command, and verify afterwards ([infrastructure](operations/infrastructure.md#deploy-model-and-ordering), [Terraform state bootstrap and CI](operations/terraform-ci-pipeline.md)). The readiness register ([operational readiness](../docs/INTEGRATIONS.md)) records the production applies, including the 2026-10-24 partner-pool apply that failed and the approved 2026-11-01 apply that created the partner user pool after those failures.
 - GitHub Actions `uses:` references are pinned to full commit SHAs with a version comment; keep new or bumped actions pinned the same way ([verification and testing](testing/verification-and-testing.md#ci-githubworkflowsciyml)).
 - Mobile changes must land and be verified on both iOS and Android; platform-conditional code needs a stated reason (committed agent rule `.claude/rules/mobile.md`; see [mobile app](integrations/mobile-app.md#change-guidance)).
 - OpenWiki retrieval: query the wiki just in time, when a task needs unfamiliar architecture or a source reading leaves a real question, not as startup reading. Source and tests are authoritative. Do not hand-edit this wiki's generated pages; the OpenWiki workflow (`.github/workflows/openwiki-update.yml`) regenerates them.

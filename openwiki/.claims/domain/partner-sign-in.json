@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:be8c9430ba70c96a8dd864b80335e7b92b0becc4b6fabe581308f66937f7d986",
+  "pageVersion": "sha256:c05c299a58150837a97f83e272557a58670d3dfc4204a498f8fc4929fddc6ffc",
   "claims": [
     {
       "id": "claim_3c5be8f818cb471f8f79aeb53af9a5cf",
@@ -328,17 +328,25 @@
     },
     {
       "id": "claim_564061d3e5614866a6b7d86317e317ca",
-      "statement": "Partner sign-in is not a deployed readiness proof: the pool was created and its parameters supplied on 2026-11-01, but no partner has been invited or signed in, so the emailed code and passkeys have not been exercised against Cognito or a platform validator; only the synthetic stand-in and Chromium's virtual authenticator prove the flows.",
+      "statement": "Partner sign-in has not been exercised end to end against a real Cognito pool or a platform's association validator; the readiness register in docs/INTEGRATIONS.md is the only source for deployed partner-sign-in state, and repository tests prove the code, passkey and native flows only against the synthetic stand-in pool and Chromium's virtual authenticator.",
       "evidence": [
         {
           "resource": "repo://docs/INTEGRATIONS.md",
-          "version": "repo-file-v1:sha256:a612a4bb98a0da284e01064772249144b720efc69cf61a1624ff11a75dbb59ca"
+          "version": "repo-file-v1:sha256:f0823cc4400a1d12b685a133420dacda23198e27acec08f2e7b14f79a48c043d"
+        },
+        {
+          "resource": "repo://packages/server/e2e/partner-passkey.flow.ts",
+          "version": "repo-file-v1:sha256:73a99337a7ca3c5ae396e6a6617b71b7fa8aa486a9d18fba24550532540ecfdc"
+        },
+        {
+          "resource": "repo://packages/server/e2e/partner-sign-in.flow.ts",
+          "version": "repo-file-v1:sha256:ac8b3058c2dc08318767f213c71823045662abcc72cc93d86b4304c1234df86d"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:26.159Z"
+    "at": "2026-12-14T08:08:26.722Z"
   }
 }

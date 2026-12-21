@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:24c4ceb89a663abaafdbaad3e021d2dfa321206ba6c8835f8dacc1a5005a95f5",
+  "pageVersion": "sha256:59f6f663fa9874b1819b42e3e6f63e675a2a61a6f646d24b229b2ce2f0bb670f",
   "claims": [
     {
       "id": "claim_b18e105bf8084972ab4132b0cc7fb71c",
@@ -56,7 +56,7 @@
     },
     {
       "id": "claim_f78c30c9d54e45ed965ea8db432d0d69",
-      "statement": "District identity is configuration, not source: district names, domains, addresses, Google Group addresses, AWS account IDs, regions, bundle identifiers, store IDs, OAuth client IDs and stack names come from environment variables, deployment parameters or database rows; the AWS account ID, SMS support phone and Google Cloud billing account live only in the git-ignored infra/cdk.local.json, and the remaining deliberate literals (mobile bundle identifier, keychain service names, applied migrations, leak-detector assertions) must not grow.",
+      "statement": "District identity is configuration, not source: district names, domains, addresses, Google Group addresses, AWS account IDs, regions, bundle identifiers, store IDs, OAuth client IDs and stack names are supplied through the git-ignored infra/cdk.local.json tenant manifest, environment variables, deployment parameters or database rows; the AWS account ID, SMS support phone and Google Cloud billing account never enter committed files and live in git-ignored local files (chiefly infra/cdk.local.json, and infra/gcp/aws.config for the GCP tooling); the remaining deliberate literals (mobile bundle identifier, keychain service names, applied migrations, leak-detector assertions) must not grow.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
@@ -64,7 +64,11 @@
         },
         {
           "resource": "repo://docs/CONFIGURATION.md",
-          "version": "repo-file-v1:sha256:aab8090af6ab1818c11fe71045ae8432fc16956f26b3659faf2c8df7fc3d5566"
+          "version": "repo-file-v1:sha256:8865c0c4d4a560a1ed6301cee3d806fe2a96a22d3977c6d8f446ae1da0d750bf"
+        },
+        {
+          "resource": "repo://infra/gcp/.gitignore",
+          "version": "repo-file-v1:sha256:a12e57785379e81f09cfcca9e43db82d67f4b96e7546b101e9f9fa55be879db9"
         }
       ]
     },
@@ -78,7 +82,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:f89e8ea18d716215bfbab0e002ec9883cc9d3484365750cff6c510acee67109d"
+          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
         }
       ]
     },
@@ -92,7 +96,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:f89e8ea18d716215bfbab0e002ec9883cc9d3484365750cff6c510acee67109d"
+          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
         },
         {
           "resource": "repo://scripts/test.ts#L140-L150",
@@ -106,7 +110,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
         },
         {
           "resource": "repo://AGENTS.md",
@@ -120,7 +124,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
         },
         {
           "resource": "repo://AGENTS.md",
@@ -178,17 +182,41 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:01f4f05dbc44212f0932c0b9e32ff6a2d811218b77211d5577b966e8298cc7eb"
+          "version": "repo-file-v1:sha256:843174696eec6dc6e724807f147509ec64b025ba697cddc1956e28d4dc298c0f"
         },
         {
           "resource": "repo://AGENTS.md",
           "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
         }
       ]
+    },
+    {
+      "id": "claim_597c0bc7200b45ca850775ad20cdb28a",
+      "statement": "CI is split between two workflows: .github/workflows/ci.yml's gate job runs the complete bun run check with PostgreSQL and Poppler installed, while .github/workflows/psd-ci.yml runs only on pull_request, calls the reusable PSD CI workflow pinned to v1.26.0, runs bun run format:check, bun run lint, bun run verify:config and bun run verify:docs in its lint step, and runs bun run test:unit, the database-free subset, in its test step.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L116-L178",
+          "version": "repo-lines-v1:sha256:7137c18501ff76a363c657a119650d5f54fa6962150183d0eba15050d0a79174:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMjFjNzBkMzFiZTA4NzNjN2QxZTZmOWYyM2MzNTg2YzQ3NjM1MDI5Mzg4NTczYTQ4Y2JiMDk5YmQ2ODk5YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYjk2ZTI1YmZjZjEyZmI3ZmJhMjQyMmIxODg5MzE3OTRlMTFkOWQwMThjYWYzNGNmNjJhMzFmYmU4NjA1YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmOGFmZDE4YjMwMjdjOTk1ZGEwODJiODIzNjBlZjYxZTlhNGNmZmY0MGYwNDQ0NGZmOWVkMGM5ZjcxYjM3ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkYWJlYmZjNDhlMzE1Zjg2ZWFmMGJmNDlkMTY0ZTBkMzI2MDZlMThlMTQ3YmRjMDBkZThjMjcyZWMxODRlNGMifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:96bc63883a4253e1d2f86432d68e13c5ea2f4e4b1fc35cb351514b64206be3ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_64bbc9ef11b24c59bc8fe9bc8c884815",
+      "statement": "The OpenWiki regeneration workflow .github/workflows/openwiki-update.yml runs on workflow_dispatch and a Monday 08:00 UTC cron with no push trigger, uses a concurrency group named openwiki with cancel-in-progress enabled, calls the reusable OpenWiki workflow pinned to v1.26.0 with base_branch main, passes the BEDROCK_API_KEY and PSD_AUTOMATION_APP_PRIVATE_KEY secrets, and grants contents write and pull-requests write.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:843174696eec6dc6e724807f147509ec64b025ba697cddc1956e28d4dc298c0f"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:00.380Z"
+    "at": "2026-12-21T08:06:42.822Z"
   }
 }

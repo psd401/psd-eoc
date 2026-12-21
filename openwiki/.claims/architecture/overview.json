@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:32ba875d2d2c3ff8d9c3cdf06c20e5349e0486ea645b7a1bd615732fdba86bc5",
+  "pageVersion": "sha256:5f5e0da737a06295b7ef2c3e8e18bd1036acb935b79495fe467ec984d7897c62",
   "claims": [
     {
       "id": "claim_0ddeb1017ffc4a2a9cc466dcd880b981",
@@ -171,7 +171,7 @@
       "statement": "The CDK stack wires the delivery queue to the delivery-router Lambda with reserved concurrency 5, batch size 10, and reportBatchItemFailures enabled, and grants it send rights only to the email, push, and SMS queues.",
       "evidence": [
         {
-          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1544-L1600",
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1545-L1601",
           "version": "repo-lines-v1:sha256:6a6566a3a3540a706afd566f95ad4e09e5b9daedac9467e347daf275ad156697:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNjQ3YmQ2MjZlOTlhZmUwNDRmMDg3ZDBlNDAxNGU4MmRhN2MzMGQwYTU0ZjU4OWU3NGVmMDBhNTQyNmU3NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMjc4NGQ1MDAwOWJiMjg4ZTUyMzIzMTJiNTkwZmUyYzYwMDFhMGJiZDMwNGJiYWM1NjVlNTMwNGMxYjFlOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZTdjYzRjMTU1NzM4NmNlMzJjYWY1NDZjZGZkOWU0MDRjNTJjNzA2NzU4YTViMTI2NTMxOWM3OWFiMjViYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNGUwYzNhMWYyOTczNmFkZTliYWNiNTYyZjg1OGZlNjJiNGFmZjZjYTk3ODcxMDhmNGVjNWViZDYwZTllMmYifQ"
         }
       ]
@@ -181,15 +181,15 @@
       "statement": "The CDK stack defines an Aurora database cluster, a delivery queue plus per-channel queue pairs (SMS, SMS receipt, push, email) each with a dead-letter queue, SQS-managed encryption, enforced SSL, and removal policy RETAIN, and an App Runner service that serves the application.",
       "evidence": [
         {
-          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1260-L1262",
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1261-L1263",
           "version": "repo-lines-v1:sha256:8d539f44f4c997f1101913a51a14d0762cdf58335a399e47e6cbc5e7eb3ce5f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWEwMGEwMWY2ODhlYzk4ZGEyYmVlNzgxYjgzOTlkNDJlZWM2MjIxMjQzN2UxZTM4ODRiODRlMDgyMmNjOWRmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjOTc3MjY1NTAxZjkxODRjYTVmYzkwYjcxZWRlNjg0ZTBlNDdlYTY1ZmQyYTUzNWYxYWNiMTQxYzIyYWM5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg2NzY5NWVkNjUyODM0YjcyNTE3Y2U0Nzk5ZDRhNjQ2OGY0MWUwMjA1YjBkOThlYjBkMWE3MDZlNmU1M2Y5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI0ODgxOWQ0ZTBkODA4NTIyYTViMzIyOGYzNTU5N2ZlMmRhMDYwYjMyZjg4NTg5ODBmYmViMWNhNzVhMDI5YiJ9"
         },
         {
-          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1296-L1400",
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1297-L1401",
           "version": "repo-lines-v1:sha256:061a95a7a76e1303046f188d31c8a466e107a7b238b9c109d8cdcc0d81571f1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZGFmZmU3OGUzYjFhMmQwN2I0NDBkODI5ZWQ0YmJkMmZmNDFiNmQwYzBhMzJmZTUwNWQ0ZDg1MGQyZWE1YWUzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0OTViOGM1YmY4NjM3NDM2NzFkZWYzZjYzMGViMjMyZDU5YTdhNjM0YTA3MGZjNDM2ZWVjMzdhODY3NGU2YzMwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3YzVjZDdhOGFkZjRlZmZkMDVmYTE3ZDQ5OGQzOGU4Y2FjOGFhNzA5MTAzNDUzMTdkOGM0YmFjMzIyZDhiYzE3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjNmRkOThkMTNiNmQzZjE4Yjc3ZDIyNzNkY2ZjOThhN2JkMzkwOTQxYjNmODU4ZGIxZGFkNzhlYWY2Y2QyZDMyIn0"
         },
         {
-          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L3643-L3650",
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L3644-L3651",
           "version": "repo-lines-v1:sha256:38d56a2f5591da33e47b109c3e929901a37f48adc6bd80bd4a8e5643f3b20fda:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ4OTJhMzI5OTc4MzRkYzVhOTk2ZWJlYzIzZDBmYWI0MmY1MGUzNTAxMTZiYmNlODE4NzFhZDI2YzMzZmZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdiMDI4ZTEyYWM3NzcxODlmNWFjMWIwNDFlZmUzOTMyNjcxYjk1YzFkNjVmZGM1MDJhNGIwMDgwMmY1ZGZmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRhYmU5ZDI2YTIxMzYwYzNhMzk3ZDhlMmM4MDU2YzVjNDUwMWZkOWJmNjVmMGQ4NGQ3ODQwZmUyMzk0OTRiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVjYTgxMjIxNmJmYzlmOGQwNjgxODg5MTkxZTc0Y2Y5ZjM4YTNkZjBhZTdjYWI3MzEzMWZiYjRiYTM2MDE3ZiJ9"
         }
       ]
@@ -352,15 +352,15 @@
     },
     {
       "id": "claim_dcfda5dc79f34eae8b258b63bc7a2ee2",
-      "statement": "The CDK stack deploys only by a human's local cdk deploy from a short-lived AWS session, no workflow deploys CDK, and Terraform applies only from CI behind the GitHub production environment approval.",
+      "statement": "The CDK stack deploys only through one human-run command, `bun run --cwd infra deploy -- PsdEoc`, from a locally authenticated short-lived AWS session; no workflow deploys CDK, CloudFormation, App Runner, or a container image. Terraform roots are designated to apply only from CI behind the GitHub production environment approval, but per infra/README.md that CI pipeline does not exist yet, so nothing applies the stateful Terraform root today.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
           "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
         },
         {
-          "resource": "repo://docs/INTEGRATIONS.md#L61-L61",
-          "version": "repo-lines-v1:sha256:b784acf900698cd85c6f1891f88dd983567d139bdbb3227d9d28c5081b3b34fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc4NGFjZjkwMDY5OGNkODVjNmYxODkxZjg4ZGQ5ODM1NjdkMTM5YmRiYjMyMjdkOWQyOGM1MDgxYjNiMzRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc4NGFjZjkwMDY5OGNkODVjNmYxODkxZjg4ZGQ5ODM1NjdkMTM5YmRiYjMyMjdkOWQyOGM1MDgxYjNiMzRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JmZTQxMThiNzk1ODc5NGY4ZDNhYjdiMmE4NjE1YjI4NGQxNmM4NDkxNjEyYzE3ZjFiNWM3MjllZjBhNTAzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNmZmMWYzY2U5ZmIxZGU0ODBlNDUyNmNlYTFjZTIwZGZlNzZhNDBjZmQ2MGZhZjU0YjI2ODIzYjIzNTc0MCJ9"
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:2a4e7408ce52d64b1d7df833fe2f41a58856a1d27c9e4a3e997bcbc1b73d117e"
         }
       ]
     },
@@ -397,10 +397,34 @@
           "version": "repo-lines-v1:sha256:45e74743034877eda8b8ad577709cf0a51dad73cd824bc1fa5e1b2dfd12d633f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MzViOWNmYzJlY2IxZjk1ZTBjNmY1MzhhMGI1MTE2Yzc4MjcyMjNjNzAyMDA0N2I4NDc0YTg4NDYzNTMxZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZDFkYjUyYTUwMmIwNmRhZDk3YjgwZWViZDJiMjU3ZWQ1NzVhYjA5YzI5MThkODEwYTE1ZWU5YTRjYjAxNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlNWRiODc5NDA0Mzc2MWNkMmIxNThmYmM3ODNiYmIxMmE1MDM2MTI0NjFlOGEyOTg2ZDRhZjFmNWUxZmFjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMjVlZjA3YWEzOWQxZmNhYTUxYzI2YjUwZTYyMmRmZWIyMjEzYjgwODc5MTY4NGU0NDhlY2JhYWQ2ZmIyNzYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_af9b7cc1b28347b68586200f2f63923e",
+      "statement": "The root workspace declares Bun workspaces for packages/*, workers, infra, infra/gcp, infra/lambda/*, scripts, scripts/ops, and scripts/ops/*, and pins bun@1.4.2 as its package manager; the root package is private.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
+        }
+      ]
+    },
+    {
+      "id": "claim_08041f69273e414f9726c5d3de3f2b38",
+      "statement": "Partners sign in through a separate identity provider rather than Google, and the partner role is held alone: no partner holds a staff role, so partner access never widens the staff capability set.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts#L420-L444",
+          "version": "repo-lines-v1:sha256:b986d1bf17d227564c8a2ca4020636503610b065d737d41578734289f46eb0b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZTgyMTA5NGM5YWZlYzZhYTM1MDRiOGYyNjAyMjVlNGFkNmIzYjgyZTAxNWY2MmNkYzViNzA3YTc0ZTI4MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxNDEwOTcwOTdlMzE0ZTVhMmIwYzk1ODQ0MTQ4Nzc4YzZlMGNkNDkzOTMxYmQ4OGU4Y2NjYzc4ZjRhZWI2OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0OTE5ZjBhY2UzNTljMmQ2ZjcyMDMyZDRkYmUzNDYwOWE2MTYxNjg4YjM5NWM0ZTlhMjVjZmMxNjBjMWUyMzEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:26.159Z"
+    "at": "2026-12-14T08:08:26.722Z"
   }
 }

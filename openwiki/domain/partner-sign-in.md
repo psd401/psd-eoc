@@ -69,7 +69,7 @@ openwiki:
   validation_commands: [bun test packages/server/lib/auth/partner-otp.test.ts packages/server/lib/auth/partner-session.test.ts packages/server/lib/auth/partner-passkey.test.ts packages/contracts/src/partner-sign-in.test.ts packages/contracts/src/partner-passkey.test.ts packages/contracts/src/mobile-partner-passkey.test.ts packages/contracts/src/partner-capabilities.test.ts]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:26.159Z
+    at: 2026-12-14T08:08:26.722Z
 sources:
   - id: openwiki-source-a44d362c55971b591e98557a
     resource: repo://docs/INTEGRATIONS.md
@@ -99,6 +99,10 @@ sources:
     resource: repo://packages/server/app/api/auth/mobile/partner/start/route.ts
   - id: openwiki-source-4eea73c56b995f8956171e3c
     resource: repo://packages/server/app/api/auth/mobile/partner/verify/route.ts
+  - id: openwiki-source-298cbfa1741768ed26a0fcd4
+    resource: repo://packages/server/e2e/partner-passkey.flow.ts
+  - id: openwiki-source-24f46673f555ec2802eeefd1
+    resource: repo://packages/server/e2e/partner-sign-in.flow.ts
   - id: openwiki-source-85bf96b2f1df2671f32f8eda
     resource: repo://packages/server/lib/auth/identity-providers.ts
   - id: openwiki-source-ba18b1a230d9aba3d7c7716d
@@ -123,7 +127,7 @@ sources:
     resource: repo://packages/server/lib/auth/session-cookie.ts
   - id: openwiki-source-577d0b0d3900929871192147
     resource: repo://packages/server/lib/config/deployment.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:26.722Z" }
 ---
 
 # Partner web sign-in
@@ -317,7 +321,7 @@ With all three `PSD_EOC_PARTNER_USER_POOL_*` values set to a real pool, the serv
 
 The `passkey_relying_party_id` Terraform variable and the server's derivation from `psdEoc:applicationOrigin` must name one hostname; if they differ, passkey sign-in and enrollment are unavailable while the emailed code still works. The rule and the change procedure are in [configuration and readiness](../operations/configuration-and-readiness.md#partner-passkey-relying-party).
 
-The code flow, the passkey flow and the native flow (including native passkeys) have not been exercised end to end against a real Cognito pool or a platform's association validator. `docs/INTEGRATIONS.md` records the readiness: the code and passkey paths are proven only against the synthetic stand-in and Chromium's virtual authenticator. Its partner-sign-in readiness entries record the pool created and the three parameters supplied to the deployed stack on 2026-11-01, but no partner has been invited or has signed in, so the pool's email one-time code and passkeys remain unexercised. Whether the real pool returns `CREDENTIAL_REQUEST_OPTIONS` alongside its selection is the open question the first real pool must answer; without it every partner keeps using the emailed code.
+Live readiness is not defined on this page. [docs/INTEGRATIONS.md](../../docs/INTEGRATIONS.md) is the only source for whether the partner pool is deployed, which parameters the stack carries, and whether any partner has been invited. Read its partner-sign-in entry before stating that a partner flow works in any environment. Repository tests prove the code, passkey and native flows only against the synthetic stand-in and Chromium's virtual authenticator; none of these flows has been exercised end to end against a real Cognito pool or a platform's association validator. Whether a real pool returns `CREDENTIAL_REQUEST_OPTIONS` alongside its selection, and whether it accepts an Android ceremony's origin, are the open questions the register and the passkey section record for the first real pool; until they are answered, partners keep the emailed code.
 
 ## Change navigation
 

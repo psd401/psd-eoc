@@ -38,7 +38,7 @@ openwiki:
     - bun test packages/contracts/src/partner-admission.test.ts packages/server/lib/partners/providers.test.ts packages/server/scripts/operations/sweep-partner-access.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:00.380Z
+    at: 2026-12-14T08:08:26.722Z
 sources:
   - id: openwiki-source-dd74743ad8d0c369452b69b2
     resource: repo://infra/src/config.ts

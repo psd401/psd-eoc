@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d8522a810b343017f513356419f7f61ed39d2f5ed3a5cce52e96da0bdef96f2e",
+  "pageVersion": "sha256:50bb8b3fd7c35ef7a4e518bb81a05283bd02f9e35e69edc11bd260b4ed1df312",
   "claims": [
     {
       "id": "claim_0447a33ea426454dace2e672f7ee2381",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
         },
         {
           "resource": "repo://AGENTS.md",
@@ -16,7 +16,7 @@
         },
         {
           "resource": "repo://infra/package.json",
-          "version": "repo-file-v1:sha256:cb8740e6792288b584db90e93325f4b3e60290a512a4695df7c03f3855fdfecf"
+          "version": "repo-file-v1:sha256:73e641ce070f282a61a4a330b78541179630cabbf26a50fde6af7d9d65fc04c4"
         }
       ]
     },
@@ -26,7 +26,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
         },
         {
           "resource": "repo://infra/terraform/state-bootstrap/roles.tf",
@@ -44,7 +44,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:039e53c4bf3b95ec7d649eb8a5cce08a6a2bc15a0dc12237ba9dd56c5703a6ca"
+          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
         }
       ]
     },
@@ -53,7 +53,7 @@
       "statement": "Partner user pool access is enabled only when all three PartnerUserPool* parameters (pool id, app-client id, client-secret ARN) are supplied; a partial set fails the PartnerUserPoolSelectionIsComplete rule, and supplying them without ProvisionApplication=true fails PartnerUserPoolRequiresLiveApplication.",
       "evidence": [
         {
-          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L611-L680",
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L612-L681",
           "version": "repo-lines-v1:sha256:7a1172a0036e0ae0b6adeb9b2e8bdd35096832ae0a2f1f38f1a4efee7cac9c77:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OTM2YTRlMDI4ZjcwZjU2MTU1ZWUxMDNlNGIyMDc3ZTVhYjJjNmFkYWI3YmUwNWFjZDI4MzAyOTc2ZTU4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMGYxNWFlMDVlYTRkM2FkZGMxMzU2YTc5MjUzNGM3ZTA5NTYzZjc5ODBhMTE4ZDAwNjlkZTY0OGRiOTM2MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMzRkNDEyZGEyMGM0ODRjMmIzOTk4ZTY4NmVhZjg5ZjA0NmQ3NTQ5OTYwOTdmNGMwMjBkN2QyOWJkNGIxZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZTAyZTNiYzdiYThiYTExNzc0Njc5ZTRkM2JhMjdiNzYyODA1NDIwZTZlYzRjMTJlYjViMGQ4ZWFjMmNhMzEifQ"
         }
       ]
@@ -119,7 +119,7 @@
           "version": "repo-lines-v1:sha256:dfc2c68dc2bb8406eabc0df33ac89ed960ff220e3e6afa8da0e46e16465ce3a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjMmM2OGRjMmJiODQwNmVhYmMwZGYzM2FjODllZDk2MGZmMjIwZTNlNmFmYThkYTBlNDZlMTY0NjVjZTNhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjMmM2OGRjMmJiODQwNmVhYmMwZGYzM2FjODllZDk2MGZmMjIwZTNlNmFmYThkYTBlNDZlMTY0NjVjZTNhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJkYzZiZDRjZjMyM2Y5YTRmNjZmNzYyNWI2MzA1OTVlMDg2MGRlMTNhZTE3MzBiMzk4NWMwMDk3ZjMyNWRlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU5NGIxOTdkNzQ1MWEyZjQyMjIwMTJkYWZkMTFiZGQxNDQxY2I0MDZhYzRiZWM3OTE4YTVmYTI3NzMxOGZkOCJ9"
         },
         {
-          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1835-L1880",
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L1836-L1881",
           "version": "repo-lines-v1:sha256:0948cb5ba6550f7a23472c32962787eb5b6cd40620c94ca040edae5af10a7fe4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzUwNmE0NmVjNWQwMzRkOTdjZDU3YjZhYzE2YzcyNTIyNWQ2NTFhNDAxMDUyOGMyNjI1ZDZjMzJkNmI3NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YTYwNGI0N2E5MGQzYzBjYWIwYTFlZGFjMzY2YmQ5ZGNjNTkzZTgwNDI5MTAwYmJiODQ3NWFlOGU1ZWVjZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYWNmNGNjMzQ3MzI0ZThmMjEyZDFiMjkyNWM3NmY1OTFiNzBlMjc0YWRmNjg0MjY1ODYxNjQyNTIyNWM4NTUifQ"
         }
       ]
@@ -143,7 +143,7 @@
           "version": "repo-lines-v1:sha256:eb466f4df2419805e8f40d70a035ea38877b6a2da9cf886b9dab01f7fd958f8b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTE3OWE3Y2I2NWRhMTg5ZDhlNzQ2NDRlNWU2OGVkOTkwMmU3MDY5ZWJiODI5OTllMTQ2Y2Q4OWQzZTJiZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NGMzOWNjMjg4OTNhMzZjZTFhNTI0ODgwZjA2ZmI3M2VkZGJmMzRmNjIzZTIwYTUzYjJhNjdjYmNhMzI4YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NjAwZDY1ODAwMjRkMDhhMzg1ZjQxYTcwYjhkMmQ3MWFhOWQyZjdkOGQwYTlkMGI1OTM1ZGUyZDU5NmNlZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNjRlNDhkNTRhYjhjODg1NWY0MDJmM2ViMjg2M2IwZDNjZTE1MmZlNDc2YmRjNTYwZjlhMTk2MmM5M2VjNzAifQ"
         },
         {
-          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L4168-L4168",
+          "resource": "repo://infra/src/stack/psd-eoc-stack.ts#L4169-L4169",
           "version": "repo-lines-v1:sha256:a656fa1725895203f1e6a92eae860136f93afd9d2d044cdae08a559e91a6a8bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY1NmZhMTcyNTg5NTIwM2YxZTZhOTJlYWU4NjAxMzZmOTNhZmQ5ZDJkMDQ0Y2RhZTA4YTU1OWU5MWE2YThiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY1NmZhMTcyNTg5NTIwM2YxZTZhOTJlYWU4NjAxMzZmOTNhZmQ5ZDJkMDQ0Y2RhZTA4YTU1OWU5MWE2YThiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQzNDk0ODk3Mzc1YzVmNjA5ZTJhZTM0ZDVlNjBkMTI5YmQzODRiYmMxZTNhNTExYzFmOWQxNmIxZTE2MDNiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjVmOWMzZjBhMDZjMzdiOTk2YTE0MzAxNzFiNzI3MmY5YmE1NDZiNzVmOGY2M2Q5YTQ4NWI1N2FmM2JmZTJlOCJ9"
         }
       ]
@@ -154,7 +154,7 @@
       "evidence": [
         {
           "resource": "repo://infra/cdk.local.example.json",
-          "version": "repo-file-v1:sha256:86aab62d4812a135133e664323c480bc067e911817dd5f49b9ed1cc185254609"
+          "version": "repo-file-v1:sha256:8018eeb4c96097dff3b513c66f327899cf6f24f63b64574f209fc292eb29baa2"
         },
         {
           "resource": "repo://infra/src/tenant-context.ts#L1-L20",
@@ -185,10 +185,24 @@
           "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
         }
       ]
+    },
+    {
+      "id": "claim_c4d80cfdde6f453f97300c8dfb40c3e9",
+      "statement": "The GitHub `production` environment that gates the Terraform apply must itself allow deployments only from `main`, because the apply OIDC role's trust matches any job that names the environment, so a branch job naming it could otherwise reach the apply role once approved.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/roles.tf",
+          "version": "repo-file-v1:sha256:750b4dd3156f4b5264ea78295e2fbf1793b3a7cf1cde7c5dcded50bfeb5bbe09"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:26.159Z"
+    "at": "2026-12-14T08:08:26.722Z"
   }
 }

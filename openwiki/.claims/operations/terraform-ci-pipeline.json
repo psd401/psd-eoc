@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:85838ed497d382a73a8ecfe8efe2b1b0b6c1265b6209b7185f4826720fce5505",
+  "pageVersion": "sha256:1ea1082eac0dd022864396e632a8766af8b1b6f88a32d85c78a783e145e2916a",
   "claims": [
     {
       "id": "claim_cd4c9276816e49158f5295d7c3eef403",
@@ -189,8 +189,8 @@
       "statement": "The plan job runs only for refs/heads/main, assumes the plan role, runs terraform plan with -lock=false and -detailed-exitcode, treats exit code 2 as changes, and fails on other nonzero codes.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml#L46-L100",
-          "version": "repo-lines-v1:sha256:73cefec114541ae7e618489bd3eda0636fd64a3b7a650cd8a0eba536edb253d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3OWEwM2QzZWVhNTVhNGZjYjBjOTEzZDJmOGIyNTg3MmRhOGMyOWFkYjZiMzZlNDczNjFiYTg2NDc4YTg4OTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNDQ1YWZlZTA4MmM5NGFjZjZhMmU4ODNjZTEzOTJmMDNmMjVmZWI5ZDBkOTdjNjFjOGJkMjc5YjgxZjUyZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMWI1OTc0MGUxYzIxZTU2NTdhMzZjMjM2YmYyMjUyOWYzY2MxM2ExY2NiZGY5MjFiM2UxMWEwOTFmMjUzZTEifQ"
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
         }
       ]
     },
@@ -335,6 +335,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:26.159Z"
+    "at": "2026-12-14T08:08:26.722Z"
   }
 }
