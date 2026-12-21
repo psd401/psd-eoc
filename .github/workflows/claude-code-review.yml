@@ -13,7 +13,7 @@ jobs:
     # Forks have neither the private reusable workflow nor its token, so the
     # job runs only in the upstream repository.
     if: github.repository == 'psd401/psd-eoc' && github.actor != 'dependabot[bot]'
-    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@35a8234be2dc3e8908785380f1d0ddd45b9f848d # v1.24.0
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@c911a6a7e23f5a9fa4673576f164b7b6f2149ffd # v1.27.0
     with:
       max_turns: 40
       # A drizzle migration regenerates a whole schema snapshot — 0027 is 10,437
