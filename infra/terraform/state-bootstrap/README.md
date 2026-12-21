@@ -80,9 +80,13 @@ gh secret set PSD_PLAN_KEY --repo psd401/psd-eoc --env production < production-p
 rm production-plan.key
 ```
 
-`-pq=false` makes the classic X25519 key the runners' age v1.3.2 reads. To
-rotate, run the same commands; a run still waiting for approval was sealed to
-the old key, so use **Re-run all jobs** on it to plan again.
+`-pq=false` makes a classic X25519 key: since age 1.4.0 `age-keygen` makes a
+post-quantum key by default, and `plan_seal.py` accepts only an X25519
+recipient (`age1` plus 58 characters), so a default key fails at "Seal the
+plan for the apply". To rotate, run the same commands; a run still waiting for
+approval was sealed to the old key, so use **Re-run all jobs** on it to plan
+again. The same goes for a run planned before the workflow moved from gpg to
+age: its apply cannot open the old artifact.
 
 Then create the `production` environment with both of these, which together
 are the control on the apply role:
