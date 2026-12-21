@@ -62,7 +62,27 @@ public:
 | `AWS_TERRAFORM_APPLY_ROLE_ARN`   | `apply_role_arn` output                                                                                                       |
 | `TERRAFORM_STATEFUL_BACKEND_HCL` | the stateful root's `backend.hcl`: `bucket` = `state_bucket`, `kms_key_id` = `state_kms_key_arn`, the `key`, and the `region` |
 | `TERRAFORM_STATEFUL_TFVARS`      | the stateful root's `stateful.tfvars`                                                                                         |
-| `TERRAFORM_PLAN_PASSPHRASE`      | a random passphrase that encrypts the saved plan between the plan and apply jobs                                              |
+
+The saved plan travels from the plan job to the apply job only as
+`tfplan.age`, sealed with [age](https://github.com/FiloSottile/age) to a key
+pair kept apart from these secrets (psd-dev-standards 08, "Plan encryption"):
+the public key is the repository variable `PSD_PLAN_RECIPIENT_PRODUCTION`, and
+the secret key is the `production` environment's secret `PSD_PLAN_KEY`, so only
+the apply job, after its reviewer approves, can open the plan. Make the pair
+with age 1.4.0 or later (`brew install age`), and keep no copy of the secret
+key:
+
+```sh
+age-keygen -pq=false -o production-plan.key
+gh variable set PSD_PLAN_RECIPIENT_PRODUCTION --repo psd401/psd-eoc \
+  --body "$(age-keygen -y production-plan.key)"
+gh secret set PSD_PLAN_KEY --repo psd401/psd-eoc --env production < production-plan.key
+rm production-plan.key
+```
+
+`-pq=false` makes the classic X25519 key the runners' age v1.3.2 reads. To
+rotate, run the same commands; a run still waiting for approval was sealed to
+the old key, so use **Re-run all jobs** on it to plan again.
 
 Then create the `production` environment with both of these, which together
 are the control on the apply role:
