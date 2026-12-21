@@ -17,7 +17,9 @@ name: Terraform
 # value by value (.github/scripts/terraform-tenant.sh). Identifiers AWS assigns
 # at apply time (pool, client and key ids, ARNs once the account id is masked)
 # are not secrets and do print. The summary lists resource addresses and
-# actions, never values, and the saved plan is encrypted before upload.
+# actions, never values, and the saved plan leaves the plan job only as
+# tfplan.age, sealed with age to the production environment's public key
+# (psd-dev-standards 08, "Plan encryption").
 on:
   push:
     branches: [main]
@@ -61,6 +63,19 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      # plan_seal.py and install_age.sh from the org standards repo, at the
+      # same commit this repository's other PSD401/.github reusables use.
+      - name: Check out plan sealing helpers
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: PSD401/.github
+          ref: 01867439a568873fa0dbb1b1af054a6a68865f40 # v1.26.0
+          persist-credentials: false
+          path: _standards
+          sparse-checkout: |
+            scripts/iac/
+          sparse-checkout-cone-mode: false
 
       - name: Write tenant configuration
         env:
@@ -106,27 +121,28 @@ jobs:
 
       # A saved plan holds tenant values and the partner client secret, and a
       # public repository's artifacts can be downloaded by anyone signed in to
-      # GitHub, so it is encrypted with a passphrase only this repository's
-      # secrets hold.
-      - name: Encrypt the plan for the apply
+      # GitHub, so it is sealed with age to the public key in the repository
+      # variable PSD_PLAN_RECIPIENT_PRODUCTION. Only the matching secret key,
+      # the production environment secret PSD_PLAN_KEY, opens it, and only a
+      # job that passed that environment's reviewers can read that secret.
+      # plan_seal.py removes the plaintext plan once it is sealed.
+      - name: Install age (pinned, SHA-256 checked)
+        if: steps.plan.outputs.changes == 'true'
+        run: bash "$GITHUB_WORKSPACE/_standards/scripts/iac/install_age.sh"
+
+      - name: Seal the plan for the apply (age)
         if: steps.plan.outputs.changes == 'true'
         working-directory: ${{ env.ROOT }}
         env:
-          PASSPHRASE: ${{ secrets.TERRAFORM_PLAN_PASSPHRASE }}
-        run: |
-          if [ -z "$PASSPHRASE" ]; then
-            echo "::error::TERRAFORM_PLAN_PASSPHRASE is not set for this repository."
-            exit 1
-          fi
-          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 \
-            --output "$RUNNER_TEMP/tfplan.gpg" tfplan <<< "$PASSPHRASE"
+          PLAN_RECIPIENT: ${{ vars.PSD_PLAN_RECIPIENT_PRODUCTION }}
+        run: python3 "$GITHUB_WORKSPACE/_standards/scripts/iac/plan_seal.py" seal --recipient "$PLAN_RECIPIENT" tfplan "$RUNNER_TEMP/tfplan.age"
 
-      - name: Keep the encrypted plan for the apply
+      - name: Keep the sealed plan for the apply
         if: steps.plan.outputs.changes == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tfplan-stateful
-          path: ${{ runner.temp }}/tfplan.gpg
+          path: ${{ runner.temp }}/tfplan.age
           retention-days: 1
           if-no-files-found: error
 
@@ -151,6 +167,19 @@ jobs:
         with:
           persist-credentials: false
 
+      # plan_seal.py and install_age.sh from the org standards repo, at the
+      # same commit this repository's other PSD401/.github reusables use.
+      - name: Check out plan sealing helpers
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: PSD401/.github
+          ref: 01867439a568873fa0dbb1b1af054a6a68865f40 # v1.26.0
+          persist-credentials: false
+          path: _standards
+          sparse-checkout: |
+            scripts/iac/
+          sparse-checkout-cone-mode: false
+
       - name: Write tenant configuration
         env:
           BACKEND_HCL: ${{ secrets.TERRAFORM_STATEFUL_BACKEND_HCL }}
@@ -169,22 +198,26 @@ jobs:
           role-to-assume: ${{ secrets.AWS_TERRAFORM_APPLY_ROLE_ARN }}
           aws-region: ${{ env.STATE_REGION }}
 
-      - name: Fetch the encrypted plan
+      - name: Fetch the sealed plan
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: tfplan-stateful
           path: ${{ runner.temp }}
 
-      - name: Apply the saved plan
+      - name: Install age (pinned, SHA-256 checked)
+        run: bash "$GITHUB_WORKSPACE/_standards/scripts/iac/install_age.sh"
+
+      # PSD_PLAN_KEY is the production environment's secret, readable here
+      # because this job sets environment: production. plan_seal.py hands it
+      # to age on stdin, so the key never touches disk.
+      - name: Open the sealed plan (age)
         working-directory: ${{ env.ROOT }}
         env:
-          PASSPHRASE: ${{ secrets.TERRAFORM_PLAN_PASSPHRASE }}
+          PSD_PLAN_KEY: ${{ secrets.PSD_PLAN_KEY }}
+        run: python3 "$GITHUB_WORKSPACE/_standards/scripts/iac/plan_seal.py" open "$RUNNER_TEMP/tfplan.age" tfplan
+
+      - name: Apply the saved plan
+        working-directory: ${{ env.ROOT }}
         run: |
-          if [ -z "$PASSPHRASE" ]; then
-            echo "::error::TERRAFORM_PLAN_PASSPHRASE is not set for this repository."
-            exit 1
-          fi
-          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --decrypt \
-            --output tfplan "$RUNNER_TEMP/tfplan.gpg" <<< "$PASSPHRASE"
           terraform init -no-color -backend-config="$RUNNER_TEMP/backend.hcl"
           terraform apply -no-color tfplan
