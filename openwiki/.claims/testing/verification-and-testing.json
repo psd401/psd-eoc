@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:981956f005b6eac0e8f6c90b7f0cdfb6676c94370860fadb08381b9e452a41d6",
+  "pageVersion": "sha256:369be71d97b5ff7e385030c486a05aad31bc017a53cc9513f7979b55860e9d69",
   "claims": [
     {
       "id": "claim_f2c22dc6b3234f5e86b26c0d17f8e309",
@@ -256,7 +256,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:35504f265890a7d388c2533a6e7881cd9d5f3aa99c64d7662ef53f025180c98c"
+          "version": "repo-file-v1:sha256:96bc63883a4253e1d2f86432d68e13c5ea2f4e4b1fc35cb351514b64206be3ff"
         }
       ]
     },
@@ -298,17 +298,45 @@
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:35504f265890a7d388c2533a6e7881cd9d5f3aa99c64d7662ef53f025180c98c"
+          "version": "repo-file-v1:sha256:96bc63883a4253e1d2f86432d68e13c5ea2f4e4b1fc35cb351514b64206be3ff"
         },
         {
           "resource": "repo://.github/workflows/terraform.yml",
           "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
         }
       ]
+    },
+    {
+      "id": "claim_0ce1d67a82294d8b9e8217b58ae4dea0",
+      "statement": "The psd-ci.yml workflow runs only on pull_request events and invokes the reusable PSD401/.github reusable-psd-ci.yml workflow pinned to commit 01867439a568873fa0dbb1b1af054a6a68865f40 (v1.26.0), so its check is not re-run after merge.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L9",
+          "version": "repo-lines-v1:sha256:cee66039618e8a7bcff3cce2fc8c933c87e043ce0fa9f34a2c07e2e124ac7ebf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNiOTEyMjM3NWY5MzgwMWQxZDk0YTUxOGFmZGNhN2JhYTY2YmNmNTM5ZDE2ZjE5NTgwZWQ0NjExNjQxMmI2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM0MzE5MTVkMWM4OTllMDQwMDdmMWM4NTBlMzA3ODM0NGQwZDM1MzE1MWUxODI4ZDE3OGNmMjVlMjRiYjVjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg0NmI2OTM4YzdlMzAyYWQ1YjMyNjQ0ZmE1ODM4YjgzNjJmOThjZDgyYjdkYzkzOGZmNjIyY2M5M2YwYmUwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6843a949d1664ed4acf1cd89ce526a2b",
+      "statement": "The psd-ci.yml install command installs poppler-utils and runs bun install --frozen-lockfile, because the unit gate fails on any runtime skip and pdf.test.ts skips its rendering tests without pdftotext.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L10-L15",
+          "version": "repo-lines-v1:sha256:324894336bc2539e12ebf690e4687d1e60620e08c31e0d963b48e15148fa4dd2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRkNjgwY2RhNzJkNDJkNDg5Mjc0ZDQwOWMzMzIzNDM3NDVhN2FkMjQ0YTZlNmI3MGQ5NWI3ZWZkNzJlMGJhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBjMWI3NTY5ZDFlZDU1YzE3NjEzOGU4ODlmYTU0YjUzZmVkZGE2ODUyMjI1NzViODUxMjQ1ZWRiYzQ1NGI2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdjZGQzM2IzOWRkNTRhMWE5MjBiYzQyZmZlODkxOGJjYmE1NTAyMThkNzkxMTMzN2JmM2Q1NzYxZTU2YzM5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ4NjgxODA2NmE2MmE3YTVkZjNiMWNmMjYwZWEyZGU1ZGM0ZjU3OGYzMTE1ZjI2MGQ0ZjQ3NzI3MTBhM2Q1MSJ9"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
+        },
+        {
+          "resource": "repo://scripts/test.ts",
+          "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:26.722Z"
+    "at": "2026-12-21T08:06:42.822Z"
   }
 }

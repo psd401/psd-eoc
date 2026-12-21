@@ -5,7 +5,7 @@ description: Entry point to the OpenWiki knowledge base for psd-eoc, an open-sou
 tags: [quickstart, navigation, psd-eoc]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:26.722Z
+    at: 2026-12-21T08:06:42.822Z
 sources:
   - id: openwiki-source-312c98635de59af0c05a08b2
     resource: repo://.claude/rules/mobile.md
@@ -35,7 +35,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-9acb7c1bc2aa9e7635fcbb57
     resource: repo://scripts/test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:26.722Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:42.822Z" }
 ---
 
 # PSD EOC wiki quickstart
@@ -126,7 +126,7 @@ bun run test:db:stop
 
 `bun run check` runs formatting, lint with zero warnings, `verify:config`, `verify:docs`, `verify:terraform`, every workspace typecheck, the server build, and the full test gate. It needs Docker, a synthetic PostgreSQL and Poppler's `pdftotext`, and is warranted for cross-package or pre-merge verification. `bun run test:unit` is a database-free diagnostic subset; it is not a substitute for `bun run check`. `bun run test:web` starts a dev server for manual use, never exits, and asserts nothing.
 
-In CI, `.github/workflows/ci.yml` runs the complete `bun run check` in its gate job with PostgreSQL and Poppler's `pdftotext` installed, and `.github/workflows/psd-ci.yml` runs the reusable pull-request check, whose test step is `bun run test:unit`.
+In CI, `.github/workflows/ci.yml` runs the complete `bun run check` in its gate job with PostgreSQL and Poppler's `pdftotext` installed. `.github/workflows/psd-ci.yml` runs only on `pull_request` and calls the reusable PSD CI workflow pinned to v1.26.0; its lint step runs `bun run format:check && bun run lint && bun run verify:config && bun run verify:docs`, and its test step runs `bun run test:unit`, the database-free subset. The OpenWiki regeneration workflow, `.github/workflows/openwiki-update.yml`, runs on `workflow_dispatch` and a Monday 08:00 UTC schedule with no push trigger, under a concurrency group named `openwiki` that cancels in-progress runs; it calls the reusable OpenWiki workflow pinned to v1.26.0 with `base_branch: main`.
 
 ## Working conventions
 
