@@ -43,7 +43,7 @@ openwiki:
     - bun run test:unit
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:26.722Z
+    at: 2026-12-21T08:06:42.822Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -83,7 +83,7 @@ sources:
     resource: repo://scripts/test.ts
   - id: openwiki-source-d2f770de8297f36f9e24ac19
     resource: repo://scripts/verify-terraform.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:42.822Z" }
 ---
 
 # Verification and testing
@@ -246,7 +246,7 @@ CI runs on pull requests to `main` (types `labeled`, `opened`, `reopened`, `sync
 - **`mobile`** runs when `mobile` is true: Expo dependency compatibility (`expo:check`), the shared React runtime check (`react:check`), native project generation without installing dependencies (`prebuild:check`), and greps of the generated native safety configuration (bundle identifier, Android notification channel, removed storage and overlay permissions, light interface style, and the iOS push entitlement).
 - **`native-e2e`** calls the reusable `mobile-e2e.yml` only for pull requests that carry the `mobile-e2e` or `direct-push-cutover` label and where `code` or `workflows` is true. `mobile-e2e.yml` can also be started directly with its own `workflow_dispatch` trigger, which bypasses this label gate. macOS runners are expensive, so this suite is label-gated on pull requests.
 
-`psd-ci.yml` is the organization-standard PSD CI workflow. It runs the static half of the gate (`format:check`, `lint`, `verify:config`, `verify:docs`) and then `bun run test:unit`. It does not run `bun run check`; the `gate` job in `ci.yml` is the pull request check that covers the full gate.
+`psd-ci.yml` is the organization-standard PSD CI workflow. It runs on `pull_request` only and calls the reusable `PSD401/.github` `reusable-psd-ci.yml` workflow pinned to v1.26.0 (commit `01867439a568873fa0dbb1b1af054a6a68865f40`). Its install command installs `poppler-utils` and runs `bun install --frozen-lockfile`. Its lint command is `bun run format:check && bun run lint && bun run verify:config && bun run verify:docs`, the static half of the gate. Its test command is `bun run test:unit`, the database-free subset. It does not run `bun run check`; the `gate` job in `ci.yml` is the pull request check that covers the full gate.
 
 `mobile-e2e.yml` (`workflow_call` and `workflow_dispatch` only) runs two jobs. The iOS job runs on `macos-latest` and the Android job on `ubuntu-latest`. Both verify the provider-free harness, then run `packages/mobile/e2e/run.ts` for their platform. Maestro 2.7.0 is downloaded from its release URL and verified against a pinned SHA-256 before use. The Android job builds a debug development client for `x86_64`, creates an Android 35 emulator, and runs the suite; both jobs upload their evidence as artifacts. The workflow sets `EXPO_PUBLIC_PSD_EOC_SYNTHETIC_*` fixtures and `PSD_EOC_E2E_SYNTHETIC_ONLY=true`.
 
@@ -254,7 +254,7 @@ CI runs on pull requests to `main` (types `labeled`, `opened`, `reopened`, `sync
 
 ### Action pinning
 
-Every third-party `uses:` reference in the workflow files is pinned to a full 40-character commit SHA with a version comment (for example `actions/checkout@3d3c42e5… # v7.0.1`). The reusable `PSD401/.github` workflows are pinned the same way. The one unpinned reference is the local `./.github/workflows/mobile-e2e.yml` call in `ci.yml`, which is a file in this repository. Nothing in this repository's scripts or tests enforces the pinning, so when you add or bump an action, pin it to a SHA yourself and keep the version comment. The rhysd/actionlint container image in the `workflows` job is pinned by digest instead.
+Every third-party `uses:` reference in the workflow files is pinned to a full 40-character commit SHA with a version comment (for example `actions/checkout@3d3c42e5… # v7.0.1`). The reusable `PSD401/.github` workflows are pinned the same way; `psd-ci.yml` pins `reusable-psd-ci.yml` at v1.26.0. The one unpinned reference is the local `./.github/workflows/mobile-e2e.yml` call in `ci.yml`, which is a file in this repository. Nothing in this repository's scripts or tests enforces the pinning, so when you add or bump an action, pin it to a SHA yourself and keep the version comment. The rhysd/actionlint container image in the `workflows` job is pinned by digest instead.
 
 ## Narrowest validation by change area
 

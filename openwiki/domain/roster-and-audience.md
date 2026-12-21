@@ -31,7 +31,7 @@ openwiki:
   validation_commands: [bun test packages/server/lib/roster]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:26.159Z
+    at: 2026-12-21T08:06:42.822Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -75,7 +75,7 @@ sources:
     resource: repo://packages/server/lib/roster/stale-report.ts
   - id: openwiki-source-420e36d788917464181e5a4f
     resource: repo://packages/server/scripts/operations/sync-access-membership.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:42.822Z" }
 ---
 
 # Roster snapshots, group sources, and audience resolution
@@ -108,18 +108,17 @@ Google Groups membership does not flow through `syncRoster`. The sync reads only
 
 ## Sync flow
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: a semicolon inside a label breaks rendering; rephrase the label. -->
-```text
+```mermaid
 flowchart LR
-  AM[Scheduled access-membership run, roster scope] -->|validated Cloud Identity reads| GM[group_members]
+  AM["Scheduled access-membership run, roster scope"] -->|validated Cloud Identity reads| GM[group_members]
   GM --> PUB[publishScheduledRosterSnapshot]
-  EB[EventBridge event] --> RT[POST /api/jobs/roster-sync]
+  EB[EventBridge event] --> RT["POST /api/jobs/roster-sync"]
   RT -->|bearer token and strict envelope| SY[syncRoster]
-  ADM[Administrator publish or manual save] --> SY
+  ADM["Administrator publish or manual save"] --> SY
   PUB --> SY
-  SY --> V{every configured source read, valid, and not suspicious?}
-  V -- yes --> S[new immutable snapshot and complete result]
-  V -- no --> R[recorded failed or partial-rejected result and alert; last complete snapshot stays]
+  SY --> V{"every configured source read, valid, and not suspicious?"}
+  V -- yes --> S["new immutable snapshot and complete result"]
+  V -- no --> R["recorded failed or partial rejected result and alert, last complete snapshot stays"]
 ```
 
 Caption: the scheduled publish, the EventBridge route, and the administrator publish all call `syncRoster`. Only a complete result creates a snapshot.

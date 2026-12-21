@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:130a4a1038cfb16a2d28653bcec99cb36461f88e0a425eb7210707125ead460b",
+  "pageVersion": "sha256:59f6f663fa9874b1819b42e3e6f63e675a2a61a6f646d24b229b2ce2f0bb670f",
   "claims": [
     {
       "id": "claim_b18e105bf8084972ab4132b0cc7fb71c",
@@ -182,7 +182,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:01f4f05dbc44212f0932c0b9e32ff6a2d811218b77211d5577b966e8298cc7eb"
+          "version": "repo-file-v1:sha256:843174696eec6dc6e724807f147509ec64b025ba697cddc1956e28d4dc298c0f"
         },
         {
           "resource": "repo://AGENTS.md",
@@ -192,7 +192,7 @@
     },
     {
       "id": "claim_597c0bc7200b45ca850775ad20cdb28a",
-      "statement": "CI is split between two workflows: .github/workflows/ci.yml's gate job runs the complete bun run check with PostgreSQL and Poppler installed, while .github/workflows/psd-ci.yml is a reusable pull-request check whose test step is bun run test:unit, the database-free subset.",
+      "statement": "CI is split between two workflows: .github/workflows/ci.yml's gate job runs the complete bun run check with PostgreSQL and Poppler installed, while .github/workflows/psd-ci.yml runs only on pull_request, calls the reusable PSD CI workflow pinned to v1.26.0, runs bun run format:check, bun run lint, bun run verify:config and bun run verify:docs in its lint step, and runs bun run test:unit, the database-free subset, in its test step.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml#L116-L178",
@@ -200,13 +200,23 @@
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:35504f265890a7d388c2533a6e7881cd9d5f3aa99c64d7662ef53f025180c98c"
+          "version": "repo-file-v1:sha256:96bc63883a4253e1d2f86432d68e13c5ea2f4e4b1fc35cb351514b64206be3ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_64bbc9ef11b24c59bc8fe9bc8c884815",
+      "statement": "The OpenWiki regeneration workflow .github/workflows/openwiki-update.yml runs on workflow_dispatch and a Monday 08:00 UTC cron with no push trigger, uses a concurrency group named openwiki with cancel-in-progress enabled, calls the reusable OpenWiki workflow pinned to v1.26.0 with base_branch main, passes the BEDROCK_API_KEY and PSD_AUTOMATION_APP_PRIVATE_KEY secrets, and grants contents write and pull-requests write.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:843174696eec6dc6e724807f147509ec64b025ba697cddc1956e28d4dc298c0f"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:26.722Z"
+    "at": "2026-12-21T08:06:42.822Z"
   }
 }
