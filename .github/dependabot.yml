@@ -49,3 +49,10 @@ updates:
       # 2026-12-21 to hold postgres at 3.4.9 for every update type until a
       # reviewed PR ports the patch.
       - dependency-name: 'postgres'
+      # typescript-eslint 8.76.0 refuses to run on TypeScript 7, and
+      # lib/capabilities/execution-boundary.test.ts uses the compiler API that
+      # TypeScript 7 no longer exports, so lint and typecheck both fail
+      # (#771, 2026-12-21). Remove this when typescript-eslint supports it.
+      - dependency-name: 'typescript'
+        update-types:
+          - 'version-update:semver-major'
