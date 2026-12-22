@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit --project tsconfig.json && bun run synth:example"
   },
   "dependencies": {
-    "@aws-sdk/client-sesv2": "3.1193.0",
+    "@aws-sdk/client-sesv2": "3.1194.0",
     "@aws-sdk/client-sts": "3.1194.0",
     "@psd-eoc/contracts": "workspace:*",
     "aws-cdk-lib": "2.279.0",
