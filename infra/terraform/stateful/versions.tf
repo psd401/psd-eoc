@@ -1,7 +1,7 @@
 terraform {
   # Pinned to one minor line so every operator and every CI job plans with the
   # same Terraform. docs/terraform-migration-plan.md records the decision.
-  required_version = "~> 1.16.0"
+  required_version = "~> 1.17.0"
 
   # The tenant's state bucket is never committed: this repository is public.
   # The checked-in bucket name is deliberately unusable, exactly as the
