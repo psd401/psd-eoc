@@ -51,6 +51,14 @@ resource "aws_sesv2_configuration_set" "cognito" {
   suppression_options {
     suppressed_reasons = ["BOUNCE", "COMPLAINT"]
   }
+
+  # SES reports delivery options (max_delivery_seconds = 0) for a set that
+  # declares none, and the provider plans to remove them on every run; an apply
+  # leaves what SES reports as it was. While this is here, a delivery_options
+  # block added to this resource has no effect.
+  lifecycle {
+    ignore_changes = [delivery_options]
+  }
 }
 
 # Bounce, complaint and reject events carry partner addresses, so the topic is

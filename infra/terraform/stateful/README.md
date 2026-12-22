@@ -164,6 +164,10 @@ replaces the earlier decision to attach no set:
   message to arrive.
 - **Suppression stays on** for `BOUNCE` and `COMPLAINT`, stated on the set
   rather than inherited (standard 17 rule 8).
+- **Delivery options are ignored.** SES reports an empty delivery-options block
+  for a set that declares none, so without `ignore_changes` every plan offers to
+  remove it and every apply leaves it in place. To set a TLS policy or a
+  delivery time limit, take `delivery_options` out of `ignore_changes` first.
 
 ## Changing the relying-party id
 
