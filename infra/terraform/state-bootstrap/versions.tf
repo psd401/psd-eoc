@@ -1,6 +1,6 @@
 terraform {
   # The same line as every other AWS root, so one Terraform plans them all.
-  required_version = "~> 1.16.0"
+  required_version = "~> 1.17.0"
 
   # Local state, on purpose: this root creates the bucket every other AWS root
   # keeps its state in, so it cannot keep its own there. A person with an
