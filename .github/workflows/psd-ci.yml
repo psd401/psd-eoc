@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   psd-ci:
-    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@0747593cbb2afc27ba2c261b9277ec1b1e37564d # v1.29.0
+    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@a594985ffcf81b44a05981798ae692aef4a1de0a # v1.29.2
     with:
       # pdftotext (Poppler) is required: the unit gate fails on any runtime
       # skip, and pdf.test.ts skips its 6 rendering tests without it. Same
