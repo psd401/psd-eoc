@@ -24,7 +24,7 @@ openwiki:
     - bun run verify:terraform
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:26.722Z
+    at: 2026-12-28T08:06:27.130Z
 sources:
   - id: openwiki-source-c42efd60bf03f1830172766a
     resource: repo://.github/scripts/terraform-plan-summary.sh
@@ -52,17 +52,20 @@ sources:
     resource: repo://infra/terraform/state-bootstrap/variables.tf
   - id: openwiki-source-3542ce4b3c3ee9af90c3c1bd
     resource: repo://infra/terraform/state-bootstrap/versions.tf
+  - id: openwiki-source-5f1a509a175ec7094c2407f6
+    resource: repo://infra/terraform/stateful/versions.tf
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-a6b57bc1d3c382e6d2ab0c7b
     resource: repo://scripts/verify-documentation.test.ts
   - id: openwiki-source-d2f770de8297f36f9e24ac19
     resource: repo://scripts/verify-terraform.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:26.159Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:27.130Z" }
 ---
 
 # Terraform state bootstrap and CI apply pipeline
 
+<!-- openwiki: broken internal link [infrastructure.md#terraform-migration-plan-phase-1-built-not-applied] heading anchor "terraform-migration-plan-phase-1-built-not-applied" does not exist in "infrastructure.md". Fix the href or restore the target, then delete this comment. -->
 Read this before changing `infra/terraform/state-bootstrap`, `.github/workflows/terraform.yml`, or the two helper scripts in `.github/scripts/`. The partner responder pool that this pipeline applies is described in [infrastructure](infrastructure.md#partner-first-responder-directory-terraform-stateful-root); the migration that gives the pipeline its purpose is in [infrastructure](infrastructure.md#terraform-migration-plan-phase-1-built-not-applied).
 
 ## Apply authority
@@ -109,10 +112,10 @@ sequenceDiagram
   Dev->>Plan: push to main on stateful, workflow or scripts
   Plan->>Plan: write tenant config with masked values
   Plan->>Plan: assume plan role and run terraform plan with lock off
-  Plan->>Plan: write summary, then encrypt and upload the plan if changes
+  Plan->>Plan: write summary, then seal the plan with age and upload it if changes
   Plan->>Gate: apply job waits for approval
   Gate->>Apply: reviewer approves
-  Apply->>Apply: assume apply role and decrypt the plan
+  Apply->>Apply: assume apply role and open the sealed plan with age
   Apply->>Apply: terraform apply the saved plan
 ```
 
@@ -120,9 +123,10 @@ Caption: a plan is produced and reviewed on `main`, then the exact saved plan is
 
 - **Triggers:** `push` to `main` filtered to `infra/terraform/stateful/**`, the workflow file and `.github/scripts/terraform-*.sh`, plus `workflow_dispatch` (used for the first apply, which needs no code change). There is no `pull_request` trigger; pull requests get only the credential-free `bun run verify:terraform` in the gate.
 - **Concurrency:** group `terraform-stateful` with `cancel-in-progress: false`, so runs queue and each saved plan is never stale.
+- **Terraform version:** the plan and apply jobs both install Terraform `1.17.3` through `hashicorp/setup-terraform`, and the two roots pin `required_version = "~> 1.17.0"`. The workflow pin and the roots' line change together; `verify-terraform` derives the minor line from each root's `versions.tf`.
 - **Plan job:** runs only on `refs/heads/main`. `terraform-tenant.sh` writes `backend.hcl` and `stateful.tfvars` from the `TERRAFORM_STATEFUL_BACKEND_HCL` and `TERRAFORM_STATEFUL_TFVARS` secrets into `$RUNNER_TEMP`, masks each quoted value and 12-digit account id with `::add-mask::` before anything prints (values shorter than four characters are not masked), and exports `STATE_REGION` from the backend's `region` line. The plan exits 0 for no changes and 2 for changes (`-detailed-exitcode`); other codes fail.
 - **Summary:** `terraform-plan-summary.sh` writes a Markdown table of each changed resource's address and actions from `plan.json`, never values. It warns when any resource would be deleted or replaced, which needs explicit human approval under psd-dev-standards 08.
-- **Saved plan:** sealed with age (v1.3.2, installed SHA-256 checked) by PSD401/.github `scripts/iac/plan_seal.py` to the public key in repository variable `PSD_PLAN_RECIPIENT_PRODUCTION`, and uploaded only as `tfplan.age` in artifact `tfplan-stateful` with one-day retention. The apply job opens it with the `production` environment secret `PSD_PLAN_KEY`, passed to age on stdin, and runs `terraform apply` on that file.
+- **Saved plan:** sealed with age (installed by `install_age.sh` from the same PSD401/.github checkout, SHA-256 checked) by `scripts/iac/plan_seal.py` to the public key in repository variable `PSD_PLAN_RECIPIENT_PRODUCTION`, and uploaded only as `tfplan.age` in artifact `tfplan-stateful` with one-day retention. The apply job opens it with the `production` environment secret `PSD_PLAN_KEY`, passed to age on stdin, and runs `terraform apply` on that file.
 - **Apply job:** `needs: plan`, runs only when the plan reported changes, and waits on `environment: production`. The environment must allow deployments from `main` only, or a branch could name it and reach the apply role.
 
 Caveat: the artifact and logs are public, because the repository is public. Tenant values are masked only as far as the masking script can see them, and plan output that contains an AWS-assigned identifier (pool id, client id, ARN) does print. The encryption is what protects the plan itself.
@@ -136,7 +140,7 @@ Repository secrets: `AWS_TERRAFORM_PLAN_ROLE_ARN` (`plan_role_arn` output), `AWS
 - **Where to start:** the trust policy and subject in `roles.tf`, the state write deny in `state.tf`, the grant lists in `permissions.tf`, the ceiling in `boundary.tf`, and the job graph in `.github/workflows/terraform.yml`.
 - **Invariants to keep:** plan trusts only `main`; apply trusts only `production`; only apply and break-glass write state; the boundary still covers both CI roles and the state key; the workflow never prints values; the saved plan is encrypted before upload.
 - **Growing the stateful root:** when the migration imports more resources into `infra/terraform/stateful`, `permissions.tf` grows in the same pull request, and the `psd-eoc-*` name or tag scopes must still cover them.
-- **Focused checks:** `bun run verify:terraform` (runs `fmt`, `validate` and `terraform test` for both roots with mocked providers; the bootstrap runs are listed in [verification and testing](../testing/verification-and-testing.md#repository-level-contracts)). Test runs in `infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl`: `apply_role_trusts_only_the_production_environment`, `plan_role_trusts_main_only`, `both_roles_carry_the_boundary_and_short_sessions`, `plan_role_only_reads`, `boundary_denies_what_no_ci_role_may_do`, `apply_role_may_create_only_the_cognito_email_service_role`, `state_bucket_is_versioned_encrypted_private_and_retained`, and `only_ci_apply_and_break_glass_write_state`.
+- **Focused checks:** `bun run verify:terraform` (runs `init -backend=false`, `fmt`, `validate` and `terraform test` for both roots with mocked providers; the bootstrap runs are listed in [verification and testing](../testing/verification-and-testing.md#repository-level-contracts)). Test runs in `infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl`: `apply_role_trusts_only_the_production_environment`, `plan_role_trusts_main_only`, `both_roles_carry_the_boundary_and_short_sessions`, `plan_role_only_reads`, `boundary_denies_what_no_ci_role_may_do`, `apply_role_may_create_only_the_cognito_email_service_role`, `state_bucket_is_versioned_encrypted_private_and_retained`, and `only_ci_apply_and_break_glass_write_state`.
 - **Scope boundary:** agents never run `apply`, `import`, or `terraform init` against a real backend, and never apply `state-bootstrap` (AGENTS.md, "Production"). No unit test exercises the workflow's job logic or the two helper scripts. Its guards are actionlint, which the CI `workflows` job runs when workflow files change, and the `forbids workflows that deploy the CDK stack or its images` test in `scripts/verify-documentation.test.ts`, which the file must pass.
 - **Watch out:** `ci.yml`'s `changes` filter lists `.github/*` as non-code, so a pull request that touches only `.github/workflows/terraform.yml` or `.github/scripts/terraform-*.sh` skips the browser and mobile jobs. The `gate` job has no classifier condition, so `bun run check` (which includes `verify:terraform`) still runs on every pull request. That gate does not execute the helper scripts, though, so a change to `terraform-tenant.sh` or `terraform-plan-summary.sh` is checked only by running the script's logic by hand, for example against synthetic values in a scratch directory.
 - **Expensive or conditional:** a real `plan` or `apply` needs AWS credentials, GitHub secrets and the `production` environment, so it is never a local validation step.

@@ -52,7 +52,7 @@ openwiki:
     - bun test packages/mobile/src
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:26.722Z
+    at: 2026-12-28T08:06:27.130Z
 sources:
   - id: openwiki-source-312c98635de59af0c05a08b2
     resource: repo://.claude/rules/mobile.md
@@ -82,6 +82,8 @@ sources:
     resource: repo://packages/mobile/eas.json
   - id: openwiki-source-37b91aea9de43fbef05006c8
     resource: repo://packages/mobile/package.json
+  - id: openwiki-source-e513627cf3c906338b7b29ae
+    resource: repo://packages/mobile/scripts/check-expo-compatibility.ts
   - id: openwiki-source-01b7357ec5cead40bc261212
     resource: repo://packages/mobile/scripts/distribution-config.test.ts
   - id: openwiki-source-1c65c1958ef91c7ed6f9fa4d
@@ -134,7 +136,7 @@ sources:
     resource: repo://packages/mobile/src/lib/start/start-mutation-store.ts
   - id: openwiki-source-d8420719e1bb97bcf4e4d9e7
     resource: repo://packages/server/lib/auth/sessions.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:26.722Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:27.130Z" }
 ---
 
 # Mobile app (`packages/mobile`)
@@ -250,9 +252,9 @@ The mobile bundle identifier, the Android package and the keychain service names
 
 Store and release state is owned by the [operational readiness register](../../docs/INTEGRATIONS.md) and nowhere else. This page describes the configuration that produces builds and submissions; it does not restate which build is in which store. The procedures are in `docs/runbooks/release.md`, `docs/runbooks/appstore-setup.md` and `docs/runbooks/app-store-review.md`.
 
-- **Build profiles.** `eas.json` uses remote app-version and commit sourcing and requires a commit. `development` and `preview` are internal distribution builds with push registration forced off. `production` is store distribution with `autoIncrement` build numbers and push registration forced on. The Expo SDK 57 dependency set is pinned to one compatibility patch set in `package.json`, checked by `expo:check`.
+- **Build profiles.** `eas.json` uses remote app-version and commit sourcing and requires a commit. `development` and `preview` are internal distribution builds with push registration forced off. `production` is store distribution with `autoIncrement` build numbers and push registration forced on. The Expo SDK 57 dependency set is pinned to one compatibility patch set in `package.json` (currently `expo` `~57.0.33`, with `react-native` `0.86.3` and `react` `19.2.3`). `scripts/distribution-config.test.ts` asserts that pinned set, and `expo:check` (`scripts/check-expo-compatibility.ts`) fails only on a major or minor mismatch with the SDK; a newer patch release is reported but does not block.
 - **Submit profiles.** The `internal` Android submit targets the Play internal track with `releaseStatus` `completed` and changes not sent for review. The `production` Android submit targets the alpha track as a `draft` with changes not sent for review, so a closed-test release is staged but never released by the profile. The `production` iOS submit is routed by the App Store Connect app identifier in `eas.json`; that identifier is routing configuration only and is not an approval.
-- **Remote-update policy.** `package.json` records `psdEocReleasePolicy`: remote updates are disabled in the current runtime, re-enabling them requires a new app version and a store build, and store submission requires human approval. Push, auth, native, runtime, persistent-data-shape, start-event, human-only-action, real-drill-classification and live-provider-gate changes are listed as store-build-required change kinds.
+- **Remote-update policy.** `package.json` records `psdEocReleasePolicy`: remote updates are disabled in the current runtime, any future remote update must be code-signed, re-enabling them requires a new app version and a store build, and store submission requires human approval. All current-runtime changes, push, auth, native, runtime, persistent-data-shape, start-event, human-only-action, real-drill-classification and live-provider-gate changes are listed as store-build-required change kinds, and safety-path changes also require a new app version.
 - **No automated submission or update.** `eas.json` has no `autoSubmit` or `groups` keys. The distribution-config test scans every package script and the `.github/workflows` and `.eas/workflows` files for `eas submit`, `eas update`, `--auto-submit` and submit job steps, and fails if any appears. Submission is a human-run step.
 - **Permission surface.** `app.json` lists Android permissions the build must block, including background and foreground-service location, activity recognition, audio recording, overlay, and external-storage read and write. Adding a permission there is a store-facing change, not an incidental one.
 
@@ -260,7 +262,8 @@ Store and release state is owned by the [operational readiness register](../../d
 
 - Bun unit tests colocated in `src`; native Jest tests in `native-tests/*.native.tsx` (run through `bun scripts/test-mobile-native.ts` at the repo root and in the full gate; see [verification](../testing/verification-and-testing.md)).
 - Native event room tests: `native-tests/event-room-screen.native.tsx` covers the title clamp, toggle, full accessibility label and the no-toggle short case (`mobile event-room title`). The clamp test was verified to fail when `numberOfLines` is removed.
-- Config guards: `native-config:check` (event-room and push native config), `expo:check`, `react:check`.
+- Config guards: `native-config:check` (event-room and push native config), `expo:check` (Expo SDK drift; minor and major mismatches block), `react:check`.
+- Test tooling versions (from `package.json`): native tests run on `jest` `29.7.0` with `jest-expo` `~57.0.6`, `@testing-library/react-native` `14.1.1` and `test-renderer` `1.3.3`. Versions are pinned in the manifest, so re-check them there rather than in prose when a bump lands.
 - **Partner journey e2e** (conditional): `bun packages/mobile/e2e/partner-run.ts ios` or `android` drives the partner sign-in, passkey offer and decline, and join-and-post Maestro flows (`e2e/flows/partner-sign-in.yaml`, `partner-passkey-offer.yaml`, `partner-passkey-decline.yaml`, `partner-join-and-post.yaml`) against a loopback development server and a disposable database from `packages/server/e2e/mobile-partner-fixture.ts`. Its harness accepts only an `http` loopback API origin and the exact synthetic partner authenticator, and it refuses the in-process start and push fixtures. Run it only for changes to the partner screen, the partner endpoints, or the partner session.
 - **Native tests for the partner screens:** `native-tests/partner-sign-in.native.tsx`, `native-tests/partner-passkey-offer.native.tsx` and `native-tests/partner-home.native.tsx`, run with `bun run --cwd packages/mobile test:native -- --testPathPattern partner`.
 - **Dual-platform e2e** (Maestro, synthetic only): `bun packages/mobile/e2e/run.ts ios` and `... android`. `run.ts` sets the exact synthetic fixtures (`issue-21`, `issue-32`), `PSD_EOC_E2E_SYNTHETIC_ONLY=true` and `EXPO_PUBLIC_PSD_EOC_PUSH_REGISTRATION_ENABLED=false` itself, and `requireSyntheticMobileE2E` refuses to run unless they hold. It reads the application ID from `app.json`, writes a `classification=drill` safety context, builds and installs the development client on the simulator or emulator, starts Metro on port 8081, runs the start-drill, push-open and event-room lifecycle flows, and captures a final all-clear screenshot that must exist for the run to pass. On iOS, `PSD_EOC_MOBILE_E2E_SKIP_NATIVE_BUILD` is refused because the installed client must come from the same run; a mock push never gets a token. Run both platforms for any behavior, copy, or flow change (AGENTS.md rule). CI: `.github/workflows/mobile-e2e.yml` runs both. These are conditional/expensive checks.

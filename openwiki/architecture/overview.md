@@ -13,7 +13,7 @@ openwiki:
     - The four human-only actions are never reachable by automation.
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:26.722Z
+    at: 2026-12-28T08:06:27.130Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -73,9 +73,11 @@ sources:
     resource: repo://packages/server/package.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-5983cedf1dd4ba28fd2a5ef7
+    resource: repo://scripts/ops/sms-registration/package.json
   - id: openwiki-source-f779bc63032065a704cb1bdf
     resource: repo://workers/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:26.722Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:27.130Z" }
 ---
 
 # PSD EOC architecture overview
@@ -84,7 +86,7 @@ PSD EOC is an open-source emergency notification and operations platform for sch
 
 ## Workspaces and what each owns
 
-Bun workspaces (`package.json`: `packages/*`, `workers`, `infra`, `infra/gcp`, `infra/lambda/*`, `scripts`, `scripts/ops`, `scripts/ops/*`). The root package is private and pins `bun@1.4.2`. Ownership table follows `docs/ARCHITECTURE.md`, verified against the tree.
+Bun workspaces are declared in the root [`package.json`](../../package.json#L12-L21): `packages/*`, `workers`, `infra`, `infra/gcp`, `infra/lambda/*`, `scripts`, `scripts/ops`, `scripts/ops/*`. The root package is private ([line 10](../../package.json#L10)) and pins `bun@1.4.2` as its package manager ([line 11](../../package.json#L11)). The root devDependencies pin `typescript` to `6.0.3` ([line 73](../../package.json#L73)); the `scripts/ops/sms-registration` workspace pins the same version ([line 20](../../scripts/ops/sms-registration/package.json#L20)). The root `typecheck` script runs `verify:workspaces` and then `typecheck` in every workspace ([line 30](../../package.json#L30)). Ownership table follows `docs/ARCHITECTURE.md`, verified against the tree.
 
 | Workspace | Owns | Must not own | Wiki page |
 | --- | --- | --- | --- |
@@ -95,6 +97,8 @@ Bun workspaces (`package.json`: `packages/*`, `workers`, `infra`, `infra/gcp`, `
 | `workers` | Email, SMS and push channel workers plus shared at-least-once processing | Activation authority, recipient reconstruction | [channel workers](../integrations/channel-workers.md) |
 | `infra` | AWS CDK stack, Lambdas (`infra/lambda/*`), monitoring, GCP Terraform (`infra/gcp`), AWS Terraform roots for the partner responder pool (`infra/terraform/stateful`) and the CI state bootstrap (`infra/terraform/state-bootstrap`), plus the Terraform CI workflow (`.github/workflows/terraform.yml`) | Tenant identity in source | [infrastructure](../operations/infrastructure.md) |
 | `scripts` | Test gate, doc/config verifiers, operator tooling (`scripts/ops`) | Unattended live-provider writes | [verification](../testing/verification-and-testing.md) |
+
+The server pins `next` at `16.5.3` ([`packages/server/package.json` line 30](../../packages/server/package.json#L30)), and its `typecheck` script runs `next typegen` before `tsc --noEmit` ([line 14](../../packages/server/package.json#L14)). The mobile app pins `expo` to `~57.0.33` ([`packages/mobile/package.json` line 46](../../packages/mobile/package.json#L46)).
 
 ## Runtime topology
 
@@ -220,4 +224,4 @@ Inside the stack, the database cluster and the delivery path are defined as foll
 
 - Start with the page for the area, then `packages/contracts/src` for the schema.
 - A new cross-package capability touches: contracts schema and `capability-catalog.ts` → server registration/handler → route in `packages/server/app` → consumers (mobile `src/lib`, MCP `manifest.ts`, workers). See [capability engine](capability-engine.md) for the full surface.
-- Narrow check: `bun run --cwd packages/server typecheck` (or the workspace touched). `AGENTS.md` names `bun run check` as the complete gate; it runs against a test database started with `bun run test:db:start`, and `bun run test:unit` is only a database-free diagnostic subset (see [verification](../testing/verification-and-testing.md)).
+- Narrow check: `bun run --cwd packages/server typecheck` (or the workspace touched). `AGENTS.md` names `bun run check` as the complete gate ([root `check` script](../../package.json#L62)); it runs against a test database started with `bun run test:db:start`, and `bun run test:unit` is only a database-free diagnostic subset (see [verification](../testing/verification-and-testing.md)).

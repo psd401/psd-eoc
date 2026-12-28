@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6f169aa35d8fbb14f5a0b55e9a37e34723b6cd006c5fb9eda2fc08d8e94d3e37",
+  "pageVersion": "sha256:b20f782dbba6e08dbf0fc5e99dae7973c89887ce668420e42bcd4a79c6ae7c38",
   "claims": [
     {
       "id": "claim_920c98374c7044f9bbbefa65ee592088",
@@ -312,17 +312,35 @@
     },
     {
       "id": "claim_31fd0f2597b1455c8b7806a5e8c67159",
-      "statement": "The partner pool's own one-time-code email uses a separate psd-eoc-<environment>-cognito configuration set, not the alert set or the partner account-mail set.",
+      "statement": "The partner pool's one-time-code email is sent through the district SES identity using its own configuration set named psd-eoc-<environment>-cognito (local.cognito_configuration_set_name, resource aws_sesv2_configuration_set.cognito). That set is distinct from the alert configuration set psd-eoc-transactional and from the partner account-mail set psd-eoc-production-partner.",
       "evidence": [
         {
-          "resource": "repo://infra/terraform/stateful/main.tf",
-          "version": "repo-file-v1:sha256:8851a4551d1f8cf3cd25fd4e2c22e0e0f81237d6a85426c94be37d6e0971ec4a"
+          "resource": "repo://infra/src/config.ts#L13-L13",
+          "version": "repo-lines-v1:sha256:dfc2c68dc2bb8406eabc0df33ac89ed960ff220e3e6afa8da0e46e16465ce3a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjMmM2OGRjMmJiODQwNmVhYmMwZGYzM2FjODllZDk2MGZmMjIwZTNlNmFmYThkYTBlNDZlMTY0NjVjZTNhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjMmM2OGRjMmJiODQwNmVhYmMwZGYzM2FjODllZDk2MGZmMjIwZTNlNmFmYThkYTBlNDZlMTY0NjVjZTNhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJkYzZiZDRjZjMyM2Y5YTRmNjZmNzYyNWI2MzA1OTVlMDg2MGRlMTNhZTE3MzBiMzk4NWMwMDk3ZjMyNWRlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU5NGIxOTdkNzQ1MWEyZjQyMjIwMTJkYWZkMTFiZGQxNDQxY2I0MDZhYzRiZWM3OTE4YTVmYTI3NzMxOGZkOCJ9"
+        },
+        {
+          "resource": "repo://infra/terraform/stateful/main.tf#L23-L25",
+          "version": "repo-lines-v1:sha256:69b325d3446b51bc7507dfba3eea1b2b3372b7ac17a05d08c08944b928abb661:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBiMzgzYjE1NDNiOTFhZGU3MjUyYzA5NmNmMGU0NDkwMTA4NDk3NzMwZWE2Y2QxMDIzYWNmMDJmMjdmZjRmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFmMjc2MjA4ZTg2ZTQwMjhiODZkN2MyZTRkNGNhNTZlNDVlOTc1Mzc4OWZjNTYzYzZlNjhmZWMwYzEwNDhmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQzOWFiZDdhNDk1MWJlZDY2OWE0NDRhNmZmNjk4ZDc2Nzk0OWYwNzhiMGFlZjA2OWJkNDRiMGI3NDdhODcxYyJ9"
+        },
+        {
+          "resource": "repo://infra/terraform/stateful/main.tf#L27-L35",
+          "version": "repo-lines-v1:sha256:ddb2a507c3bc404051f17919295c3e6ab59c6b6804e85239565fe6678d092ce4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE0OTNiZDhlODkyODJlNzk1OGMyOTdiMjExYTIyYjg5N2JmNWUzMTFlNzM4Y2FlMzcwYzM0OWRkY2QzMjQwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWMwMmZmZDQ3ZGJjMDlhNGIxZjhjM2M5ZWVhMzg2MDQzNGEzNTQ2YmNhNTg0NzAzODA5MzNhNWVlNzRmY2Q4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRlOTA4ZjBiZGRjNzRkMTA3Yjc0NTBmY2U5MWQxNDc0M2ZjMTc1MDg4MTA2ZTcwODk0NzNiNzBiYWQ3Mzk2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTUxY2M0ODk0OTJhNWU3ZTQ2OTgyNWQ2OTFhNDc1ZDdlNTY0NGFiYmYxYWYwMDczMjk0M2RjNWYwNTEwNDQ2YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d3a429bf3c74cd5a2bdb0d72c8f6c7d",
+      "statement": "The aws_sesv2_configuration_set.cognito resource in infra/terraform/stateful/main.tf ignores delivery_options through lifecycle ignore_changes, because SES reports a delivery-options block (max_delivery_seconds = 0) for a set that declares none; a delivery_options block added to that resource has no effect on apply.",
+      "evidence": [
+        {
+          "resource": "repo://infra/terraform/stateful/main.tf#L35-L61",
+          "version": "repo-lines-v1:sha256:926fce3343c8ddb3de0738970d489890d6f5d9bb43e1e0d5ab00aa519ade3a75:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMDJmZmQ0N2RiYzA5YTRiMWY4YzNjOWVlYTM4NjA0MzRhMzU0NmJjYTU4NDcwMzgwOTMzYTVlZTc0ZmNkOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkOThkMzE2N2Y2ZmExN2RlZWUzYWVjZWVmMDBjNTExOGQzMzI3N2UyNzk3ZTA2ZTFhNjA1MzQ0YTlmMzBmN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NmJmM2Q2M2RhNzUwYjA0ZWQxM2EyMWQzYTg2OGNhMWRiMjNmYjcwYjJkZTFlY2M2NGNkNzI1OTAxMDA2OTYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:26.722Z"
+    "at": "2026-12-28T08:06:27.130Z"
   }
 }

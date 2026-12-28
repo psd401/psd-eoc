@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1ea1082eac0dd022864396e632a8766af8b1b6f88a32d85c78a783e145e2916a",
+  "pageVersion": "sha256:5ee9871a0503e60802fbd5b23971c6abae56d1c64677a370e11a4a0eed2f6624",
   "claims": [
     {
       "id": "claim_cd4c9276816e49158f5295d7c3eef403",
       "statement": "Terraform applies only from CI: a GitHub production-environment approval gates the apply, which runs through an OIDC role pinned to that environment; nobody applies Terraform locally, and the one exception is the product owner's one-time apply of infra/terraform/state-bootstrap. Agents prepare plans and commands but never run apply, deploy, or import against a real account.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml#L118-L140",
-          "version": "repo-lines-v1:sha256:ae2dcc0edb4de65bdac7e0792c56bb03f7d503d73dd93439d9cb36e5758dcd07:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyODk2MDkyYmE5ZGRkZWVmNDRiMzZhYWNmNDY1ZGFiNjUxZjg0M2NhYzBmNjA5YjU0N2QxMDU2ZmFmODFjOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyOTI4ZjczMjg5NTIwMjU0MDg4MDE0ODljNGJiOTBhODA4NjEzOGEyZmYwNjcwNjIzYmFmNzk5NjZhNWRhYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNmVkZTI1ZjE4MTQ3MGJjMWU0Yzg1YTIxNTNiN2FkOTI4ZGI5YjEwNjA2ZDQ2NDg0M2RmYzY2ZTI1OWZhMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NWRhYmQ2YWQ4ZGRmNWRhNmRlODU0NDQ2NGNhMzAzMzRhMDNhNzhmYjVhMmExZjEyZDNmMjRmZmY3ZjExMGEifQ"
+          "resource": "repo://.github/workflows/terraform.yml#L149-L163",
+          "version": "repo-lines-v1:sha256:0d472acf9e1986d756ef5f69ddd7c99f99959ca177509b53ec57eed0b11f77af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YWFjMTk2MDA2ZjVjNmY2ZDVkZjY4YTM0YTVlYjI0NTBjMGFhNDM2MmZmOTBiODk0MjAwM2NiM2FkYTU0OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYWMxOWU0ZDA0N2I2NDM0N2FmMmM4OGZlYmZjMTQ3NjJlNzc0ZDgxZTIxNjMwZTkwMGNhY2VmNzIxNDQyZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MTM4NzAxZWI4MzNkOWFlZGZlYTI4ODU3YTBjYjIyYzVmYTY0MDk4MjMwZmM4N2FlNTJiNWVjOTgyYmI1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMGM5MGVmMzgyODY1MDNmYTAzOGM1Mzk4NTUyYTRlMjBhMTUyYzVkNDYzZTFlOWViZDE0ZDYwMGVmMTI5MjEifQ"
         },
         {
-          "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:efa7a8ef26c8bf47f14399e5e542ac1b3e2ccea5afd1650d3d9d5bba88f7c688"
+          "resource": "repo://AGENTS.md#L126-L136",
+          "version": "repo-lines-v1:sha256:1682cad8220480b65276945b379de96777ea3d779d7c71c789079a17af3d1bf6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxODk2MzY3ZjUxN2NiMGI5NDY4ZmIzYWQ3NTgwMzYzZGJiM2NjMGUwYjBiYmU5NmJjMzk1YWFmZTk3NjIxYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNjJmMTI4OTg4MGFiOGFlMzQ5NzIyMzUzMzhhZjJjZTQ1MDAxN2QzN2VlOGI0Nzk3ZGJjZDg4YmE0NmRkYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2MTI3MWFjNDA2YWFlMmFiYWZiODJjZTMxNWFkZjNiNWQ0ZWQzNWMzYWY2ZWQxZTNjNWNkZWU4OTZjNTA0OWYifQ"
         }
       ]
     },
@@ -21,8 +21,8 @@
       "statement": "The state-bootstrap root uses a local Terraform backend on purpose, because it creates the bucket every other AWS root uses for state; its state file is meant to stay outside the repository and holds no secret.",
       "evidence": [
         {
-          "resource": "repo://infra/terraform/state-bootstrap/versions.tf#L1-L18",
-          "version": "repo-lines-v1:sha256:b0b41ed2b2eafc7a1a1fb0b5bf2e82bccfd49929a683bbbe7a8e7d73cc9f635c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNjE2MWZiZmU1YjM2ZTA4MGFhOThlMGI4MDQzNGIyZjUzNDczN2EzMzEyYmVhYWNkYjkxMjU5OGYxZDUwZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://infra/terraform/state-bootstrap/versions.tf#L5-L10",
+          "version": "repo-lines-v1:sha256:86278668475080e9826e8e4bf058f9b08f84beb886205805a813357bb536180b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNlNWQyNDIyMTk1MWJiY2VlNzUyZDk2NzY5NTg0YjY1OGMzYzA0YWIxMzQ2OTgxODZhNjQ4NDhhZDgxODVmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ2MWI3ZGJlYWU1ODVlNWZlODdiMmFkNGM1YTVkYmY4ODYwYmM1ZjhiZmJiMDdkN2Q1Mjg3YzA2NzMyYjkyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2QwYjUyZDlmYmRlODg1Zjg3NTkwZGUyMTBjMzg2YjI4ZGIzNzNiMzM4YmU2OGEzYmIxODM0ZDE2ODJlOGVkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDVkYTU0OTIzODJiMGFmZDY4MGZkM2RiZTZmY2MzMmUzNTQ4MDcxZDY5ZDk4Yzg0YjFhM2Y4MWExMDY2YWIwMCJ9"
         }
       ]
     },
@@ -133,8 +133,8 @@
       "statement": "Only the apply role and the configured break-glass role ARNs may write the stateful state object or its .tflock file: the bucket policy denies PutObject, DeleteObject and DeleteObjectVersion on those keys for every other principal, and the plan role plans with -lock=false so it needs no write.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml#L88-L98",
-          "version": "repo-lines-v1:sha256:c6be781de4c3437081ef684c2ac67655f6928da57dd0a3f5a4480eea0025661e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhN2JlNDQzZjdkOWFmMzg0ODFhMjhhYWQ4OTRmOTdjY2NmZGMwOTZlMzA0ZDc3NGU5YzM5ZmIzZTFkMDQ1NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ODE5Y2YxNjdiOWRiMjFiMWY2YWU3ZTRmZDQ5NjgzMmM4Y2Y2NWUwNGI2ZjllYzA2YjI4ZDQyZTI2M2UxODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZTczNjIxMTdlMGRhNjdlZTQzYzc1NDQ1NTQ2NzNkNzI4NDMyNDA2YmQzYzY3OTEwNTEzZjNkMDZmNDhjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YTQxOGViYzdhODFmNDQ5YmEwN2Q0YzYxZTE4MDkzOGFjNTQ5MjliNGNlYzQ2OGEzODYxNGMyMjQ5N2M5NGMifQ"
+          "resource": "repo://.github/workflows/terraform.yml#L109-L109",
+          "version": "repo-lines-v1:sha256:50211ae899325f676ff51940026c945125b8d524a409cc12c33ba240a252e851:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAyMTFhZTg5OTMyNWY2NzZmZjUxOTQwMDI2Yzk0NTEyNWI4ZDUyNGE0MDljYzEyYzMzYmEyNDBhMjUyZTg1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAyMTFhZTg5OTMyNWY2NzZmZjUxOTQwMDI2Yzk0NTEyNWI4ZDUyNGE0MDljYzEyYzMzYmEyNDBhMjUyZTg1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTc4MTIwYjdmNmQ3NDg5YzNlMzRhY2Q4YmI4NTM0MjNjNjIzOThkNDk3YTNmZGYzMWViZWJjZjM5ZWJiZWNhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU1YzFkZTk0ZmI4YzkzYjU4Zjk5ZGFkZDEyYzIxNWM5MzIxNjNkMGNhZGQxNzliOGEyOWI5NzgxNTYwNTg1ZiJ9"
         },
         {
           "resource": "repo://infra/terraform/state-bootstrap/state.tf#L120-L150",
@@ -169,8 +169,8 @@
       "statement": "The terraform.yml workflow runs on push to main only for changes under infra/terraform/stateful, the workflow file, or .github/scripts/terraform-*.sh, and on workflow_dispatch; it has no pull_request trigger, so pull requests get no AWS credentials.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml#L21-L31",
-          "version": "repo-lines-v1:sha256:7327a6fd20f6aae51ab6913549684aec48d53bafa4b1bef6c695813f84a9c5ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjUyMWE2NDE0Yzk0ZTU4ZDg3NmMwYzdiOGMxNzg2MjAwODRkZWVlNjljNjQ4N2MzNGYxOWMwMWIwYzAxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMWQ3MGQ3MmJhZDIzMWQ0M2M1NzVhY2VmNjk0NjU4MGU0MzljODc5Nzk0ZWQyZWExZjRhNDAzNDAyNDUxNzIifQ"
+          "resource": "repo://.github/workflows/terraform.yml#L23-L32",
+          "version": "repo-lines-v1:sha256:aed95c54f0ede9afa6298f25094596aa06bcd78a282ccb1d150f3c8c10ae0804:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMmZhNzNmMDcwNDg5ZDk3MjRhMDI5ZGZiNTAyYWEwODg1MDdkMDg1NzliYmJjYzk0ZWQ5MzVjMWEwNTMzMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNjUzMmRkYzk5MmY4YzRmZjE4NzJjZDMzOWIxM2E5NjdlZGY1MjU1NzkwZDAzM2I5NDIxOTcyYTE4YTcyOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
         }
       ]
     },
@@ -179,8 +179,8 @@
       "statement": "Terraform workflow runs use the concurrency group terraform-stateful with cancel-in-progress false, so runs queue and a saved plan is never applied after the state has moved on.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml#L34-L40",
-          "version": "repo-lines-v1:sha256:bd8a4dfc2517ec52d87a58bdcc508a6d7a9ea54afc761c359131e90239f8f68c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNiMzhjZWRmMjJhYjc1MmVjZmUzNWQzMmQwNDdlOGQ2NTA2MjZmNmMwZDUxYzI0ZjUyZGFhYzFjNDEyNGU0YyJ9"
+          "resource": "repo://.github/workflows/terraform.yml#L39-L41",
+          "version": "repo-lines-v1:sha256:acfacc1c08df751ff23369631a98091562d29d8eccae5a44dfddee4a980d967a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRhZmUyNGRhZjM0ZDFiNWNmODNmY2FhM2Y1NmFhNGMxMDdjMDU4MDM5Yzg1N2JjYjZkNTE2ZDYyMTk0N2YwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRhMDFmMjhiNmIwNGQ0NWNhZDBmZTZiODYyZDFhODAyZDdjMWJjNWU3N2ViODg1ODAwYjhkOTFjZjdmNDQ4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQ2YTMwNmExZTQ2ZDA3YTk3ZjEzMGI5NGE0OTgwYTA4M2E1N2YyNWFhNzhkMjNhYmE1YTQxOGNjOTZhMGUxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA0ZTE4YTljMTNlMzUyNzY2NzQwYTY2ZTEyZjM3NGQwZjAyZWQxMGVkMjQ3NjVjZTc1OTgzMDUyNGVmNmQ3NCJ9"
         }
       ]
     },
@@ -189,8 +189,12 @@
       "statement": "The plan job runs only for refs/heads/main, assumes the plan role, runs terraform plan with -lock=false and -detailed-exitcode, treats exit code 2 as changes, and fails on other nonzero codes.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
+          "resource": "repo://.github/workflows/terraform.yml#L49-L53",
+          "version": "repo-lines-v1:sha256:b630676b9ef1b3b76070093cb738078f735a86d3f18a3ab126ce6f5cf826b656:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQxNmM1MDVlM2RiMjAyOGIwMDJlOTM0Y2Y1NWJjZTg3NzFhMjUyZGY4MzlmNjk3MmMyNzhlNzc2YTU5M2RjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U1ZTUwZTczZTVlMzIwMDEyNWZkZDBkYzE5ZDg0OGU0NjFlNDZlYzYzNTE2OWJkMTY5ZTFlYjgxNzMyMzVlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNiOThiZDMyYWI4Nzk0ZTdjN2VhOWFlMzAzZTVmN2ExMTRlZGQ1ZWMwY2ZiY2YwZThjMzk3MzEyZTljYmFkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhMTljNTgxYTM4NTQ3MzUwN2E2YTllYTQ2NGIzOTc4N2JlMDgyNDQ1ODFiYjc1M2ZiN2I0MGNkZjFkYmE2NCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L96-L113",
+          "version": "repo-lines-v1:sha256:c4704cad2538bec5ee3001b870340f9a909b7e993bf38757fe72444fd906d508:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YjFmODUzMTc2OTkyZDEwYmUzMTRkNzNjZjE5MjVkNDExYTcwMWMyOThmNGRkZTRlM2ZlODc3ZTYyNWUyOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ODE5Y2YxNjdiOWRiMjFiMWY2YWU3ZTRmZDQ5NjgzMmM4Y2Y2NWUwNGI2ZjllYzA2YjI4ZDQyZTI2M2UxODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NWUzZGEzNDU1NmJkNjE5MzI1ZjRmNjAxMTNiMjZkYjhmZDIyYjViNzdhZWQ1OTVjNjFhNDVlNjU0NGY4MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YTQxOGViYzdhODFmNDQ5YmEwN2Q0YzYxZTE4MDkzOGFjNTQ5MjliNGNlYzQ2OGEzODYxNGMyMjQ5N2M5NGMifQ"
         }
       ]
     },
@@ -216,15 +220,15 @@
     },
     {
       "id": "claim_f167d01714f84c4e8900cb748ffb67a4",
-      "statement": "When the plan has changes, the workflow encrypts the plan with symmetric gpg AES256 using the TERRAFORM_PLAN_PASSPHRASE secret and uploads it as artifact tfplan-stateful with one-day retention; the apply job decrypts that file and runs terraform apply on the saved plan.",
+      "statement": "When the plan has changes, the plan job seals the saved plan with age (plan_seal.py seal) to the public key in repository variable PSD_PLAN_RECIPIENT_PRODUCTION and uploads only tfplan.age as artifact tfplan-stateful with one-day retention; the apply job, which runs in the production environment, downloads it, opens it with the production environment secret PSD_PLAN_KEY, and runs terraform apply on that saved plan.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml#L118-L147",
-          "version": "repo-lines-v1:sha256:0bd157995d8ae96d9038836312b399edb1c8daaf2d9238680477a2eb447a5009:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyODk2MDkyYmE5ZGRkZWVmNDRiMzZhYWNmNDY1ZGFiNjUxZjg0M2NhYzBmNjA5YjU0N2QxMDU2ZmFmODFjOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYWMxOWU0ZDA0N2I2NDM0N2FmMmM4OGZlYmZjMTQ3NjJlNzc0ZDgxZTIxNjMwZTkwMGNhY2VmNzIxNDQyZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNmVkZTI1ZjE4MTQ3MGJjMWU0Yzg1YTIxNTNiN2FkOTI4ZGI5YjEwNjA2ZDQ2NDg0M2RmYzY2ZTI1OWZhMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMGM5MGVmMzgyODY1MDNmYTAzOGM1Mzk4NTUyYTRlMjBhMTUyYzVkNDYzZTFlOWViZDE0ZDYwMGVmMTI5MjEifQ"
+          "resource": "repo://.github/workflows/terraform.yml#L122-L147",
+          "version": "repo-lines-v1:sha256:d923dacfe5b16fd4fec5a4bbcff303fe2a594eb88f8d7e5f22ccfa79ea46e2aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MDg3MjJmY2U5OGIxZjk4OWNlZTg2OGM5ZGY1OWYyYzNhZTFiODI3MWQzMmU2NjZlYmVhMmJmMDZkNTkwOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZGFmNWYyNTgxMmM3MDViOTA4MzIyNTczOWE1MzFjZmY5NmM4MDE3M2UyMTJmMzAzZWZjYjg5ZWU0MDc3NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NDAyNjRjNTVhOTQ3ODAzMGE1OGZkZmYzNjBkZWE4NWExNDE2ZDJhOGU3YTA1NTBlM2U0ZWU0YjAxN2I2MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZDc2YWUwYTQ0ZjgwMzQyNTEwNmU5MmNmZGU3NzcxOGIyYjcwYWYyNWNiOTdmYzZhZjVjZTg0NjU0ZGJhMDMifQ"
         },
         {
-          "resource": "repo://.github/workflows/terraform.yml#L178-L190",
-          "version": "repo-lines-v1:sha256:4f8c0605344155a9863ce1263ee0dc8ce9927ad1cef5e2b7505aa24ed79e93f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NTQ4ZDMzN2IwMzgxODMwMDVjYjdhZjI4NjlmOTY1MTdjZTZlZjhlZjVhYmI5NjRhZjIxMmZkODc0NDhmOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMTgzNTlmYWI0YzVjNWZlMjMxM2EwMGY0Yzk1MjFkYjFmNDcxYTUyZDA3ZjFhNmUwYWUwMjIzZmE1NmQ4ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNmE5ODAyNjgzNzMzNTY1NTgzYmVhNGFiZDhkN2UzYWU1ZGI3OTk3MjVjZWE4OWQ5YWY2NDFhOGMzNjViYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/terraform.yml#L201-L223",
+          "version": "repo-lines-v1:sha256:c81f2bdd47eb79a5b4b897a6bdc07fd0754a2c1abebb0b0ec291680547a989c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYWZhYWM0ZWZiNTdmOWZhZmJiMGIxNTQ3ZDc5YjRiNTcxNjA4ZjRhMDM5MDk1NWMxMDIxZTFlOWRkY2Y2NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMTgzNTlmYWI0YzVjNWZlMjMxM2EwMGY0Yzk1MjFkYjFmNDcxYTUyZDA3ZjFhNmUwYWUwMjIzZmE1NmQ4ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NTUyMGQ3YTM2MzM3NmI1YjM4NDBhYmIwNWZjOTkxMDAwMWY3NDAyODJjMWU2MzdkY2JmYWEwZDM2YzI3ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -233,8 +237,8 @@
       "statement": "The apply job depends on plan, runs only on main when the plan reported changes, waits on the production environment, and assumes the apply role; the workflow comments require the environment to allow deployments from main only.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml#L136-L150",
-          "version": "repo-lines-v1:sha256:cb5d036546a14759c2f429d71499ca34f1b9e81448d92964537aad2645aa8aad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NDhiMDdkMWY4MWZmNDYzMDRiOWZhMDYzNzUzYjJhOGE3ZmUzMWRjODU3ZGZhMGQ4NDI5ZjlkODk5MjVjYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYxMDA4MGMzNjZmZTFjMmFlNjFiMzJmZWY4MjM1M2U1NmY4MTIyNzBmYTIzMTNjOWI0M2Q4YmYyNWY3ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzNDU1MGI1YzkwZDZlMmZjMDVkODljN2Y0OTM1NzNmMzI5MTMzOTMzYjI1OGZhZGQzNDMzODFlMTU4M2YwZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3N2ZjZWQxMjlmZmVhNWE0OWRkNzFmNjVjZjhlMmY2MjJlYWM1MmZmODZjMTY5MGZlYjhmNGJiYjcxMGVlOGMifQ"
+          "resource": "repo://.github/workflows/terraform.yml#L149-L163",
+          "version": "repo-lines-v1:sha256:0d472acf9e1986d756ef5f69ddd7c99f99959ca177509b53ec57eed0b11f77af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YWFjMTk2MDA2ZjVjNmY2ZDVkZjY4YTM0YTVlYjI0NTBjMGFhNDM2MmZmOTBiODk0MjAwM2NiM2FkYTU0OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYWMxOWU0ZDA0N2I2NDM0N2FmMmM4OGZlYmZjMTQ3NjJlNzc0ZDgxZTIxNjMwZTkwMGNhY2VmNzIxNDQyZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MTM4NzAxZWI4MzNkOWFlZGZlYTI4ODU3YTBjYjIyYzVmYTY0MDk4MjMwZmM4N2FlNTJiNWVjOTgyYmI1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMGM5MGVmMzgyODY1MDNmYTAzOGM1Mzk4NTUyYTRlMjBhMTUyYzVkNDYzZTFlOWViZDE0ZDYwMGVmMTI5MjEifQ"
         }
       ]
     },
@@ -247,8 +251,8 @@
           "version": "repo-lines-v1:sha256:8eefcb7cf9d0f1a7d97f39fa6a6a4a07d11e8d8b1972b1469201eae33efec965:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FhYjhmOWQyOWZmYjdlYmM1ZWNiNGE2YTI0OGI5M2I3NmE0ZTYzZDA4ZTIwNjdhNTU2YzMwMDVkNzFhOTY5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI2ZTgxZmMyYzg2NWJiODFmOGQyYmUxMmQzMjI0ZWRkMTk5OGU3MzkzZjAzOGFlOGY1ZTVjMzYwNDhiNTE4MSJ9"
         },
         {
-          "resource": "repo://.github/workflows/terraform.yml#L12-L19",
-          "version": "repo-lines-v1:sha256:cccf13f123136a46e80016b95082e88c2d8c5272d2f91659b7ce99edfe63937c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkOTllODEwM2RkYjUxMWFmODBjMDgzMGQyZTE2Zjk0MDM2OTE1NWRmNjMxZDhmMGE4NTUyNWZiMzI1ZmYyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE1MmZkM2VhZmM2YjlkYzY5NzYxNjdjZjAxNjk3YzliZjUyZWFhNmJiMWUyZTM2YzYzMjA0ZmQyY2YyZWFkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA2OTkxNTIzMWZhNTNlM2EzODIwZDNhNDliNjU4ZmJjOTNhMGVhN2NmNzEzOWQwNGEyZDk3MzI3OTI3Y2YzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFkMjM2NTk2YmY5NDU4NjNkNTdmZDI4ZTdiOThkNTBlYTliYWVhNzQxYzFiNzhjMzBlZDQ1OWM3MTMwZGEwYiJ9"
+          "resource": "repo://.github/workflows/terraform.yml#L15-L22",
+          "version": "repo-lines-v1:sha256:c8b1ecda83aa5f0c33d7f55cd829af85cfa7a036c2d3460127460bd37b357e28:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM0Njg3OWM2YmYzMmRmOTI3YmU0NDYyNTQ5MjJjMzZkMmEzMmQwMGNhZmM2NjQ3NjYxNjcyY2VhMWRjZDg0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU0M2Q5NTIzYTRjOTY1OTNkYzBkNmE3NTdhZmYyMzQ0YTRkMmY3NzNkMTg2ZGQyZGU4NGI2M2FiMjAwZWVmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc1MWUwZTc1MmJiMDQxMWIzNTYxZmIwOGFhNjgzMjRkZWQzZmQxZmJhNTllNzk2YjVlY2I0N2RiNjBlNWI4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEyYTAzOWI1MGYyNmMzYjgyMGU0M2Q0ZjcyZTQxMDg5MDk1Mzk0YjJkY2QwZTkwMjdmYjFhMDViNzQyNDhiNiJ9"
         }
       ]
     },
@@ -306,15 +310,31 @@
     },
     {
       "id": "claim_71b98340130046789d6e5e3d6f5897a7",
-      "statement": "The workflow needs the repository secrets AWS_TERRAFORM_PLAN_ROLE_ARN, AWS_TERRAFORM_APPLY_ROLE_ARN, TERRAFORM_STATEFUL_BACKEND_HCL, TERRAFORM_STATEFUL_TFVARS and TERRAFORM_PLAN_PASSPHRASE, and the first apply needs no code change because workflow_dispatch runs from main.",
+      "statement": "The workflow needs the repository secrets AWS_TERRAFORM_PLAN_ROLE_ARN, AWS_TERRAFORM_APPLY_ROLE_ARN, TERRAFORM_STATEFUL_BACKEND_HCL and TERRAFORM_STATEFUL_TFVARS, the repository variable PSD_PLAN_RECIPIENT_PRODUCTION, and the production environment secret PSD_PLAN_KEY; the first apply needs no code change because workflow_dispatch can run the workflow from main, and the plan job runs only for refs/heads/main.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/terraform.yml#L21-L31",
-          "version": "repo-lines-v1:sha256:7327a6fd20f6aae51ab6913549684aec48d53bafa4b1bef6c695813f84a9c5ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjUyMWE2NDE0Yzk0ZTU4ZDg3NmMwYzdiOGMxNzg2MjAwODRkZWVlNjljNjQ4N2MzNGYxOWMwMWIwYzAxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMWQ3MGQ3MmJhZDIzMWQ0M2M1NzVhY2VmNjk0NjU4MGU0MzljODc5Nzk0ZWQyZWExZjRhNDAzNDAyNDUxNzIifQ"
+          "resource": "repo://.github/workflows/terraform.yml#L137-L137",
+          "version": "repo-lines-v1:sha256:34b27d6bc0b498766c7630fd67d5c676e3f362c0168f4a636b160559e3af1db1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRiMjdkNmJjMGI0OTg3NjZjNzYzMGZkNjdkNWM2NzZlM2YzNjJjMDE2OGY0YTYzNmIxNjA1NTllM2FmMWRiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRiMjdkNmJjMGI0OTg3NjZjNzYzMGZkNjdkNWM2NzZlM2YzNjJjMDE2OGY0YTYzNmIxNjA1NTllM2FmMWRiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM1NmU1YjNjYTY2ODJlNjEwYWEzNTZmNjk5ZWUzMGNkMWJkNGRmOWYzMmUwMWQxOTBmM2EzZWU0MjhmZGI1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZiMjgxN2I3NjEyYjIyYjNkYzVhNjNkYTA0NGUxYmMzYjg2ZDliYWNhOTkyY2ZlMmMwZWM1MjI4NDY0NWYzZSJ9"
         },
         {
-          "resource": "repo://.github/workflows/terraform.yml#L60-L70",
-          "version": "repo-lines-v1:sha256:29a63eab7f5497d9b6fcdeacccf015ed18679c20fc70b585020fe073155f90c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZDZjZjdkNDI4Y2E4MTE1ZmM0YmFiYjY4MDczOTAyMzMyN2E3YTlkOTE2M2Y3MDZhMjc2ODdkZDUxNmYzOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkM2Q4ZjBjMTJlNTUxMjVjNzgxNjI3NjRlNmRiZjIwMzA4MDIyODhmYjNlYzdiYTE1YWYyZmI0NGYwM2IxNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMzFlNzdhYjhmMWMxYjNlMGViN2I5YTY3Y2E0ZjUzOWExODUxNjY4NjMxMDVjYjRiNDE4ZWE0MzQzMDBmMjAifQ"
+          "resource": "repo://.github/workflows/terraform.yml#L216-L216",
+          "version": "repo-lines-v1:sha256:a0dcec7ddcb9a8d2aa69e8e5b46b60c6ad5070adbaeaaa619f69098eb52ddfe0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBkY2VjN2RkY2I5YThkMmFhNjllOGU1YjQ2YjYwYzZhZDUwNzBhZGJhZWFhYTYxOWY2OTA5OGViNTJkZGZlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBkY2VjN2RkY2I5YThkMmFhNjllOGU1YjQ2YjYwYzZhZDUwNzBhZGJhZWFhYTYxOWY2OTA5OGViNTJkZGZlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTFlZTliYTY0MzYwYzlkNDAxN2UxMmU2NDJlMmU5YmJhOGQ1M2E0Mjg0NTA1ZjQ5MTBkNjZiYzQwOWNiNzcyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2QzMmVjMGRiZWM0ZDJhOThhMTM2YTYzMTM5OTVkYTE0NGY4N2JiMGZjMjM2MThkY2QwZjJiODc0NGQwMzMwMiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L23-L32",
+          "version": "repo-lines-v1:sha256:aed95c54f0ede9afa6298f25094596aa06bcd78a282ccb1d150f3c8c10ae0804:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMmZhNzNmMDcwNDg5ZDk3MjRhMDI5ZGZiNTAyYWEwODg1MDdkMDg1NzliYmJjYzk0ZWQ5MzVjMWEwNTMzMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNjUzMmRkYzk5MmY4YzRmZjE4NzJjZDMzOWIxM2E5NjdlZGY1MjU1NzkwZDAzM2I5NDIxOTcyYTE4YTcyOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L49-L53",
+          "version": "repo-lines-v1:sha256:b630676b9ef1b3b76070093cb738078f735a86d3f18a3ab126ce6f5cf826b656:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQxNmM1MDVlM2RiMjAyOGIwMDJlOTM0Y2Y1NWJjZTg3NzFhMjUyZGY4MzlmNjk3MmMyNzhlNzc2YTU5M2RjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U1ZTUwZTczZTVlMzIwMDEyNWZkZDBkYzE5ZDg0OGU0NjFlNDZlYzYzNTE2OWJkMTY5ZTFlYjgxNzMyMzVlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNiOThiZDMyYWI4Nzk0ZTdjN2VhOWFlMzAzZTVmN2ExMTRlZGQ1ZWMwY2ZiY2YwZThjMzk3MzEyZTljYmFkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhMTljNTgxYTM4NTQ3MzUwN2E2YTllYTQ2NGIzOTc4N2JlMDgyNDQ1ODFiYjc1M2ZiN2I0MGNkZjFkYmE2NCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L82-L83",
+          "version": "repo-lines-v1:sha256:c75fe99592ed3e178a580e515713cbaceaaad39f434c7f071d5b9fed7458529d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc1ZGFkNjVlOTgzMGFiYjlmNWNlMDNjMjhiNmI2ZTMyMTJjZjY3NjllODYxNWY0YWE0MmU3ODQ0N2RlMzkzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RkMDNkZmM3ZDc0ZmVjMGU1ZTc0NTU2MjI2NGNiYTMwM2EyODkxZjYwYjA2MDI3NTdmMmVjZmUwNzc5MTM0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzM4Nzk3ODE0MWFmMGUyMjI0OWJkMTY5ZGY4NGY4YjkwYzZkN2JhYTY4MjZhZjkzYjg5N2NiMTUzNjU0YzYwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTMyM2JlMmUxYmFmODVkMmE1ZWNlNjQ0MDA0MTY3NjQ0YjQ5YThlZWFhNzE5YjU2Mzc2ZGU0NjgxNjFhYmE3YSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L99-L99",
+          "version": "repo-lines-v1:sha256:32125b9046ea764e774ff304fb03084cf91a9a9a92f553d8743b121a576b87b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIxMjViOTA0NmVhNzY0ZTc3NGZmMzA0ZmIwMzA4NGNmOTFhOWE5YTkyZjU1M2Q4NzQzYjEyMWE1NzZiODdiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIxMjViOTA0NmVhNzY0ZTc3NGZmMzA0ZmIwMzA4NGNmOTFhOWE5YTkyZjU1M2Q4NzQzYjEyMWE1NzZiODdiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWMxODYxMGFmNzIxNjYwNjY1MTBkOTRjZTg1ZDdkNGM4N2MxYzlkOTkzNjhiYTY4NWIyNDE4NzVhNzY2YTczMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZlNzM2MjExN2UwZGE2N2VlNDNjNzU0NDU1NDY3M2Q3Mjg0MzI0MDZiZDNjNjc5MTA1MTNmM2QwNmY0OGNjNiJ9"
         }
       ]
     },
@@ -331,10 +351,32 @@
           "version": "repo-lines-v1:sha256:1acc380e1c30e2167e1a17a0dcf4ab168b60781aab54270b5d82f74ae6a8fccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjYzM4MGUxYzMwZTIxNjdlMWExN2EwZGNmNGFiMTY4YjYwNzgxYWFiNTQyNzBiNWQ4MmY3NGFlNmE4ZmNjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjYzM4MGUxYzMwZTIxNjdlMWExN2EwZGNmNGFiMTY4YjYwNzgxYWFiNTQyNzBiNWQ4MmY3NGFlNmE4ZmNjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgxYTRkMDMwOWEwN2ExZTFjZWY2ZDYzOGY0MzlmYTMxYmQ3Mjg1ZjE1MmFjZDRlNmI4M2YyZTAxOTViMWM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FmY2VmZTQyZDRjNzUxYmU4MTgwYjQ2N2RhNTcxODZkNzY3M2Y2MzM0MWNhYTNhYmVjOWMxZjRjODhkZGUyNCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_a02aebee25594ec98e6baa5b66180484",
+      "statement": "The workflow pins Terraform 1.17.3 in both the plan and apply jobs, and the state-bootstrap and stateful roots require ~> 1.17.0; the workflow pin and the roots' required_version line are changed together.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L192-L192",
+          "version": "repo-lines-v1:sha256:9705defb70e06f1b95399c7e398883182620ace336f4cbe4fd4ca0d2626d038f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcwNWRlZmI3MGUwNmYxYjk1Mzk5YzdlMzk4ODgzMTgyNjIwYWNlMzM2ZjRjYmU0ZmQ0Y2EwZDI2MjZkMDM4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcwNWRlZmI3MGUwNmYxYjk1Mzk5YzdlMzk4ODgzMTgyNjIwYWNlMzM2ZjRjYmU0ZmQ0Y2EwZDI2MjZkMDM4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTIzMWU3N2FiOGYxYzFiM2UwZWI3YjlhNjdjYTRmNTM5YTE4NTE2Njg2MzEwNWNiNGI0MThlYTQzNDMwMGYyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGIyODZmNWJiZGFjZjBkODViOGY0OGVjMzZhNGJjOGEzN2YzYTljMmUyNDAxMjkwNTI1NzI4NzU5NTkwNWQyMyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L89-L89",
+          "version": "repo-lines-v1:sha256:9705defb70e06f1b95399c7e398883182620ace336f4cbe4fd4ca0d2626d038f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcwNWRlZmI3MGUwNmYxYjk1Mzk5YzdlMzk4ODgzMTgyNjIwYWNlMzM2ZjRjYmU0ZmQ0Y2EwZDI2MjZkMDM4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcwNWRlZmI3MGUwNmYxYjk1Mzk5YzdlMzk4ODgzMTgyNjIwYWNlMzM2ZjRjYmU0ZmQ0Y2EwZDI2MjZkMDM4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTIzMWU3N2FiOGYxYzFiM2UwZWI3YjlhNjdjYTRmNTM5YTE4NTE2Njg2MzEwNWNiNGI0MThlYTQzNDMwMGYyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNlZTQwNzhiZTU2YmZkNGUwNzQ0MTRlOWM3MzMzM2ZmNWQ5MGZkNWRmY2VmNWYwMzZkNDQzMjNmMWU4OGEzZSJ9"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/versions.tf#L3-L3",
+          "version": "repo-lines-v1:sha256:ea73ac7c8709b581180003a20a1b29f5e3c62004c73a4ee9e7cf45ce6f8a0a6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE3M2FjN2M4NzA5YjU4MTE4MDAwM2EyMGExYjI5ZjVlM2M2MjAwNGM3M2E0ZWU5ZTdjZjQ1Y2U2ZjhhMGE2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE3M2FjN2M4NzA5YjU4MTE4MDAwM2EyMGExYjI5ZjVlM2M2MjAwNGM3M2E0ZWU5ZTdjZjQ1Y2U2ZjhhMGE2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDBlMDllNDRiNTY5ODcxODFjZjJkYmZjYzE5YjlkYmVjZjZjOThjNTA5MWU1ODdhNmNmZWY1ODA0YWE2Y2NhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQyNjBiYjk1Njg5MmExZTExYmI2MmJkZjdkYWI2MTVlMTY5NTRhNzY4ZmQyZmMxNDlmZjQ1ZWRhMzA4NzgzOSJ9"
+        },
+        {
+          "resource": "repo://infra/terraform/stateful/versions.tf#L4-L4",
+          "version": "repo-lines-v1:sha256:ea73ac7c8709b581180003a20a1b29f5e3c62004c73a4ee9e7cf45ce6f8a0a6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE3M2FjN2M4NzA5YjU4MTE4MDAwM2EyMGExYjI5ZjVlM2M2MjAwNGM3M2E0ZWU5ZTdjZjQ1Y2U2ZjhhMGE2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE3M2FjN2M4NzA5YjU4MTE4MDAwM2EyMGExYjI5ZjVlM2M2MjAwNGM3M2E0ZWU5ZTdjZjQ1Y2U2ZjhhMGE2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGU0ZTUyNTk4ZDMyZThkNWIyZmE2YTIzMTQwNTE0NTBjNjBhMjc2YjMyNmEwODE3MDY0ODA2N2EzOGQ3ZTgzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE2NjBlMDc2MWVmNDk3NzQ5NjA5YzRkODEyMzIzYjVlODEyMjI2OTE5ZTk2MzdjN2ZhNWE4ODk2NzUxMzIyMSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:26.722Z"
+    "at": "2026-12-28T08:06:27.130Z"
   }
 }

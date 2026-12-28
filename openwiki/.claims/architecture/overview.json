@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5f5e0da737a06295b7ef2c3e8e18bd1036acb935b79495fe467ec984d7897c62",
+  "pageVersion": "sha256:7df00875793b0b82463db2b60889b8731782842c92876db5dda77c31d12b89d2",
   "claims": [
     {
       "id": "claim_0ddeb1017ffc4a2a9cc466dcd880b981",
@@ -338,15 +338,23 @@
     },
     {
       "id": "claim_f07148674f464212b7e4bf37ea4147c9",
-      "statement": "The server package is a Next.js 16 application that owns the web pages, REST routes, the capability engine and repositories, the Drizzle schema and migrations, and the transactional outbox.",
+      "statement": "The server package is a Next.js 16 application (next pinned at 16.5.3) that owns the web pages, REST routes, the capability engine and repositories, the Drizzle schema and migrations, and the transactional outbox.",
       "evidence": [
         {
           "resource": "repo://docs/ARCHITECTURE.md",
           "version": "repo-file-v1:sha256:f9ecb4a8c65a7ef822a24aae33fcdea4238763f3388f41dd2971a38c60e433a9"
         },
         {
+          "resource": "repo://packages/server/lib/capabilities/engine.ts",
+          "version": "repo-file-v1:sha256:a70a0e5248701ec5b37ae24d1419b2409093cf5079b8f85d96513738d9b53580"
+        },
+        {
+          "resource": "repo://packages/server/lib/notify/dispatcher.ts",
+          "version": "repo-file-v1:sha256:90378f60318f92be52bb0f57670fc616e50d701c112d72c68c08b3f06f1cdbc0"
+        },
+        {
           "resource": "repo://packages/server/package.json#L30-L30",
-          "version": "repo-lines-v1:sha256:3fee2423042b4c41b8734c00181c5ad78e5c0fe4461a401e07cf47dd1db846df:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZlZTI0MjMwNDJiNGM0MWI4NzM0YzAwMTgxYzVhZDc4ZTVjMGZlNDQ2MWE0MDFlMDdjZjQ3ZGQxZGI4NDZkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZlZTI0MjMwNDJiNGM0MWI4NzM0YzAwMTgxYzVhZDc4ZTVjMGZlNDQ2MWE0MDFlMDdjZjQ3ZGQxZGI4NDZkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhhOWRhNjA2MzA2MTY5Mjc5YzBmZTI0NDhkOTQxZGMyNWUzZjA3MDZlNmMxYWQzYTMwYjU1NWE4NWE4NGIzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJhZmZiOGZiMmJiZTc5NmE2M2NjM2JkNWYyZjc3YmE1Yzc3NTUyN2Y5YWU4YmZmMzVmMTc5ZDQ3YTQxNzllMCJ9"
+          "version": "repo-lines-v1:sha256:2f4b84f558e98d047b98bba80e42b6b194766f4f1e3587e4b0cf26bbbe81e17d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY0Yjg0ZjU1OGU5OGQwNDdiOThiYmE4MGU0MmI2YjE5NDc2NmY0ZjFlMzU4N2U0YjBjZjI2YmJiZTgxZTE3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY0Yjg0ZjU1OGU5OGQwNDdiOThiYmE4MGU0MmI2YjE5NDc2NmY0ZjFlMzU4N2U0YjBjZjI2YmJiZTgxZTE3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU3ODQxMjZiMzg2YjAxZmZjNDVhY2U0ODk3YjVkZDkyNWVkMTllMTQzNWQwNjdiZmZkMjQzYWQ0N2Y2NDAxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg4ZGE3Mzc1OWExODEwMjdmMzc2ZmM5ZDU3YjcxZTQ0NmFlZmRjMjg4NDMxMTVhZmUyNTA3ZGM3ZGMzYTFiZSJ9"
         }
       ]
     },
@@ -403,8 +411,8 @@
       "statement": "The root workspace declares Bun workspaces for packages/*, workers, infra, infra/gcp, infra/lambda/*, scripts, scripts/ops, and scripts/ops/*, and pins bun@1.4.2 as its package manager; the root package is private.",
       "evidence": [
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
+          "resource": "repo://package.json#L10-L21",
+          "version": "repo-lines-v1:sha256:e15fe1034a9bedeed842d1c271114949fc0750fa5025d52b68bc5b2ebc8c26f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZmE2YjdjN2FkYzExY2UwOThhNGE5Y2Y3NTJlYmQ4NWRkM2U1OGFjMGY4ZTgwNGQ5MzI5Y2FmOWI0YWJmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0Nzk0ZDE1OTI4MDM3YmNhMjk4Y2Y2OTBiNzk3YTk2MmU4ZmUyODRhMDQxOWMyNmY2ZDU4NTNkNWVmNWJmNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZmE5MzU4YTgyNmRkYjQ4MjA3NDZhYjc3YmUxNTFmZmYyYzk1NWMwODc1OTgwY2E4ZTRhNzMwYTNlYTQyYWMifQ"
         }
       ]
     },
@@ -421,10 +429,34 @@
           "version": "repo-lines-v1:sha256:b986d1bf17d227564c8a2ca4020636503610b065d737d41578734289f46eb0b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZTgyMTA5NGM5YWZlYzZhYTM1MDRiOGYyNjAyMjVlNGFkNmIzYjgyZTAxNWY2MmNkYzViNzA3YTc0ZTI4MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxNDEwOTcwOTdlMzE0ZTVhMmIwYzk1ODQ0MTQ4Nzc4YzZlMGNkNDkzOTMxYmQ4OGU4Y2NjYzc4ZjRhZWI2OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0OTE5ZjBhY2UzNTljMmQ2ZjcyMDMyZDRkYmUzNDYwOWE2MTYxNjg4YjM5NWM0ZTlhMjVjZmMxNjBjMWUyMzEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_423b3d51bfef4563b18d823639437bc6",
+      "statement": "The root devDependencies pin typescript to 6.0.3, and the scripts/ops/sms-registration workspace pins the same version.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L73-L73",
+          "version": "repo-lines-v1:sha256:f704829565b402ba23e9f41d413b7509217679e7c54cd4de3b64927427ce8169:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcwNDgyOTU2NWI0MDJiYTIzZTlmNDFkNDEzYjc1MDkyMTc2NzllN2M1NGNkNGRlM2I2NDkyNzQyN2NlODE2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcwNDgyOTU2NWI0MDJiYTIzZTlmNDFkNDEzYjc1MDkyMTc2NzllN2M1NGNkNGRlM2I2NDkyNzQyN2NlODE2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBiMGI0Yjc2OTY5NDc5YjgyOGI3MDNmOGIwOTYwYWViYWMyOGFmNTNjMWViNWM4NzQwODA5YzA1MmU1ZjMyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmFlNmI2NDk3ZmI2NjJlNzEwODRmY2NlZmVjYTZmNTBlZGE5NTFiNmJiOTJjZDEzMTY2Y2Q5ZTMwMzBlMWRiMiJ9"
+        },
+        {
+          "resource": "repo://scripts/ops/sms-registration/package.json#L20-L20",
+          "version": "repo-lines-v1:sha256:9f06d6869db7b8594b17449c3bba770e3072127769f6fbce1cd736c4a3eb78de:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWYwNmQ2ODY5ZGI3Yjg1OTRiMTc0NDljM2JiYTc3MGUzMDcyMTI3NzY5ZjZmYmNlMWNkNzM2YzRhM2ViNzhkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWYwNmQ2ODY5ZGI3Yjg1OTRiMTc0NDljM2JiYTc3MGUzMDcyMTI3NzY5ZjZmYmNlMWNkNzM2YzRhM2ViNzhkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFmZjIwMDBiODhkZjkyYWEyNmI3MTZhMDdhZWMzODUyZDlhMWRiZDJkYjkwNzE0NzAxZWY3NmYzOTMxYjlkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY3MzlhMDZjMWNiYjEyNDRlMzM2M2QzOGJjZjlmYTUwY2U4NGZlZDM5OWMyMTkzYTNjN2YwOGQ1OTkxOGIyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1b0251e92e5480da2247d37af53b763",
+      "statement": "The root check script is the complete gate: it chains format:check, lint, verify:config, verify:docs, verify:terraform, typecheck, build, and test:full in that order.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L62-L62",
+          "version": "repo-lines-v1:sha256:1acc380e1c30e2167e1a17a0dcf4ab168b60781aab54270b5d82f74ae6a8fccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjYzM4MGUxYzMwZTIxNjdlMWExN2EwZGNmNGFiMTY4YjYwNzgxYWFiNTQyNzBiNWQ4MmY3NGFlNmE4ZmNjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjYzM4MGUxYzMwZTIxNjdlMWExN2EwZGNmNGFiMTY4YjYwNzgxYWFiNTQyNzBiNWQ4MmY3NGFlNmE4ZmNjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgxYTRkMDMwOWEwN2ExZTFjZWY2ZDYzOGY0MzlmYTMxYmQ3Mjg1ZjE1MmFjZDRlNmI4M2YyZTAxOTViMWM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FmY2VmZTQyZDRjNzUxYmU4MTgwYjQ2N2RhNTcxODZkNzY3M2Y2MzM0MWNhYTNhYmVjOWMxZjRjODhkZGUyNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:26.722Z"
+    "at": "2026-12-28T08:06:27.130Z"
   }
 }

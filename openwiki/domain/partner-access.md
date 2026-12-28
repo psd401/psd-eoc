@@ -18,6 +18,7 @@ openwiki:
     - packages/server/scripts/operations/sweep-partner-access.ts
     - workers/email/ses-events.ts
     - infra/src/config.ts
+    - infra/terraform/stateful/main.tf
   symbols: [PartnerAdmissionSchema, partnerAdmissionStatus, decidePartnerAccess, invitePartner, disablePartner, reconcilePartnerAccess, projectPartnerAccess, runPartnerAccessSweep, resolvePartnerProviders, UNTRACKED_MAIL]
   test_paths:
     - packages/contracts/src/partner-admission.test.ts
@@ -38,7 +39,7 @@ openwiki:
     - bun test packages/contracts/src/partner-admission.test.ts packages/server/lib/partners/providers.test.ts packages/server/scripts/operations/sweep-partner-access.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:26.722Z
+    at: 2026-12-28T08:06:27.130Z
 sources:
   - id: openwiki-source-dd74743ad8d0c369452b69b2
     resource: repo://infra/src/config.ts
@@ -80,7 +81,7 @@ sources:
     resource: repo://workers/email/email-message.ts
   - id: openwiki-source-7217cf91f1ce70787df8ae7c
     resource: repo://workers/email/ses-events.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:00.380Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:27.130Z" }
 ---
 
 # Partner access: admissions, provider sync, and expiry sweep
@@ -194,7 +195,7 @@ flowchart LR
 
 Caption: the owner-alert path reaches a person through the mailer that carries alarms, and no code reads it. The evidence path is the one the SES callback reads; for account mail it records nothing.
 
-Cognito's own email, the one-time-password codes it sends to a partner's address, is a different path. The partner pool sends it through the district SES identity and names its own `psd-eoc-<environment>-cognito` configuration set, never the alert set; that set's bounce, complaint and reject events go by SNS email to the owner group and are read by a person, not by the alert callback. The Terraform side is in [infrastructure](../operations/infrastructure.md#configuration-set-for-cognito-mail).
+Cognito's own email, the one-time-password codes it sends to a partner's address, is a different path. The partner pool sends it through the district SES identity and names its own `psd-eoc-<environment>-cognito` configuration set, never the alert set (`psd-eoc-transactional`) and never the partner account-mail set (`psd-eoc-production-partner`). That set's bounce, complaint and reject events go by SNS email to the owner group and are read by a person, not by the alert callback. The `aws_sesv2_configuration_set.cognito` resource in `infra/terraform/stateful/main.tf` carries `lifecycle { ignore_changes = [delivery_options] }`: SES reports a delivery-options block (`max_delivery_seconds = 0`) for a set that declares none, so the provider does not remove it on apply, and a `delivery_options` block added to that resource has no effect. The Terraform side is in [infrastructure](../operations/infrastructure.md#configuration-set-for-cognito-mail).
 
 ## Known gaps
 

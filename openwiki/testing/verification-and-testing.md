@@ -43,7 +43,7 @@ openwiki:
     - bun run test:unit
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:06:42.822Z
+    at: 2026-12-28T08:06:27.130Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -51,12 +51,18 @@ sources:
     resource: repo://.github/workflows/mobile-e2e.yml
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-2ec11422580d5c42b11b6396
+    resource: repo://.github/workflows/security-scan.yml
   - id: openwiki-source-48b66d532319d4a443905cb3
     resource: repo://.github/workflows/terraform.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
   - id: openwiki-source-1a5920e5e10764f9c94c7019
     resource: repo://compose.test.yml
+  - id: openwiki-source-3542ce4b3c3ee9af90c3c1bd
+    resource: repo://infra/terraform/state-bootstrap/versions.tf
+  - id: openwiki-source-5f1a509a175ec7094c2407f6
+    resource: repo://infra/terraform/stateful/versions.tf
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-12897ec145a35af76231b95b
@@ -83,7 +89,7 @@ sources:
     resource: repo://scripts/test.ts
   - id: openwiki-source-d2f770de8297f36f9e24ac19
     resource: repo://scripts/verify-terraform.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:42.822Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:27.130Z" }
 ---
 
 # Verification and testing
@@ -231,7 +237,7 @@ These checks run inside the gate and catch structural drift that a unit test wou
 
 - `verify:workspaces` (`scripts/verify-workspaces.ts`) checks that every TypeScript source belongs to a workspace package, that every package with TypeScript is listed in the root `workspaces`, and that each has a `typecheck` script and a `tsconfig.json`. A new package or script directory therefore needs a root `package.json` workspace entry. The server's `tsconfig.json` names `app/.well-known/**/*.ts` explicitly beside `**/*.ts`, so a new file under a dot-directory needs the same explicit include.
 - `verify:docs` (`scripts/verify-documentation.ts`) checks the repository's Markdown, excluding the generated `openwiki/` tree. Its tests include the rule that no workflow deploys the CDK stack or its images ([infrastructure](../operations/infrastructure.md#deploy-model-and-ordering)).
-- `verify:terraform` (`scripts/verify-terraform.ts`) runs `init -backend=false`, `fmt -check`, `validate`, and `test` for each AWS Terraform root, `infra/terraform/state-bootstrap` and `infra/terraform/stateful`. It uses a local `terraform` only when its major and minor versions match the root's `versions.tf` constraint (`~> 1.16.0`), and otherwise runs the matching `hashicorp/terraform` Docker image. Providers are mocked, so the Terraform tests read and use no cloud credential. The partner pool's mocked plan is described in [infrastructure](../operations/infrastructure.md#partner-first-responder-directory-terraform-stateful-root). The bootstrap root's mocked runs in `infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl` pin the CI role trust, the permissions boundary, the read-only plan policy, and the state bucket writers ([Terraform state bootstrap and CI](../operations/terraform-ci-pipeline.md)). The Firebase root under `infra/gcp/firebase` is tested separately under `infra/test/gcp`.
+- `verify:terraform` (`scripts/verify-terraform.ts`) runs `init -backend=false`, `fmt -check`, `validate`, and `test` for each AWS Terraform root, `infra/terraform/state-bootstrap` and `infra/terraform/stateful`. It uses a local `terraform` only when its major and minor versions match the root's `versions.tf` constraint (`~> 1.17.0` in both AWS roots), and otherwise runs the matching `hashicorp/terraform:1.17` Docker image. Providers are mocked, so the Terraform tests read and use no cloud credential. The partner pool's mocked plan is described in [infrastructure](../operations/infrastructure.md#partner-first-responder-directory-terraform-stateful-root). The bootstrap root's mocked runs in `infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl` pin the CI role trust, the permissions boundary, the read-only plan policy, and the state bucket writers ([Terraform state bootstrap and CI](../operations/terraform-ci-pipeline.md)). The Firebase root under `infra/gcp/firebase` is tested separately under `infra/test/gcp`.
 - `scripts/check-applied-migrations.ts <base> <head>` refuses edits or deletions to migrations and journal entries that already exist on the base branch. It runs only in the CI `migrations` job, on pull requests ([data model](../domain/data-model.md)).
 
 ## CI (`.github/workflows/ci.yml`)
@@ -239,22 +245,30 @@ These checks run inside the gate and catch structural drift that a unit test wou
 CI runs on pull requests to `main` (types `labeled`, `opened`, `reopened`, `synchronize`) and concurrency-cancels superseded runs. Checks are not re-run after merge.
 
 - **`changes`** classifies the pull request diff with `git diff` against the base and head SHAs. It sets three outputs: `code`, `mobile`, and `workflows`. Documentation, `.github/*` files, `CODEOWNERS`, and the license do not set `code`; a change under `packages/mobile/`, `bun.lock`, or `package.json` sets `mobile` and `code`; any other file sets `code`. A push event sets all three to true. Because `code` gates the browser job and `mobile` gates the mobile job, a docs-only pull request skips them.
-- **`gate`** ("README fresh-clone and repository gate") runs for every pull request, including documentation-only changes, because current documentation is part of the format contract. It installs Bun 1.4.2, Poppler, and Terraform 1.16.5 (for the credential-free plan tests), starts the synthetic database, migrates and seeds it, starts `test:web`, and waits until `/login` returns 200 and contains the reserved example school name. It then runs `bun run check`, `test:e2e:issue-278`, `test:e2e:issue-43`, synthesizes a second-district infrastructure configuration with `bun run --cwd infra synth:example`, and stops the database under `if: always()`.
+- **`gate`** ("README fresh-clone and repository gate") runs for every pull request, including documentation-only changes, because current documentation is part of the format contract. It installs Bun 1.4.2, Poppler, and Terraform 1.17.3 (for the credential-free plan tests, which match the `~> 1.17.0` root constraint), starts the synthetic database, migrates and seeds it, starts `test:web`, and waits until `/login` returns 200 and contains the reserved example school name. It then runs `bun run check`, `test:e2e:issue-278`, `test:e2e:issue-43`, synthesizes a second-district infrastructure configuration with `bun run --cwd infra synth:example`, and stops the database under `if: always()`.
 - **`migrations`** runs `check-applied-migrations.ts` against the pull request's base and head SHAs. It is the only job that enforces the append-only migration rule.
 - **`workflows`** runs actionlint (in Docker) only when a workflow file changes.
 - **`browser`** installs Chromium, builds the production server, runs `test:e2e:issue-340` with `PSD_EOC_E2E_SERVER_MODE=production` against a Postgres service container, and uploads the Playwright artifacts on failure. It runs when `code` is true.
 - **`mobile`** runs when `mobile` is true: Expo dependency compatibility (`expo:check`), the shared React runtime check (`react:check`), native project generation without installing dependencies (`prebuild:check`), and greps of the generated native safety configuration (bundle identifier, Android notification channel, removed storage and overlay permissions, light interface style, and the iOS push entitlement).
 - **`native-e2e`** calls the reusable `mobile-e2e.yml` only for pull requests that carry the `mobile-e2e` or `direct-push-cutover` label and where `code` or `workflows` is true. `mobile-e2e.yml` can also be started directly with its own `workflow_dispatch` trigger, which bypasses this label gate. macOS runners are expensive, so this suite is label-gated on pull requests.
 
-`psd-ci.yml` is the organization-standard PSD CI workflow. It runs on `pull_request` only and calls the reusable `PSD401/.github` `reusable-psd-ci.yml` workflow pinned to v1.26.0 (commit `01867439a568873fa0dbb1b1af054a6a68865f40`). Its install command installs `poppler-utils` and runs `bun install --frozen-lockfile`. Its lint command is `bun run format:check && bun run lint && bun run verify:config && bun run verify:docs`, the static half of the gate. Its test command is `bun run test:unit`, the database-free subset. It does not run `bun run check`; the `gate` job in `ci.yml` is the pull request check that covers the full gate.
+`psd-ci.yml` is the organization-standard PSD CI workflow. It runs on `pull_request` only and calls the reusable `PSD401/.github` `reusable-psd-ci.yml` workflow pinned to v1.29.2 (commit `a594985ffcf81b44a05981798ae692aef4a1de0a`). Its install command installs `poppler-utils` and runs `bun install --frozen-lockfile`. Its lint command is `bun run format:check && bun run lint && bun run verify:config && bun run verify:docs`, the static half of the gate. Its test command is `bun run test:unit`, the database-free subset. It does not run `bun run check`; the `gate` job in `ci.yml` is the pull request check that covers the full gate.
 
 `mobile-e2e.yml` (`workflow_call` and `workflow_dispatch` only) runs two jobs. The iOS job runs on `macos-latest` and the Android job on `ubuntu-latest`. Both verify the provider-free harness, then run `packages/mobile/e2e/run.ts` for their platform. Maestro 2.7.0 is downloaded from its release URL and verified against a pinned SHA-256 before use. The Android job builds a debug development client for `x86_64`, creates an Android 35 emulator, and runs the suite; both jobs upload their evidence as artifacts. The workflow sets `EXPO_PUBLIC_PSD_EOC_SYNTHETIC_*` fixtures and `PSD_EOC_E2E_SYNTHETIC_ONLY=true`.
 
-`.github/workflows/terraform.yml` is the plan-on-`main` and production-approved apply workflow. It is not a pull request check and has no unit test. See [Terraform state bootstrap and CI](../operations/terraform-ci-pipeline.md#change-navigation).
+`security-scan.yml` is a separate reusable-workflow caller, not a gate stage. It runs on pull requests, pushes to `main`, a weekly schedule, and manual dispatch, and calls the `PSD401/.github` `reusable-security-scan.yml` workflow pinned at v1.29.0 (see the pins below).
+
+`.github/workflows/terraform.yml` is the plan-on-`main` and production-approved apply workflow. It is not a pull request check and has no unit test. It installs Terraform 1.17.3 and checks out the plan-sealing helpers from `PSD401/.github` at the commit labelled v1.26.0 (see the pins below). See [Terraform state bootstrap and CI](../operations/terraform-ci-pipeline.md#change-navigation).
 
 ### Action pinning
 
-Every third-party `uses:` reference in the workflow files is pinned to a full 40-character commit SHA with a version comment (for example `actions/checkout@3d3c42e5… # v7.0.1`). The reusable `PSD401/.github` workflows are pinned the same way; `psd-ci.yml` pins `reusable-psd-ci.yml` at v1.26.0. The one unpinned reference is the local `./.github/workflows/mobile-e2e.yml` call in `ci.yml`, which is a file in this repository. Nothing in this repository's scripts or tests enforces the pinning, so when you add or bump an action, pin it to a SHA yourself and keep the version comment. The rhysd/actionlint container image in the `workflows` job is pinned by digest instead.
+Every third-party `uses:` reference in the workflow files is pinned to a full 40-character commit SHA with a version comment (for example `actions/checkout@3d3c42e5… # v7.0.1`). The reusable `PSD401/.github` workflows are pinned the same way, and each pin is a SHA with a version comment:
+
+- `psd-ci.yml` calls `reusable-psd-ci.yml` at v1.29.2 (commit `a594985ffcf81b44a05981798ae692aef4a1de0a`).
+- `security-scan.yml` calls `reusable-security-scan.yml` at v1.29.0 (commit `0747593cbb2afc27ba2c261b9277ec1b1e37564d`).
+- `terraform.yml` checks out the plan-sealing helpers (`scripts/iac/`) from `PSD401/.github` at commit `01867439a568873fa0dbb1b1af054a6a68865f40`, labelled v1.26.0. That checkout is not the psd-ci pin; the v1.26.0 label applies only to the helper checkout.
+
+The one unpinned reference is the local `./.github/workflows/mobile-e2e.yml` call in `ci.yml`, which is a file in this repository. Nothing in this repository's scripts or tests enforces the pinning (no script or test contains a `uses:` reference), so when you add or bump an action, pin it to a SHA yourself and keep the version comment. The rhysd/actionlint container image in the `workflows` job is pinned by digest instead.
 
 ## Narrowest validation by change area
 

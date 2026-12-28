@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:50bb8b3fd7c35ef7a4e518bb81a05283bd02f9e35e69edc11bd260b4ed1df312",
+  "pageVersion": "sha256:29359d0dc10faadbbfc6b2e75f61cf1239a9339315038da0bec4bbdcdf1d24c7",
   "claims": [
     {
       "id": "claim_0447a33ea426454dace2e672f7ee2381",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
+          "version": "repo-file-v1:sha256:789d6ac4b20f760677fbf9e1dc11b0d30239931048f09dfee7cae0a383a04db8"
         },
         {
           "resource": "repo://AGENTS.md",
@@ -16,7 +16,7 @@
         },
         {
           "resource": "repo://infra/package.json",
-          "version": "repo-file-v1:sha256:73e641ce070f282a61a4a330b78541179630cabbf26a50fde6af7d9d65fc04c4"
+          "version": "repo-file-v1:sha256:866e8da2878cf2891df3969bcb504cdccbbf657b5b63b97d71fc80ec5fd750ee"
         }
       ]
     },
@@ -26,7 +26,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
+          "version": "repo-file-v1:sha256:789d6ac4b20f760677fbf9e1dc11b0d30239931048f09dfee7cae0a383a04db8"
         },
         {
           "resource": "repo://infra/terraform/state-bootstrap/roles.tf",
@@ -44,7 +44,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
+          "version": "repo-file-v1:sha256:789d6ac4b20f760677fbf9e1dc11b0d30239931048f09dfee7cae0a383a04db8"
         }
       ]
     },
@@ -63,7 +63,7 @@
       "statement": "The stateful Terraform root's only handoff output is stack_parameters, keyed by the stack's PartnerUserPool* parameter names, and the stateful partner pool allows EMAIL_OTP and WEB_AUTHN as sign-in methods, with PASSWORD listed only because CreateUserPool requires it.",
       "evidence": [
         {
-          "resource": "repo://infra/terraform/stateful/main.tf#L200-L220",
+          "resource": "repo://infra/terraform/stateful/main.tf#L208-L228",
           "version": "repo-lines-v1:sha256:d5fb15e27b46460364dcf92860508415529c9f42e96f7de161b5cbae709ac99d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YjQ3N2RjYzE3ZTU2NGJiZmE0NGE2NGFiN2NhYmFiN2UwMDVlYTIyYTBmYmU2OTZiNWEyNmUwNzIyZjYyMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0OWEzOTQ4N2M5ZWMxYTdiNjRlMmVkNjhiN2FhYmQ3YjAyNmQ0ZDc2NGM1NTUzZTQwZTQ5YTFjMmJjMzRhOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMDg4MzA5ZWQ5MWFhZjQ3NjdiMGM1MGM5Yjc4NWE1ZTM4YjVhZmYxODk1NjYwNjlmYWUxOGEyMjZiMGY5YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNjg4OTM3MDM5ZDFlZjYyNzUyM2Q5MmQ4Nzk4NTAwMmFiNTMwZGU4ODYwYThhMzJlOTU4NWI1NWE0NzUyNjEifQ"
         },
         {
@@ -82,7 +82,7 @@
         },
         {
           "resource": "repo://infra/terraform/stateful/main.tf",
-          "version": "repo-file-v1:sha256:8851a4551d1f8cf3cd25fd4e2c22e0e0f81237d6a85426c94be37d6e0971ec4a"
+          "version": "repo-file-v1:sha256:31f57f5a1d7ec2948fa9fbad981018c3ad3eb90f42537758d1d716f5eff18d3d"
         }
       ]
     },
@@ -91,7 +91,7 @@
       "statement": "The partner pool sends email through the district SES identity in ses_region and its creation is refused by a precondition unless that identity is verified for sending, so the root cannot create a pool that cannot send one-time codes.",
       "evidence": [
         {
-          "resource": "repo://infra/terraform/stateful/main.tf#L250-L260",
+          "resource": "repo://infra/terraform/stateful/main.tf#L258-L268",
           "version": "repo-lines-v1:sha256:e6880aed11dbc63d7127225b4d53d78536237a1a1a2e631ca8e81fa6a54d38ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjQ4Zjc3ZmQ1YTljNjNiM2NkZDBhZjQ5ZGFhMTI5OTIyMGI3NTQxZTg4Y2ExN2VmZTFhNmExMTRiOWZmMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwZmI0MjU2N2UxZDExZDQ5NjFkOWNmZDczNmFmODJjMzgxYzBiODQ4NDgwMzdhOTk2NTg4NDFiMjU3YzZlNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxODdhYzdhYjhmOTc0OTQ2MGViMDQ0OWE1NWQ4NDlkZmVjMjU0MzE2MjNiOTkzZjI1Y2FiZGY3NmY2ZDQ0ZTcifQ"
         },
         {
@@ -105,7 +105,7 @@
       "statement": "The stateful root forgets the Cognito email service-linked role with a removed block using destroy = false, so Terraform never deletes the account-wide role that every SES-backed user pool depends on.",
       "evidence": [
         {
-          "resource": "repo://infra/terraform/stateful/main.tf#L161-L175",
+          "resource": "repo://infra/terraform/stateful/main.tf#L169-L183",
           "version": "repo-lines-v1:sha256:0f73cd6c6f96dacacff0f5db7e997bb523db71fb5911da9c2098c97ea120c926:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYzQ4NThlMjJjYzJjOTY3YjQyMTUwZmE1NTA1NjJhMmM4MzljMmNlYmNhYWI5MWNhYmRmNmY0ZGEwMjAwMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYzQ2ZmRkNTZmNTQ3NGM4Y2MzMWU4YjI2ZDk0Y2ViMDQ5NmJkYTAyYWNkOTU5YTBkYWI0NWIxMDQ3YTllYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliOTY0N2FiYTIwYTM5OGZlYWYyMzJlOTg4OTdkZGY0N2ZjMGVkZWQzZDM4ODRiYzMzMzc2ZDUwNWQ3YzFiZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxOGJkNGEwMGNmMWUzM2Y0YTFlYjdlZjYxMWQ4YTY2MDg3MTJjNTVjYmNiNjE2MTNjOWEwNmFkNDAxODE3YjgifQ"
         }
       ]
@@ -192,17 +192,39 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
+          "version": "repo-file-v1:sha256:789d6ac4b20f760677fbf9e1dc11b0d30239931048f09dfee7cae0a383a04db8"
         },
         {
           "resource": "repo://infra/terraform/state-bootstrap/roles.tf",
           "version": "repo-file-v1:sha256:750b4dd3156f4b5264ea78295e2fbf1793b3a7cf1cde7c5dcded50bfeb5bbe09"
         }
       ]
+    },
+    {
+      "id": "claim_0a3a455fc9d041b4a2f679858ae09c0c",
+      "statement": "Terraform runs in CI pinned to version 1.17.3 (the Terraform workflow's plan and apply jobs and the credential-free check job in ci.yml), and both the stateful and state-bootstrap roots declare required_version ~> 1.17.0, so operators and CI plan on the same minor line.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L120-L127",
+          "version": "repo-lines-v1:sha256:b5f7139135f3fff532f18f6403a83c6b8f7db0e3ddb5f79b8d2632c2756afce2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFkZjFkY2U5MjUxZjA4N2ExMzkwMTM5NDcxYWUyOThkODljOWEzMjY5YjRlODI0ZmEyYjNjZWUyZTY3NzkxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWVkMzdhMTA1NTk2NmQ4NGM2Y2U1MmE4YTk4ZmI2NTJhZDZlNWU5ZjRhMTM5YmNmMWJlYmRlYjM2ZjE4MjAzNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L86-L90",
+          "version": "repo-lines-v1:sha256:1f267cb031e57d210d1ec96dbe91b98efa49aea6fa42eaf7b21c7c5e65cf126e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBkZGM2ZjBhODcxMGNiMzRlOWM1ZGEyNmM5OTRhYWFiOTgzYmZlOWFmOTNlZjM3Y2U5ZGZkMDlhYmMyNGExZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTViMmZjZDkxMDgyZjkwNWE0YjgyZjg2YjZlMGQxZmVjMzRkNGMxNzczOTYyNWY0ZjcxYzEyNmFiYzM5ZjhmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE3YTNiZTM4MTMzZDEwYzA4MjYzOGY5ZTZhY2I0YWE0NWI0NWU0MTUyOGZlNjBiNDAyNzJkNTNkNTczMWI2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRmZmNmNjc5OTZmMTU2MjBlZjQ1YjYwZjhjZTY2NTliZDFhYjkwNjA5NTU0OWNkYjMzN2U2MzcxM2E5NDc5MyJ9"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/versions.tf#L1-L4",
+          "version": "repo-lines-v1:sha256:368fbe3ccd2f8d11f25a30a3953cf441d6e5fd18ec6e832d0f7897023240e430:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM2MTYxZmJmZTViMzZlMDgwYWE5OGUwYjgwNDM0YjJmNTM0NzM3YTMzMTJiZWFhY2RiOTEyNTk4ZjFkNTBmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThiNjFhMGM5ZjNlZTVkMTBiYzc0MzQxNDQ4YzVmZTc0ZDNlOWMyM2VjNWU0Mjg3ZWMzN2YyYmNhY2U1YzE4NiJ9"
+        },
+        {
+          "resource": "repo://infra/terraform/stateful/versions.tf#L1-L6",
+          "version": "repo-lines-v1:sha256:2680ba1716002c9b760068ab44dfc7a92488278d9060ee92fbb3364f99f525d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM2MTYxZmJmZTViMzZlMDgwYWE5OGUwYjgwNDM0YjJmNTM0NzM3YTMzMTJiZWFhY2RiOTEyNTk4ZjFkNTBmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUyNzBkYjExZWZkNzM1NjgzM2JjNDMyZGY0MzYwZjQwMWUwYWZmNTQwZjY0ODdjZWYyNWY0MDhhYmNlOWU2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZjZWNhOWIzYTQ2ODlkYzQwMzYzZDgwNzlhOTM5ZGM2ZGM0NWQzOTgwNDU2NjVjODllMmU2MDdjODRlMzU5ZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:26.722Z"
+    "at": "2026-12-28T08:06:27.130Z"
   }
 }
