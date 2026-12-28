@@ -55,8 +55,10 @@ openwiki:
     - bun run verify:terraform
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:26.722Z
+    at: 2026-12-28T08:06:27.130Z
 sources:
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
   - id: openwiki-source-48b66d532319d4a443905cb3
     resource: repo://.github/workflows/terraform.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
@@ -79,13 +81,17 @@ sources:
     resource: repo://infra/terraform/state-bootstrap/roles.tf
   - id: openwiki-source-2c1b5a192303e8e23ca9411d
     resource: repo://infra/terraform/state-bootstrap/tests/bootstrap.tftest.hcl
+  - id: openwiki-source-3542ce4b3c3ee9af90c3c1bd
+    resource: repo://infra/terraform/state-bootstrap/versions.tf
   - id: openwiki-source-2465ccf98bfcc061727cc8e9
     resource: repo://infra/terraform/stateful/main.tf
   - id: openwiki-source-5937598608eec8f87237df37
     resource: repo://infra/terraform/stateful/tests/partner_user_pool.tftest.hcl
+  - id: openwiki-source-5f1a509a175ec7094c2407f6
+    resource: repo://infra/terraform/stateful/versions.tf
   - id: openwiki-source-a6b57bc1d3c382e6d2ab0c7b
     resource: repo://scripts/verify-documentation.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:26.722Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:27.130Z" }
 ---
 
 # AWS CDK infrastructure, deployment, and monitoring
@@ -125,7 +131,7 @@ Caption: promotion is gated on bootstrap success (`bootstrap-deployment` Lambda 
 
 - **Two deployment paths, one per tool** (psd-dev-standards 08, recorded in the "Production" section of [AGENTS.md](../../AGENTS.md) and [docs/CONFIGURATION.md](../../docs/CONFIGURATION.md) "Direct CDK deployment boundary"):
   - **CDK** deploys only when a human runs a direct `cdk deploy` from a locally authenticated, short-lived AWS session; the `infra/package.json` `deploy` script is that command with `PSD_EOC_ENFORCE_DEPLOYMENT_TARGET=true`. No workflow deploys CDK, CloudFormation, App Runner, or a container image. Agents never run `apply`, `deploy`, or `import` against a real account. An agent prepares a pinned clean worktree, a `cdk diff` or Terraform plan, and the exact command, and a human runs it; the agent verifies the result afterwards.
-  - **Terraform** applies only from CI: the plan job runs on `main` (push or manual dispatch from `main` only), and a reviewer approves the apply in the GitHub `production` environment, which is the only job the apply OIDC role trusts. The `production` environment must also allow deployments from `main` only, because the role's trust matches any job that names that environment. Pull requests receive no AWS credentials and run only the credential-free `verify:terraform` check, because the stateful state holds the partner client secret. Nobody applies Terraform from a laptop, except the one-time `state-bootstrap` apply. The code is phase 1 of the [migration plan](../../docs/terraform-migration-plan.md) and is built; the `stateful/` root has been applied to production, and the readiness register records the runs. The pipeline and its roles are documented in [Terraform state bootstrap and CI](terraform-ci-pipeline.md).
+  - **Terraform** applies only from CI: the plan job runs `terraform plan -out` on `main` (push or manual dispatch from `main` only), seals the saved plan with age, and the apply job opens it and runs `terraform apply` on that saved plan only after a reviewer approves in the GitHub `production` environment, which is the only job the apply OIDC role trusts. Terraform runs in CI at 1.17.3 (`.github/workflows/terraform.yml`, and `.github/workflows/ci.yml` for the credential-free checks), and the `stateful/` and `state-bootstrap/` roots declare `required_version = "~> 1.17.0"`, so a local operator planning the same roots stays on the same minor line. The `production` environment must also allow deployments from `main` only, because the role's trust matches any job that names that environment. Pull requests receive no AWS credentials and run only the credential-free `verify:terraform` check, because the stateful state holds the partner client secret. Nobody applies Terraform from a laptop, except the one-time `state-bootstrap` apply. The code is phase 1 of the [migration plan](../../docs/terraform-migration-plan.md) and is built; the `stateful/` root has been applied to production, and the readiness register records the runs. The pipeline and its roles are documented in [Terraform state bootstrap and CI](terraform-ci-pipeline.md).
 - Failure-drill stacks, deployment workflows and fault-injection runtimes are never added to the repository, and no part of this infrastructure is owned by a failure drill (AGENTS.md, "Production"). A drill in these pages means a synthetic or TEST drill-template event, never a failure exercise.
 - `infra/package.json` `deploy` sets `PSD_EOC_ENFORCE_DEPLOYMENT_TARGET=true`; `readDeploymentTarget` (`infra/src/stack/config.ts`) verifies account, region and origin; `source-revision.ts` embeds the exact commit and refuses dirty trees. There is **no** build/push/migrate/promote command. `.github/workflows` only verifies and synthesizes, and it does not deploy the stack.
 - Rollback and bootstrap images are deliberately separate (`docs/learnings/workflow/2026-08-22-separate-rollback-and-bootstrap-images.md`); rollback procedure: `docs/runbooks/rollback.md`, release: `docs/runbooks/release.md`.
@@ -235,7 +241,7 @@ Change navigation:
 - Guard: `scripts/verify-documentation.test.ts` (`forbids workflows that deploy the CDK stack or its images`) fails if a workflow deploys CDK, CloudFormation, App Runner, or an image, and it fails if source documents restate the pre-standard "no GitHub deployment environment or OIDC role" rule.
 - Documentation drift: the stateful README states the handoff as one contract with the stack, so keep [configuration and readiness](configuration-and-readiness.md) and this section consistent with it.
 
-## Terraform migration plan (phase 1 built, not applied)
+## Terraform migration plan (phase 1 built; stateful root applied)
 
 `docs/terraform-migration-plan.md` is a proposal with every open question answered on 2026-10-23 and each phase awaiting product-owner approval. It would replace the `PsdEoc` CloudFormation stack (`infra/src/stack/psd-eoc-stack.ts`, `infra/src/monitoring.ts`) with AWS Terraform roots under `infra/terraform/`. Phase 1 (scaffolding and CI) is built: the `state-bootstrap/` root and the `stateful/` root, plus the Terraform workflow, described in [Terraform state bootstrap and CI](terraform-ci-pipeline.md). The readiness register records a state-bootstrap apply, a partial stateful apply (2026-10-24), and a completed stateful apply that created the pool (2026-11-01). No later phase has started. The `stateful/` root holds just the partner pool described [above](#partner-first-responder-directory-terraform-stateful-root); the `app/` and `scripts/` roots from the plan do not exist. The CDK code and the deploy model above remain the source of truth for everything else. Do not implement any phase from this page; read the plan itself first.
 

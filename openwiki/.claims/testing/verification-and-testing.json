@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:369be71d97b5ff7e385030c486a05aad31bc017a53cc9513f7979b55860e9d69",
+  "pageVersion": "sha256:f90180e5b6d5ff55cd7c81b5f42319fa7401d6548bc9bd7f70c7707b33dfc14f",
   "claims": [
     {
       "id": "claim_f2c22dc6b3234f5e86b26c0d17f8e309",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
+          "version": "repo-file-v1:sha256:22dde1e65a17144b0c5d733beaa65d926fac7f176b09dafe2efda8318d83d9d1"
         }
       ]
     },
@@ -22,7 +22,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
+          "version": "repo-file-v1:sha256:22dde1e65a17144b0c5d733beaa65d926fac7f176b09dafe2efda8318d83d9d1"
         },
         {
           "resource": "repo://scripts/test.ts",
@@ -40,7 +40,7 @@
         },
         {
           "resource": "repo://packages/server/package.json",
-          "version": "repo-file-v1:sha256:25e87fa01a319fbe83079cfda63c2c456e995834151ae087bc92b5e3e9d5bff5"
+          "version": "repo-file-v1:sha256:f5987fad07cba06a25c68b506248a419ad2dccf9683bec1df8160b699449bb68"
         },
         {
           "resource": "repo://scripts/test-database.ts",
@@ -146,7 +146,7 @@
       "evidence": [
         {
           "resource": "repo://packages/server/package.json",
-          "version": "repo-file-v1:sha256:25e87fa01a319fbe83079cfda63c2c456e995834151ae087bc92b5e3e9d5bff5"
+          "version": "repo-file-v1:sha256:f5987fad07cba06a25c68b506248a419ad2dccf9683bec1df8160b699449bb68"
         },
         {
           "resource": "repo://scripts/test-database.ts",
@@ -180,11 +180,11 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
+          "version": "repo-file-v1:sha256:22dde1e65a17144b0c5d733beaa65d926fac7f176b09dafe2efda8318d83d9d1"
         },
         {
           "resource": "repo://packages/mobile/package.json",
-          "version": "repo-file-v1:sha256:97744556de00d198d17e2e9da71b146985b7c507dcf9ced8b69f2b3de1144bdd"
+          "version": "repo-file-v1:sha256:8dbc1359bab8aa60cd485d832f387edaf74149f7f62dc6013d19908033a8a13b"
         },
         {
           "resource": "repo://scripts/test-mobile-native.ts",
@@ -208,7 +208,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
+          "version": "repo-file-v1:sha256:22dde1e65a17144b0c5d733beaa65d926fac7f176b09dafe2efda8318d83d9d1"
         },
         {
           "resource": "repo://packages/server/e2e/run.ts",
@@ -222,7 +222,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+          "version": "repo-file-v1:sha256:85bdf964d6ca60fc32510261007dcf7ccefbe30184b4bd3e8debdbfde5c6c013"
         }
       ]
     },
@@ -232,7 +232,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+          "version": "repo-file-v1:sha256:85bdf964d6ca60fc32510261007dcf7ccefbe30184b4bd3e8debdbfde5c6c013"
         }
       ]
     },
@@ -242,7 +242,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+          "version": "repo-file-v1:sha256:85bdf964d6ca60fc32510261007dcf7ccefbe30184b4bd3e8debdbfde5c6c013"
         },
         {
           "resource": "repo://scripts/check-applied-migrations.ts",
@@ -256,17 +256,17 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:96bc63883a4253e1d2f86432d68e13c5ea2f4e4b1fc35cb351514b64206be3ff"
+          "version": "repo-file-v1:sha256:4a993fa1ba8c736d953c54aea434948160c4884d18a54034442ee0406788fedb"
         }
       ]
     },
     {
       "id": "claim_d0e6f25050024ae1bb9d27dc2d3d3acd",
-      "statement": "The mobile-e2e.yml workflow runs only through workflow_call from ci.yml (when a pull request carries the mobile-e2e or direct-push-cutover label) or manual workflow_dispatch, runs the iOS suite on macos-latest and the Android suite on ubuntu-latest, and pins Maestro 2.7.0 to a verified SHA-256 before use.",
+      "statement": "The mobile-e2e.yml workflow declares only workflow_call and workflow_dispatch triggers, so it never runs on a push or schedule. ci.yml's native-e2e job calls it only for pull requests labelled mobile-e2e or direct-push-cutover when the code or workflows output is true. The workflow runs the iOS suite on macos-latest and the Android suite on ubuntu-latest, and pins Maestro 2.7.0 to a verified SHA-256 before use.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+          "version": "repo-file-v1:sha256:85bdf964d6ca60fc32510261007dcf7ccefbe30184b4bd3e8debdbfde5c6c013"
         },
         {
           "resource": "repo://.github/workflows/mobile-e2e.yml",
@@ -290,7 +290,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:119654f3c52541dd364597d0563ea031748339a6bc92f6f1aa0c42f19d5a80c1"
+          "version": "repo-file-v1:sha256:85bdf964d6ca60fc32510261007dcf7ccefbe30184b4bd3e8debdbfde5c6c013"
         },
         {
           "resource": "repo://.github/workflows/mobile-e2e.yml",
@@ -298,21 +298,21 @@
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:96bc63883a4253e1d2f86432d68e13c5ea2f4e4b1fc35cb351514b64206be3ff"
+          "version": "repo-file-v1:sha256:4a993fa1ba8c736d953c54aea434948160c4884d18a54034442ee0406788fedb"
         },
         {
           "resource": "repo://.github/workflows/terraform.yml",
-          "version": "repo-file-v1:sha256:5ba926c7f396ba7ef416342f77f7f5d6c69882a11afbdd793bf4dfde12b73e2b"
+          "version": "repo-file-v1:sha256:789d6ac4b20f760677fbf9e1dc11b0d30239931048f09dfee7cae0a383a04db8"
         }
       ]
     },
     {
       "id": "claim_0ce1d67a82294d8b9e8217b58ae4dea0",
-      "statement": "The psd-ci.yml workflow runs only on pull_request events and invokes the reusable PSD401/.github reusable-psd-ci.yml workflow pinned to commit 01867439a568873fa0dbb1b1af054a6a68865f40 (v1.26.0), so its check is not re-run after merge.",
+      "statement": "The psd-ci.yml workflow runs only on pull_request events and invokes the reusable PSD401/.github reusable-psd-ci.yml workflow pinned to commit a594985ffcf81b44a05981798ae692aef4a1de0a (v1.29.2), so its check is not re-run after merge.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml#L1-L9",
-          "version": "repo-lines-v1:sha256:cee66039618e8a7bcff3cce2fc8c933c87e043ce0fa9f34a2c07e2e124ac7ebf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNiOTEyMjM3NWY5MzgwMWQxZDk0YTUxOGFmZGNhN2JhYTY2YmNmNTM5ZDE2ZjE5NTgwZWQ0NjExNjQxMmI2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM0MzE5MTVkMWM4OTllMDQwMDdmMWM4NTBlMzA3ODM0NGQwZDM1MzE1MWUxODI4ZDE3OGNmMjVlMjRiYjVjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg0NmI2OTM4YzdlMzAyYWQ1YjMyNjQ0ZmE1ODM4YjgzNjJmOThjZDgyYjdkYzkzOGZmNjIyY2M5M2YwYmUwMSJ9"
+          "version": "repo-lines-v1:sha256:dd68c1f5cd5c24b14634011b692ceb0cc26b82d337e6b5c566997b1e03bea94f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNiOTEyMjM3NWY5MzgwMWQxZDk0YTUxOGFmZGNhN2JhYTY2YmNmNTM5ZDE2ZjE5NTgwZWQ0NjExNjQxMmI2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmZjM2NDc1MWJmODRiNTA4ZTYyYzlmZDdkMDJjZWYxZDE2ZDliODYxN2Y5OTIwNmVlMTExYjUzZWY0ZTUzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg0NmI2OTM4YzdlMzAyYWQ1YjMyNjQ0ZmE1ODM4YjgzNjJmOThjZDgyYjdkYzkzOGZmNjIyY2M5M2YwYmUwMSJ9"
         }
       ]
     },
@@ -326,17 +326,57 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:4d25989d7ea830eb47c8dc3b2bb43cfb45eb58019b51d56c81af54120117b3ba"
+          "version": "repo-file-v1:sha256:22dde1e65a17144b0c5d733beaa65d926fac7f176b09dafe2efda8318d83d9d1"
         },
         {
           "resource": "repo://scripts/test.ts",
           "version": "repo-file-v1:sha256:e1777eccc01cfad424119083b3634e99915b95125574ceccdab7c400ade7cc66"
         }
       ]
+    },
+    {
+      "id": "claim_bd3763f0cce8434481a8e545acf4017f",
+      "statement": "The reusable PSD401/.github workflows are pinned by full commit SHA with a version comment in three places: psd-ci.yml calls reusable-psd-ci.yml at v1.29.2, security-scan.yml calls reusable-security-scan.yml at v1.29.0 (commit 0747593cbb2afc27ba2c261b9277ec1b1e37564d) on pull_request, push to main, a weekly schedule, and workflow_dispatch, and terraform.yml checks out the plan-sealing helpers from PSD401/.github at commit 01867439a568873fa0dbb1b1af054a6a68865f40, a checkout labelled v1.26.0 that is not the psd-ci pin.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L9-L9",
+          "version": "repo-lines-v1:sha256:6fff364751bf84b508e62c9fd7d02cef1d16d9b8617f99206ee111b53ef4e53d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmZjM2NDc1MWJmODRiNTA4ZTYyYzlmZDdkMDJjZWYxZDE2ZDliODYxN2Y5OTIwNmVlMTExYjUzZWY0ZTUzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmZjM2NDc1MWJmODRiNTA4ZTYyYzlmZDdkMDJjZWYxZDE2ZDliODYxN2Y5OTIwNmVlMTExYjUzZWY0ZTUzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzhlOTkyMmMyNjFiY2IxNjc0YzI0Y2NmYTg2YThiZTFlZjc3MGRkODlmZWEzNTRlOWM2YjUxNWM1MmYwMTg2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg0NmI2OTM4YzdlMzAyYWQ1YjMyNjQ0ZmE1ODM4YjgzNjJmOThjZDgyYjdkYzkzOGZmNjIyY2M5M2YwYmUwMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:f17488555a1ee4f8390d333cb0e4b1d6765d7c3135299e996975652a620197fa"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml",
+          "version": "repo-file-v1:sha256:789d6ac4b20f760677fbf9e1dc11b0d30239931048f09dfee7cae0a383a04db8"
+        }
+      ]
+    },
+    {
+      "id": "claim_486a7068d6964f48a8d8229b0d4965bb",
+      "statement": "The CI gate job and terraform.yml both install Terraform 1.17.3, which satisfies the ~> 1.17.0 required_version of both AWS Terraform roots (state-bootstrap and stateful), so the credential-free Terraform tests and the production plan use the same minor line as the root constraint.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L120-L127",
+          "version": "repo-lines-v1:sha256:b5f7139135f3fff532f18f6403a83c6b8f7db0e3ddb5f79b8d2632c2756afce2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFkZjFkY2U5MjUxZjA4N2ExMzkwMTM5NDcxYWUyOThkODljOWEzMjY5YjRlODI0ZmEyYjNjZWUyZTY3NzkxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWVkMzdhMTA1NTk2NmQ4NGM2Y2U1MmE4YTk4ZmI2NTJhZDZlNWU5ZjRhMTM5YmNmMWJlYmRlYjM2ZjE4MjAzNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/terraform.yml#L85-L90",
+          "version": "repo-lines-v1:sha256:79e6bcdfdd46a85566bc4d1502b655be114e34011bcc4631bd83e9b1977d41dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTViMmZjZDkxMDgyZjkwNWE0YjgyZjg2YjZlMGQxZmVjMzRkNGMxNzczOTYyNWY0ZjcxYzEyNmFiYzM5ZjhmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY0ZWY2NjU0MTA0YjgzNTQ3ODU0OTk3ZGY2MTU1YTc3ZGExODE3OWJiMTUzMjFiZTkwYTkzZWQzZjQ0NDAzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRmZmNmNjc5OTZmMTU2MjBlZjQ1YjYwZjhjZTY2NTliZDFhYjkwNjA5NTU0OWNkYjMzN2U2MzcxM2E5NDc5MyJ9"
+        },
+        {
+          "resource": "repo://infra/terraform/state-bootstrap/versions.tf",
+          "version": "repo-file-v1:sha256:ba93fd75a998e36f434af8d09feed545a5ab10d56400ca39c181d96cc6f72edd"
+        },
+        {
+          "resource": "repo://infra/terraform/stateful/versions.tf",
+          "version": "repo-file-v1:sha256:a1c5617ca2bb38f36024e284231d9bfc75656e164a51e7ef8c484612160644ee"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:06:42.822Z"
+    "at": "2026-12-28T08:06:27.130Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:272148ad7ec93d5b86589e3c8628fd30e07981782f670f6e6d0f28a613badc5a",
+  "pageVersion": "sha256:5351461aea5e4e9f517b80b3a3c4b92e5d7381c3b686592a01d0311e64d9c045",
   "claims": [
     {
       "id": "claim_f8a8216265714fba979e1c6d21df1f3c",
@@ -174,19 +174,27 @@
     },
     {
       "id": "claim_e2bf657a1a04437da0cfee0838c84b4a",
-      "statement": "The event-summary PDF embeds the Noto Sans font, verifies its SHA-256 at load, requires all six delivery truth states, and never serializes recipient destinations; the renderer test asserts a synthetic recipient address is absent from output.",
+      "statement": "The event-summary PDF renderer reads its embedded Noto Sans font from an assets directory beside pdf.ts and throws at module load if the file is missing or its SHA-256 differs from FONT_SHA256; snapshot validation rejects any delivery channel whose state rows do not include all six AttemptDeliveryTruthState values exactly once; and the renderer never reads recipient destination fields, with the renderer test placing a synthetic recipient address on a delivery channel and asserting it is absent from the output.",
       "evidence": [
         {
           "resource": "repo://packages/server/lib/capabilities/records/pdf.test.ts#L190-L200",
           "version": "repo-lines-v1:sha256:79d03099dc68702757d18ec6ef46855e0e4356dbe976b081debefd534aefba2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMjJiZDNiMmVhYzY2MTRkMzJiYzQ5ZjliNzQ5ZDRlZGRiYjZjNzk0YmNjMjNiOTUwYWY2NzdhMTAwOWJmOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YzQ4MWEyZWY2N2U0OTI3YjhmZTM1YTZjZDdmNzQ0NzU1OGRjODU2MjkwOTdiZjA1YzI1ZjUwOWJlMWVhZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmZjlkNzc4YTAyNzM1ZDY1NDYzZmZmMTQxNzQ3MjcwMzJiMjRkZTE4ZTQwMzliZTJlNzIzZDZkMDFlZGU2MzYifQ"
         },
         {
-          "resource": "repo://packages/server/lib/capabilities/records/pdf.ts#L146-L147",
-          "version": "repo-lines-v1:sha256:c39375995455a372278539c219f54322a72fd647f5ec0bcbcaae7f1be06ae5c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkzMGM3ZWFkYThjYjUwNTVhNjE3MDZjMzVlYTdhOWEzZjNlYWJhNDcwZTZkZTIwNDlmNjRmMzI2OTdhMWYxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I2YzNlMThjM2YxOTIyZmE4MjdiMmQyMDFiMjdkNWIxNzJlNmNlZGRlYWY2YTU5ODBlZWJmM2VmNzcwZmUyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg4NmQ3ZDkyNjZkZjViMGYyYjE4Njk1OTU4NTJmYjNhNmZhMzBhODNiZDkxNTkwOGM2MWU1ZmU5MTQzZWRiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZkNzEzZDA0MjllNmQ0MDFhODI4MGQyMWM4MGMxMzczOWRiNTIyNTczYTVmOTA2NzUzN2RlN2FmMTk0MTEzZiJ9"
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.test.ts#L396-L400",
+          "version": "repo-lines-v1:sha256:085d6a43d24c519e8aa1e6b8895516ed302ee979156a2ad50a1fa3addd7a0f35:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQyOTBlNjRhMDA0NGI1MjA5MjJlMmM1YTMzOGY0YTk0ZTgxNzYyYThiMjM3OGI0NDk1NDE1ZDQ5ZjAyOGUxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc0NTE5MWQwOGVmOGYwNjExMmExYzc3MGIxNDhmZDg2NWFiMmZmNGVhMDQ0MzIxMGY1YjZjZjRlZDdkYjFmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWVjODczYWI5ZGJhZTg0OGUyNGNmNTkzNDA2ZmVlMWQ4ZTRmZDA1Y2FmNDE4NmE0OWEyMGVmMTlmYmRiMjZhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVlOWNkZDQwMzFhNWUxMWYzMjEwMmM2Y2Q5YzJlMzNhNDVkNDEzZDVmZDcyOWNhYzNmYTc3NTY3YzhhNDkyMSJ9"
         },
         {
-          "resource": "repo://packages/server/lib/capabilities/records/pdf.ts#L190-L195",
-          "version": "repo-lines-v1:sha256:5558c0a84e9cdc4c582bcf451b9af64ada46554f284f8f7cfa86d28126422de9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVlY2MxMzMxNjE1MTIzZWVhNDQxMWNkZTg3NDM4OWM2NzM0OGIzYmQ5MGVmMTQwZGM3ZjhiMDVjNzE0NWRmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM2MmQ4NjRjMGRiNmFhOTNhNzAyNDBmY2M5YWZiMTU5OGYyYTE3MWVmYzI5MWU5MjNjNjk3NGFkN2Y3Y2JlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZhMWVhMzZlZGFlZTVhOGExMTY0YmZhOTMwNWUwOGU5OGVkZDI4NjE1ZWJmYmM4ODllZjhjMmY2YzRiYmFjNyJ9"
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.ts#L146-L148",
+          "version": "repo-lines-v1:sha256:fdb3adeaab06f567b5a785e812774f3bd47b388fd1a77f3eeb18520cfc4fd797:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkzMGM3ZWFkYThjYjUwNTVhNjE3MDZjMzVlYTdhOWEzZjNlYWJhNDcwZTZkZTIwNDlmNjRmMzI2OTdhMWYxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ3ODY1ODU4ODIyYjRhNTRkOTcyMGQzM2ZmNjVlMDU5ZWE0YTBiNTIxMTZlZGMwNmRkMDFlNDJlMmM4ZTgxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg4NmQ3ZDkyNjZkZjViMGYyYjE4Njk1OTU4NTJmYjNhNmZhMzBhODNiZDkxNTkwOGM2MWU1ZmU5MTQzZWRiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU5Y2Y5ZTZkZTJhZWNiYWM5MGY2YTMzZDQzOTViMGJiYThjYTk3NTY1MTc3ZDJmMDlhNTI3YjlmNzg2Mjg5OSJ9"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.ts#L177-L186",
+          "version": "repo-lines-v1:sha256:5320b76242216fdb4b5b64b7afca4543415229669d7c77c046f1eef06d611a46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNDEwNjQ4ZDNiYjczOWQ2ZmE2MjAyMjY2OTI5NWUxMzBlOGY2M2JiYzM4ZjllNDg1YzgxODhlZDNlNzMzYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNDZhNjAzZmQ2NDk3YjU0MTY2MGQxMTRkMTNjYmMwN2Y3NzhhZDQ4MmU4NTNkYzAwYWNhYjBiY2QzODM4OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMWZkNTA0ZjdlNjcyODA5OTQwMWQ3OWJhZGFlNDVjMWI0ZmQ5NzZiYTY3ZTNjZjRkZjc0MDY2MGM3YWNhYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.ts#L450-L461",
+          "version": "repo-lines-v1:sha256:b4ae10f1a60a33ca8f65c4c203ce190781b12753562e9beb0b10dd42cc470d9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MjIwNzY3NDk1ZWVkMTU1ZjgxNzUxOGM1NGY5YzNhMGZlYjkxNTNkMDMzMGExMGJkNWFiYzQ5OTYyMjMyODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZjQxOTdhOWQ4NThiZGFmMDFiMmYxNTkyNDQ0MDhjYjNkODc5NjA2OTBlMmM2ZGE3NDI3NmNjZjA2NjEzOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZDY4NWNkYjZhNDQ1MzgyZGMxMjg4YTk1MDNkMzYzNmUwNTZiNDc2MGFjOWY2ODM5NzM5NzU3YTAwOWExN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1NzMzZmNlNGZmNDUxNzQ0MDY2NzM4MGY0OGIyYjI5MzEwMGI5YzNiNmFkZTI0YWJjNmI3NTNiMGM5MzE5NjkifQ"
         }
       ]
     },
@@ -323,10 +331,24 @@
           "version": "repo-lines-v1:sha256:5abb7bdcc18b0079d90cd746ce5c893d2b11173e298d1f34732300299028a3f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZmYzYWYyNTg0Nzc0MWI4ZDBlMjcwNWUwM2U5NzhiNTZhNzVkZDdlNTM2YzYwMzM0NmY5NDA4MjlhMjFiYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZjU1YmI4ZTEzMjkyNDI3N2M2ZjU0ZjFmYTYwMGFiODlkYjk2MDZiMWM3MGQ5ZWEzNmJjZDBmZTZlZDVmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NjI2MDRhNGVhMTQwYjhkNGY0NzVjNDA3YzU4ZDU5ZTc2NWFmYzQzNTMyYTllZjk0ZGY1ZDEwMzQwNzQwOTAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_eafb7ad00b2641d4b560fe617fc00e99",
+      "statement": "The event-summary PDF renderer passes NO_BUILT_IN_DEFAULT_FONT to PDFKit with a null font so that PDFKit never loads its built-in Helvetica metrics from its own package, because the production bundle omitted those data files and every export failed with ENOENT; every write selects the embedded Noto Sans by name, and the test suite checks that no default font is requested.",
+      "evidence": [
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.test.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:9502cef721c32d7b08268869b7499b48157678b18e237f8e6974ac7787108ffd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OWEyNDVkZDZhNDM4YmNhZWIwMTJlZDkxMGFhN2Y1ODViYjFmZjc1NzEwOTc4MmVhZjI5ZjgyYWM0NzhhOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZTVkMGJjMzE3MmEyMDM3ODVhZDhkZTdmODU4YzlmNmVlNjUzMzRjZjk1YzBjYWM3ODIwMzkyMGUwZGE1OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjOTg2YTFhOTliMmNjNmQxYjNkYjFhOTM3MjViNjYzYTM0NTQzNjRkNWY4NGMyYjBlODNkY2JhODYzMTZlNTgifQ"
+        },
+        {
+          "resource": "repo://packages/server/lib/capabilities/records/pdf.ts#L118-L144",
+          "version": "repo-lines-v1:sha256:d1e4e8e57b2472cfa19f21739944963b0710a6a862b788a6cda73b1cbd8d6fe0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYzVjM2U4ZWUxY2Q5YzI0MTRmMjIzMzIzNjAwODZlMDFkYWZiMDliZjAzNzEyY2YxNGU3NzI0ZDAzOTYxNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNDc3Zjk1MTk2NzNkM2ZlNTRkNzE3NWFhNTFhZTk3ZGEyMjc5YTY0ZTNmNmJmNzI4Y2IwMTk4Mzg3NDE1YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZTYwZDM4NTMyYTE0N2MxZTUxNWRiYzFkYWM3OWJmYTNhMDEzODI0Y2QzYjNkMDU2YmYxYzc4Yzg5YmFjOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0YWIxYzU1ZDk2YjM2YTJiY2QwN2ZhYTU3NWI0YzE2MTgzZGI0YzNiN2Q2ZWY2MmI2YTY1ZmE1Y2JiYWJiNWMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:26.159Z"
+    "at": "2026-12-28T08:06:27.130Z"
   }
 }

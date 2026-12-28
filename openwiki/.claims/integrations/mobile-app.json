@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5db626a62bd0ce07eaed21117ed9ee13d18609b919722a4c6a74baa088273562",
+  "pageVersion": "sha256:4ec0f17941c263b26e06d370ec8e6869d977681d45800bb4c79b0e60ce6ffc1a",
   "claims": [
     {
       "id": "claim_fe275cf3e58440bdb316613ce327867d",
@@ -490,11 +490,11 @@
     },
     {
       "id": "claim_59a203bcca2a471ba21e52624981fb25",
-      "statement": "The package.json psdEocReleasePolicy records fail-closed remote-update policy: remote updates are disabled in the current runtime, re-enabling them requires a new app version and store build, store submission requires human approval, and push, auth, native, runtime, persistent-data-shape, start-event, human-only-action, real-drill-classification and live-provider-gate changes are store-build-required change kinds.",
+      "statement": "The package.json psdEocReleasePolicy records fail-closed remote-update policy: remote updates are disabled in the current runtime, any remote update must be code-signed, re-enabling them requires a new app version and store build, store submission requires human approval, and all current-runtime changes, push, auth, native, runtime, persistent-data-shape, start-event, human-only-action, real-drill-classification and live-provider-gate changes are store-build-required change kinds, with safety-path changes also requiring a new app version.",
       "evidence": [
         {
           "resource": "repo://packages/mobile/package.json",
-          "version": "repo-file-v1:sha256:97744556de00d198d17e2e9da71b146985b7c507dcf9ced8b69f2b3de1144bdd"
+          "version": "repo-file-v1:sha256:8dbc1359bab8aa60cd485d832f387edaf74149f7f62dc6013d19908033a8a13b"
         },
         {
           "resource": "repo://packages/mobile/scripts/distribution-config.test.ts",
@@ -532,11 +532,15 @@
     },
     {
       "id": "claim_0d729945a86c411c847d9e9110a2ff56",
-      "statement": "The Expo SDK 57 dependency set is pinned to a single compatibility patch set in packages/mobile/package.json, and the distribution-config test and the expo:check script guard against drift from it.",
+      "statement": "The Expo SDK 57 dependency set is pinned to a single compatibility patch set in packages/mobile/package.json; the distribution-config test asserts that pinned set, and the expo:check script fails only on a major or minor mismatch with the SDK while reporting newer patch releases without blocking.",
       "evidence": [
         {
           "resource": "repo://packages/mobile/package.json",
-          "version": "repo-file-v1:sha256:97744556de00d198d17e2e9da71b146985b7c507dcf9ced8b69f2b3de1144bdd"
+          "version": "repo-file-v1:sha256:8dbc1359bab8aa60cd485d832f387edaf74149f7f62dc6013d19908033a8a13b"
+        },
+        {
+          "resource": "repo://packages/mobile/scripts/check-expo-compatibility.ts",
+          "version": "repo-file-v1:sha256:320ac18430a6cf2a67df793e151298116b8d613cf0bf874802d626f8592c9efa"
         },
         {
           "resource": "repo://packages/mobile/scripts/distribution-config.test.ts",
@@ -585,10 +589,20 @@
           "version": "repo-file-v1:sha256:ef42963bea8051c7929f23cc35f45b34b30846aa623913dedd61a115d87aaaff"
         }
       ]
+    },
+    {
+      "id": "claim_909641489dcb44dc88832c6aca3d88cb",
+      "statement": "The mobile package pins React Native 0.86.3 and React 19.2.3 alongside the Expo SDK 57 line, and its native test toolchain uses jest 29.7.0, jest-expo ~57.0.6, @testing-library/react-native 14.1.1 and test-renderer 1.3.3.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mobile/package.json",
+          "version": "repo-file-v1:sha256:8dbc1359bab8aa60cd485d832f387edaf74149f7f62dc6013d19908033a8a13b"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:26.722Z"
+    "at": "2026-12-28T08:06:27.130Z"
   }
 }
